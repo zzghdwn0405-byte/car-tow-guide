@@ -54,6 +54,7 @@
   const qCar = qs.get('car');
   const state = {
     view: CARS.some(c => c.id === qCar) ? 'detail' : 'home',
+    backTo: 'home',
     brand: null,
     carId: CARS.some(c => c.id === qCar) ? qCar : (CARS.some(c => c.id === saved.carId) ? saved.carId : CARS[0].id),
     tab: TABS.some(t => t.k === (qs.get('tab') || saved.tab)) ? (qs.get('tab') || saved.tab) : 'spec',
@@ -133,6 +134,7 @@
     if (searching) body = renderSearch();
     else if (state.view === 'home') body = renderHome();
     else if (state.view === 'brand') body = renderBrand();
+    else if (state.view === 'all') body = renderAll();
     else body = renderDetail();
 
     app.innerHTML = searchBar() + body;
@@ -155,6 +157,7 @@
     app.querySelectorAll('[data-brand]').forEach(b => b.onclick = () => {
       state.brand = b.dataset.brand;
       state.view = 'brand';
+      state.backTo = 'brand';
       state.query = '';
       render();
       window.scrollTo({ top: 0 });
@@ -170,14 +173,14 @@
       window.scrollTo({ top: 0 });
     });
     app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
-      if (state.view === 'detail') state.view = state.brand ? 'brand' : 'home';
-      else state.view = 'home';
+      state.view = state.view === 'detail' ? state.backTo : 'home';
+      if (state.view !== 'brand') state.brand = null;
       render();
       window.scrollTo({ top: 0 });
     });
-    app.querySelectorAll('[data-home]').forEach(b => b.onclick = () => { state.view = 'home'; state.brand = null; state.query = ''; render(); window.scrollTo({ top: 0 }); });
+    app.querySelectorAll('[data-home]').forEach(b => b.onclick = () => { state.view = 'home'; state.backTo = 'home'; state.brand = null; state.query = ''; render(); window.scrollTo({ top: 0 }); });
     app.querySelectorAll('[data-all]').forEach(b => b.onclick = () => {
-      state.carId = CARS[0].id; state.tab = 'spec'; state.view = 'detail'; state.brand = null; saveLast(); render(); window.scrollTo({ top: 0 });
+      state.view = 'all'; state.backTo = 'all'; state.brand = null; state.query = ''; render(); window.scrollTo({ top: 0 });
     });
     app.querySelectorAll('[data-trim]').forEach(b => b.onclick = () => {
       trimMap[state.carId] = +b.dataset.trim;
@@ -278,6 +281,26 @@
         </button>`).join('')}
       </div>
       <div class="foot">연식은 해당 차종의 최신 판매 연식 기준입니다. 세부 트림은 상세 화면에서 선택하세요.</div>`;
+  }
+
+  function renderAll() {
+    return `
+      <button class="backbtn" data-back>${svg(ICON.back, 2)} 목록</button>
+      <div class="brandhead">
+        <div class="eyebrow"><span class="dot"></span>전 차종</div>
+        <h2>최신 모델순</h2>
+        <p>${CARS.length}개 차종 · 제조사 구분 없이</p>
+      </div>
+      <div class="rows brandrows">
+        ${CARS.map(c => `<button class="row" data-car="${c.id}">
+          <div class="rmain">
+            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${c.status === '2차 확인' ? `<span class="tag warnT">2차 확인</span>` : ''}</div>
+            <div class="rsub"><span class="ryear">${c.year}</span> ${esc(uniqueLabels(c).join(' / '))}</div>
+          </div>
+          <span class="chev">${svg(ICON.arrow, 2)}</span>
+        </button>`).join('')}
+      </div>
+      <div class="foot">최신 판매 연식 기준 정렬입니다. 검색창에서 차종명·코드를 바로 찾을 수 있습니다.</div>`;
   }
 
   function renderSearch() {
@@ -440,7 +463,7 @@
   /* ── header ── */
   document.getElementById('themeBtn').onclick = toggleTheme;
   document.getElementById('listBtn').onclick = () => {
-    state.view = 'home'; state.brand = null; state.query = '';
+    state.view = 'home'; state.backTo = 'home'; state.brand = null; state.query = '';
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
