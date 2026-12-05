@@ -91,14 +91,28 @@
   }
 
   /* ── helpers ── */
-  function psiSummary(c) {
-    if (!c.psi || !c.psi.length) return { main: '운전석 B필러 라벨 확인', sub: c.psiNote || '제조사 라벨 기준', unknown: true };
-    const p = c.psi[0];
-    const more = c.psi.length > 1 ? ` · 규격 ${c.psi.length}종` : '';
-    return { main: `앞 ${p.f} / 뒤 ${p.r} psi`, sub: `${p.s}${more} · ${c.psiNote || '냉간'}`, unknown: false };
+  function psiRowsOf(c, t) {
+    if (t && t.psiUnknown) return null;
+    return (t && t.psi) || c.psi;
   }
-  function psiRows(c) {
-    return c.psi.map(p => `<div class="psirow"><span class="sz">${esc(p.s)}</span><span class="val"><i>앞</i><b>${esc(p.f)}</b></span><span class="val"><i>뒤</i><b>${esc(p.r)}</b></span>${p.n ? `<em>${esc(p.n)}</em>` : ''}</div>`).join('');
+  function psiSummary(c, t) {
+    const rows = psiRowsOf(c, t);
+    if (!rows || !rows.length) return { main: '운전석 B필러 라벨 확인', sub: c.psiNote || '제조사 라벨 기준', unknown: true };
+    const span = arr => {
+      const vals = arr.map(v => String(v));
+      if (vals.some(v => v.includes('~'))) return vals[0].includes('~') ? vals[0] : vals.join('~');
+      const nums = vals.map(Number).filter(n => !isNaN(n));
+      if (!nums.length) return vals[0];
+      const lo = Math.min(...nums), hi = Math.max(...nums);
+      return lo === hi ? String(lo) : `${lo}~${hi}`;
+    };
+    const f = span(rows.map(p => p.f)), r = span(rows.map(p => p.r));
+    const p = rows[0];
+    const more = rows.length > 1 ? `${rows.length}개 규격` : p.s;
+    return { main: `앞 ${f} / 뒤 ${r} psi`, sub: `${more} · ${c.psiNote || '냉간 · B필러 라벨 기준'}`, unknown: false };
+  }
+  function psiRows(rows) {
+    return rows.map(p => `<div class="psirow"><span class="sz">${esc(p.s)}</span><span class="val"><i>앞</i><b>${esc(p.f)}</b></span><span class="val"><i>뒤</i><b>${esc(p.r)}</b></span>${p.n ? `<em>${esc(p.n)}</em>` : ''}</div>`).join('');
   }
   const memoKey = id => LS.memo + id;
   const getMemo = id => localStorage.getItem(memoKey(id)) || '';
@@ -278,7 +292,7 @@
   function renderDetail() {
     const c = car();
     const t = trim(c);
-    const ps = psiSummary(c);
+    const ps = psiSummary(c, t);
     const mem = getMemo(c.id);
     return `
       <div class="detailnav">
@@ -344,9 +358,9 @@
           <p>${esc(t.sys)}</p>
           <div class="kv"><span>허용 견인</span><b>${esc(t.tow || '차종 매뉴얼 확인')}</b></div>
         </div>
-        <div class="sl"><b>권장 공기압</b><span>냉간 psi</span></div>
-        ${c.psi && c.psi.length
-          ? `<div class="psitable">${psiRows(c)}</div><div class="psinote">${svg(ICON.info, 2)} ${esc(c.psiNote || '냉간 기준 · 운전석 B필러 라벨 우선')}</div>`
+        <div class="sl"><b>권장 공기압</b><span>${esc(t.name)} · 냉간 psi</span></div>
+        ${psiRowsOf(c, t) && psiRowsOf(c, t).length
+          ? `<div class="psitable">${psiRows(psiRowsOf(c, t))}</div><div class="psinote">${svg(ICON.info, 2)} ${esc(c.psiNote || '냉간 기준 · 운전석 B필러 라벨 우선')}</div>`
           : `<div class="unknownbox">${svg(ICON.gauge, 1.9)}<div><b>운전석 B필러 라벨 확인</b><span>${esc(c.psiNote || '휠 인치·적재에 따라 값이 달라 제조사 라벨을 우선합니다.')}</span></div></div>`}
         <div class="sl"><b>차량 정보</b><span>확인 상태</span></div>
         <div class="factgrid">
