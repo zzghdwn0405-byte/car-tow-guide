@@ -198,6 +198,12 @@
       mt.setAttribute('aria-expanded', box.classList.contains('open'));
       if (box.classList.contains('open')) { const ta = $('#memoText'); if (ta) ta.focus(); }
     };
+    const at = app.querySelector('.trim.on');
+    if (at && at.parentElement) {
+      const row = at.parentElement;
+      const ar = at.getBoundingClientRect(), rr = row.getBoundingClientRect();
+      row.scrollLeft = Math.max(0, row.scrollLeft + (ar.left - rr.left) - (rr.width - ar.width) / 2);
+    }
     const ta = $('#memoText');
     if (ta) {
       ta.oninput = () => {
@@ -358,7 +364,7 @@
           <p>${esc(t.sys)}</p>
           <div class="kv"><span>허용 견인</span><b>${esc(t.tow || '차종 매뉴얼 확인')}</b></div>
         </div>
-        <div class="sl"><b>권장 공기압</b><span>${esc(t.name)} · 냉간 psi</span></div>
+        <div class="sl"><b>권장 공기압</b><span>${esc(t.label)} · 냉간 psi</span></div>
         ${psiRowsOf(c, t) && psiRowsOf(c, t).length
           ? `<div class="psitable">${psiRows(psiRowsOf(c, t))}</div><div class="psinote">${svg(ICON.info, 2)} ${esc(c.psiNote || '냉간 기준 · 운전석 B필러 라벨 우선')}</div>`
           : `<div class="unknownbox">${svg(ICON.gauge, 1.9)}<div><b>운전석 B필러 라벨 확인</b><span>${esc(c.psiNote || '휠 인치·적재에 따라 값이 달라 제조사 라벨을 우선합니다.')}</span></div></div>`}
