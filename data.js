@@ -257,8 +257,8 @@ window.CARS = [
   trims:[
     {name:'520i · 523d · 530e', d:'FR', label:'후륜 FR', sys:'후륜구동(내연·PHEV)', tow:'플랫폼(플랫베드) 운송. 한 축만 들어 견인 금지.'},
     {name:'i5 eDrive40', d:'RR', label:'후륜 RR', sys:'후륜 모터 단독 구동', tow:'4륜 플랫베드. 구동륜(뒤) 지면 접촉 금지.'},
-    {name:'523d·530i·530e xDrive', d:'AWD', label:'상시4륜 AWD', sys:'xDrive 상시4륜(후륜 기반 가변)', tow:'플랫폼(플랫베드)만. 4륜 모두 지면에서 띄움.'},
-    {name:'i5 xDrive40 · M60', d:'AWD', label:'상시4륜 AWD', sys:'xDrive 듀얼모터', tow:'4륜 플랫베드만. 바퀴 회전 = 모터 발전 → 손상.'}
+    {name:'523d xDrive · 530i xDrive · 530e xDrive', d:'AWD', label:'상시4륜 AWD', sys:'xDrive 상시4륜(후륜 기반 가변)', tow:'플랫폼(플랫베드)만. 4륜 모두 지면에서 띄움.'},
+    {name:'i5 xDrive40 · M60 xDrive', d:'AWD', label:'상시4륜 AWD', sys:'xDrive 듀얼모터', tow:'4륜 플랫베드만. 바퀴 회전 = 모터 발전 → 손상.'}
   ],
   psi:[{s:'19″ 245/45R19', f:'35~41', r:'35~42', n:'트림·하중별'}],
   psiNote:'냉간 기준 · B필러 라벨 우선',
@@ -350,7 +350,10 @@ window.CARS = [
 /* ───────────────── 벤츠 S클래스 ───────────────── */
 {
   id:'sclass', brand:'벤츠', name:'S클래스', code:'W223', years:'2021~', type:'내연', status:'공식',
-  trims:[{name:'S350d · S450 · S500 · S580', d:'AWD', label:'상시4륜 AWD', sys:'4MATIC 상시4륜 — 국내 판매 전 트림', tow:'양축 견인은 50km/h·50km 이내, 배터리 연결 상태에서만. 플랫베드 권장.'}],
+  trims:[
+    {name:'S350d (2021~24)', d:'FR', label:'후륜 FR', sys:'직렬 6기통 디젤, 후륜', tow:'플랫베드 권장. 구동륜(뒤) 지면 접촉 금지.'},
+    {name:'S350d 4MATIC (MY27~) · S450 · S500 · S580', d:'AWD', label:'상시4륜 AWD', sys:'4MATIC 상시4륜 — 현행 국내 판매', tow:'양축 견인은 50km/h·50km 이내, 배터리 연결 상태에서만. 플랫베드 권장.'}
+  ],
   psi:null, psiNote:'휠·하중별 값 — 운전석 B필러/연료주입구 라벨 확인',
   door:[
     {t:'매립형 손잡이 뒤 비금속 공구', d:'손잡이 위쪽 뒤를 평평한 비금속 공구로 살짝 벌립니다.'},
@@ -419,7 +422,8 @@ window.CARS = [
   trims:[
     {name:'40 TFSI', d:'FF', label:'전륜 FF', sys:'전륜구동', tow:'앞바퀴(구동륜)를 들어 타이어 구속 + 돌리. 앞바퀴 지면 접촉 금지.', psi:[{s:'18″ 225/55R18', f:'36', r:'35', n:'만재 36/39'}]},
     {name:'40 TDI 콰트로', d:'AWD', label:'4륜 AWD', sys:'콰트로 울트라 — 평소 전륜, 필요 시 후륜', tow:'4륜 플랫베드 권장. 어느 바퀴도 지면에 두지 않음.', psiUnknown:true},
-    {name:'45 · 55 TFSI 콰트로', d:'AWD', label:'상시4륜 AWD', sys:'콰트로 상시4륜(센터 디퍼렌셜)', tow:'4륜 플랫베드만. 어느 바퀴도 지면에 두지 않음.', psiUnknown:true}
+    {name:'45 TFSI 콰트로', d:'AWD', label:'4륜 AWD', sys:'콰트로 울트라 — 평소 전륜, 필요 시 후륜', tow:'4륜 플랫베드 권장. 어느 바퀴도 지면에 두지 않음.', psiUnknown:true},
+    {name:'55 TFSI 콰트로', d:'AWD', label:'상시4륜 AWD', sys:'콰트로 상시4륜(센터 디퍼렌셜)', tow:'4륜 플랫베드만. 어느 바퀴도 지면에 두지 않음.', psiUnknown:true}
   ],
   psi:[{s:'18″ 225/55R18', f:'36', r:'35', n:'만재 36/39'}],
   psiNote:'냉간 기준 · B필러/연료주입구 라벨 우선',
