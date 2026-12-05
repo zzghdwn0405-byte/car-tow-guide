@@ -1,0 +1,19 @@
+{
+  "name": "카투가이드 — 차종별 구동·점프·문열기",
+  "short_name": "카투가이드",
+  "description": "현장 견인·긴급출동용 차종별 구동방식, 권장 공기압, 문 열기, 12V 점프, 구난고리·견인 가이드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090C12",
+  "theme_color": "#090C12",
+  "categories": ["productivity", "utilities", "travel"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
