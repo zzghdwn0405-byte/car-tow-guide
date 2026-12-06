@@ -200,13 +200,17 @@ function run(d){
 function navBar(len){
   return `<div class="row" style="margin-top:0"><button data-a="prev" style="flex:1">${S.step?'◀ 이전':'◀ 준비'}</button><button class="${S.step<len-1?'go':''}" data-a="${S.step<len-1?'next':'setup'}" style="flex:2;min-height:64px">${S.step<len-1?'넣었어요, 다음 ▶':'준비 화면으로'}</button></div>`;
 }
+let lastOn=null;
 function render(){
   const d=parse(S.raw),on=S.view==='run'&&d.blocks.length,s=on?steps(d,S.mode):null;
   if(on)S.step=Math.max(0,Math.min(S.step,s.length-1));
+  const ps0=$('#pscroll'),st=ps0?ps0.scrollTop:0,same=on===lastOn;
   $('#app').innerHTML=`<aside class="side">${side(d,on,s)}</aside><section class="pane">
   ${on?`<div class="topbar">${topbar(s[S.step])}</div>`:''}
   <div class="pscroll" id="pscroll"><div class="pwrap">${on?run(d):setup(d)}</div></div>
   ${on?`<nav id="nav">${navBar(s.length)}</nav>`:''}</section>`;
+  const ps1=$('#pscroll');if(ps1&&same)ps1.scrollTop=st;
+  lastOn=on;
   save();
 }
 function move(i){S.step=i;copied=false;render();const ps=$('#pscroll');if(ps)ps.scrollTop=0;window.scrollTo(0,0);const on=$('.st.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
