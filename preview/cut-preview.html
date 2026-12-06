@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카투가이드 — 차종 사진 누끼 8종 시험</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 18px 60px;background:#080B10;color:#E8EDF5;
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;line-height:1.5}
+  h1{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}
+  h2{font-size:15px;margin:34px 0 10px;color:#9FB0C6;letter-spacing:.02em}
+  p.lead{margin:0 0 4px;color:#A9B7C9;font-size:13.5px;max-width:760px}
+  ul.sum{margin:12px 0 0;padding-left:18px;color:#C6D2E1;font-size:13px}
+  ul.sum b{color:#fff}
+  .grid{display:grid;gap:22px;max-width:1080px}
+  figure.car{margin:0;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px;background:#0D1117}
+  .pair{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media (max-width:720px){.pair{grid-template-columns:1fr}}
+  .shot{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1000/435;border:1px solid rgba(255,255,255,.08)}
+  .shot img{display:block;width:100%;height:100%;object-fit:contain}
+  .shot.before{background:#12161D}
+  .shot.after{background:radial-gradient(80% 136% at 50% 4%,#2F3A48 0%,#1C242F 44%,#090D13 100%)}
+  .shot .tag{position:absolute;left:8px;bottom:7px;padding:3px 7px;border-radius:6px;background:rgba(4,6,10,.66);
+    color:#fff;font-size:10.5px;font-weight:700;border:1px solid rgba(255,255,255,.14)}
+  figcaption{margin-top:9px;font-size:12.5px;color:#B9C6D6}
+  figcaption em{font-style:normal;color:#8496AC;font-size:11.5px}
+  figcaption .src{font-size:11px;color:#7D8CA0}
+  figcaption .m{display:inline-block;margin-left:6px;font-size:11px;color:#6EE7B7}
+  .note{margin-top:26px;padding:12px 14px;border-radius:12px;background:#0F141B;border:1px solid rgba(255,255,255,.08);
+    font-size:12.5px;color:#A9B7C9;max-width:1080px}
+  .note b{color:#fff}
+</style></head>
+<body>
+<h1>카투가이드 — 차종 사진 누끼(배경 제거) 8종 시험</h1>
+<p class="lead">나무위키·위키미디어 실사 사진에서 차만 오려내 <b>어두운 스튜디오 배경 위에 얹은</b> 비교입니다. 왼쪽이 지금 앱에 쓰는 원본, 오른쪽이 새 누끼(투명 WebP)입니다.</p>
+<ul class="sum">
+  <li>방식: <b>rembg</b>(u2net / isnet-general-use) → 잔여물·배경 조각 제거 → 바퀴 아래 접지 그림자 → <b>1000×435(2.3:1) 투명 WebP</b></li>
+  <li>용량: 원본 8장 <b>0.73MB</b> → 누끼 8장 <b>400KB</b> (장당 평균 50KB)</li>
+  <li>자동 검사: 캔버스 가장자리 잘림 <b>0/8</b>, 잔여물(섬) <b>0/8</b>, 차체가 캔버스의 74~97% 채움</li>
+  <li>실패한 차종은 앱에서 자동으로 원본 사진 → 도식 순서로 내려갑니다(빈칸 없음)</li>
+</ul>
+<section class="grid">
+  <figure class="car" id="grandeur">
+    <div class="pair">
+      <div class="shot before"><img src="../imgs/cars/grandeur.jpg" alt="그랜저 원본 사진" loading="lazy"><span class="tag">원본 104KB · 950×413</span></div>
+      <div class="shot after"><img src="../imgs/cars_cut/grandeur.webp" alt="그랜저 배경 제거 컷아웃" loading="lazy"><span class="tag">누끼 69KB · 1000×435</span></div>
+    </div>
+    <figcaption><b>그랜저</b> <em>현대 GN7</em><br><span class="src">출처: 위키미디어 공용 · Damian B Oh · CC BY-SA 4.0 · 배경 제거(변형)</span>
+      <span class="m">차체 84%×93% · 잘림 0 · 잔여물 0</span></figcaption>
+  </figure>
+  <figure class="car" id="santafe">
+    <div class="pair">
+      <div class="shot before"><img src="../imgs/cars/santafe.jpg" alt="싼타페 원본 사진" loading="lazy"><span class="tag">원본 94KB · 1000×435</span></div>
+      <div class="shot after"><img src="../imgs/cars_cut/santafe.webp" alt="싼타페 배경 제거 컷아웃" loading="lazy"><span class="tag">누끼 45KB · 1000×435</span></div>
+    </div>
+    <figcaption><b>싼타페</b> <em>현대 MX5</em><br><span class="src">출처: 위키미디어 공용 · Elise240SX · CC BY-SA 4.0 · 배경 제거(변형)</span>
+      <span class="m">차체 76%×93% · 잘림 0 · 잔여물 0</span></figcaption>
+  </figure>
+  <figure class="car" id="tucson">
+    <div class="pair">
+      <div class="shot before"><img src="../imgs/cars/tucson.jpg" alt="투싼 원본 사진" loading="lazy"><span class="tag">원본 52KB · 1200×522</span></div>
+      <div class="shot after"><img src="../imgs/cars_cut/tucson.webp" alt="투싼 배경 제거 컷아웃" loading="lazy"><span class="tag">누끼 30KB · 1000×435</span></div>
+    </div>
+    <figcaption><b>투싼</b> <em>현대 NX4</em><br><span class="src">출처: 제조사 공식 자료 · Hyundai Motor Company · 제조사 제공 · 배경 제거(변형)</span>
+      <span class="m">차체 77%×93% · 잘림 0 · 잔여물 0</span></figcaption>
+  </figure>
+  <figure class="car" id="avante">
+    <div class="pair">
+      <div class="shot before"><img src="../imgs/cars/avante.jpg" alt="아반떼 원본 사진" loading="lazy"><span class="tag">원본 92KB · 1100×478</span></div>
+      <div class="shot after"><img src="../imgs/cars_cut/avante.webp" alt="아반떼 배경 제거 컷아웃" loading="lazy"><span class="tag">누끼 48KB · 1000×435</span></div>
+    </div>
+    <figcaption><b>아반떼</b> <em>현대 CN7</em><br><span class="src">출처: 위키미디어 공용 · Cutlass · CC0 · 배경 제거(변형)</span>
+      <span class="m">차체 87%×93% · 잘림 0 · 잔여물 0</span></figcaption>
+  </figure>
+  <figure class="car" id="sorento">
+    <div class="pair">
+      <div class="shot before"><img src="../imgs/cars/sorento.jpg" alt="쏘렌토 원본 사진" loading="lazy"><span class="tag">원본 102KB · 1000×435</span></div>
+      <div class="shot after"><img src="../imgs/cars_cut/sorento.webp" alt="쏘렌토 배경 제거 컷아웃" loading="lazy"><span class="tag">누끼 49KB · 1000×435</span></div>
+    </div>
+    <figcaption><b>쏘렌토</b> <em>기아 MQ4</em><br><span class="src">출처: 위키미디어 공용 · Kevauto · CC BY-SA 4.0 · 배경 제거(변형)</span>
+      <span class="m">차체 75%×93% · 잘림 0 · 잔여물 0</span></figcaption>
+  </figure>
+  <figure class="car" id="sportage">
+    <div class="pair">
+      <div class="shot before"><img src="../imgs/cars/sportage.jpg" alt="스포티지 원본 사진" loading="lazy"><span class="tag">원본 99KB · 950×413</span></div>
+      <div class="shot after"><img src="../imgs/cars_cut/sportage.webp" alt="스포티지 배경 제거 컷아웃" loading="lazy"><span class="tag">누끼 53KB · 1000×435</span></div>
+    </div>
+    <figcaption><b>스포티지</b> <em>기아 NQ5</em><br><span class="src">출처: 위키미디어 공용 · LuvsMG481 · CC BY-SA 4.0 · 배경 제거(변형)</span>
+      <span class="m">차체 89%×93% · 잘림 0 · 잔여물 0</span></figcaption>
+  </figure>
+  <figure class="car" id="k8">
+    <div class="pair">
+      <div class="shot before"><img src="../imgs/cars/k8.jpg" alt="K8 원본 사진" loading="lazy"><span class="tag">원본 102KB · 1000×435</span></div>
+      <div class="shot after"><img src="../imgs/cars_cut/k8.webp" alt="K8 배경 제거 컷아웃" loading="lazy"><span class="tag">누끼 63KB · 1000×435</span></div>
+    </div>
+    <figcaption><b>K8</b> <em>기아 GL3</em><br><span class="src">출처: 위키미디어 공용 · Damian B Oh · CC BY-SA 4.0 · 배경 제거(변형)</span>
+      <span class="m">차체 96%×93% · 잘림 0 · 잔여물 0</span></figcaption>
+  </figure>
+  <figure class="car" id="ioniq5">
+    <div class="pair">
+      <div class="shot before"><img src="../imgs/cars/ioniq5.jpg" alt="아이오닉5 원본 사진" loading="lazy"><span class="tag">원본 106KB · 1000×435</span></div>
+      <div class="shot after"><img src="../imgs/cars_cut/ioniq5.webp" alt="아이오닉5 배경 제거 컷아웃" loading="lazy"><span class="tag">누끼 44KB · 1000×435</span></div>
+    </div>
+    <figcaption><b>아이오닉5</b> <em>현대 NE</em><br><span class="src">출처: 제조사 공식 자료 · Hyundai Motor Company · 제조사 제공 · 배경 제거(변형)</span>
+      <span class="m">차체 97%×90% · 잘림 0 · 잔여물 0</span></figcaption>
+  </figure>
+</section>
+<div class="note">
+  <b>보는 법</b> — 폰을 가로로 돌리면 앱과 거의 같은 크기(차 높이 38vh 기준)로 보입니다.
+  판단 기준: ① 차가 잘리지 않았나 ② 바퀴·번호판·그림자가 남았나 ③ 배경에 다른 차·간판 조각이 없나 ④ 어두운 배경과 이질감이 없나.
+  <br><b>투싼·아이오닉5는 제조사 공식 이미지</b>(이미 어두운 배경)라 누끼가 특히 깨끗합니다.
+</div>
+</body></html>

@@ -1,6 +1,7 @@
 {
  "ioniq5": {
   "file": "imgs/cars/ioniq5.jpg",
+  "cut": "imgs/cars_cut/ioniq5.webp",
   "source": "제조사 공식 자료",
   "author": "Hyundai Motor Company",
   "license": "제조사 제공",
@@ -433,6 +434,7 @@
  },
  "sorento": {
   "file": "imgs/cars/sorento.jpg",
+  "cut": "imgs/cars_cut/sorento.webp",
   "source": "위키미디어 공용",
   "author": "Kevauto",
   "license": "CC BY-SA 4.0",
@@ -443,6 +445,7 @@
  },
  "santafe": {
   "file": "imgs/cars/santafe.jpg",
+  "cut": "imgs/cars_cut/santafe.webp",
   "source": "위키미디어 공용",
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
@@ -453,6 +456,7 @@
  },
  "tucson": {
   "file": "imgs/cars/tucson.jpg",
+  "cut": "imgs/cars_cut/tucson.webp",
   "source": "제조사 공식 자료",
   "author": "Hyundai Motor Company",
   "license": "제조사 제공",
@@ -464,6 +468,7 @@
  },
  "sportage": {
   "file": "imgs/cars/sportage.jpg",
+  "cut": "imgs/cars_cut/sportage.webp",
   "source": "위키미디어 공용",
   "author": "LuvsMG481",
   "license": "CC BY-SA 4.0",
@@ -474,6 +479,7 @@
  },
  "grandeur": {
   "file": "imgs/cars/grandeur.jpg",
+  "cut": "imgs/cars_cut/grandeur.webp",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
@@ -484,6 +490,7 @@
  },
  "avante": {
   "file": "imgs/cars/avante.jpg",
+  "cut": "imgs/cars_cut/avante.webp",
   "source": "위키미디어 공용",
   "author": "Cutlass",
   "license": "CC0",
@@ -494,6 +501,7 @@
  },
  "k8": {
   "file": "imgs/cars/k8.jpg",
+  "cut": "imgs/cars_cut/k8.webp",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
@@ -662,5 +670,5 @@
   "w": 1100,
   "h": 478
  },
- "_note": "차종 사진 출처 — 위키미디어 공용(CC·퍼블릭도메인, 저작자·라이선스·원문 링크 표기) 중심, 일부는 제조사 공식 보도자료 이미지(저작권 제조사, 앱 내 재배포·상업적 이용 금지 전제). 앱 상단 배너(가로:세로 약 2.3:1)에 맞춰 1200px 이내·JPEG 품질 85로 압축."
+ "_note": "차종 사진 출처 — 위키미디어 공용(CC·퍼블릭도메인, 저작자·라이선스·원문 링크 표기) 중심, 일부는 제조사 공식 보도자료 이미지(저작권 제조사, 앱 내 재배포·상업적 이용 금지 전제). 앱 상단 배너(가로:세로 약 2.3:1)에 맞춰 1200px 이내·JPEG 품질 85로 압축. 배경 제거본(cut)은 rembg 누끼를 1000x435 투명 WebP로 만든 변형본이며, 캡션에 ‘배경 제거(변형)’으로 표기한다(원본 라이선스 유지)."
 }

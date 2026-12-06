@@ -387,7 +387,10 @@
   }
 
   /* ── 차종 사진(imgs/photos.json) — 있으면 실사 hero, 없으면 SVG 도식 ──
-     사진 파일은 다른 작업이 만들어 두는 압축본이라 그대로 쓴다(변환 금지). */
+     사진 파일은 다른 작업이 만들어 두는 압축본이라 그대로 쓴다(변환 금지).
+     `cut`(배경 제거본, imgs/cars_cut)이 있으면 어두운 그라데이션 위에 투명 컷아웃을 얹는다.
+     컷아웃은 1000×435 고정 캔버스(2.3:1)라 width/height 를 박아 CLS 0. */
+  const CUT_W = 1000, CUT_H = 435;
   let PHOTOS = {};
   try { PHOTOS = JSON.parse(localStorage.getItem('ctg.photos') || '{}') || {}; } catch (e) { PHOTOS = {}; }
   function normPhotos(raw) {
@@ -396,7 +399,7 @@
       if (!id || !v || typeof v !== 'object') return;
       const file = v.file || v.src || v.url;
       if (!file) return;
-      out[id] = { file, source: v.source || '', author: v.author || '', license: v.license || '', page: v.page || '', w: v.w || v.width || 0, h: v.h || v.height || 0 };
+      out[id] = { file, cut: v.cut || '', source: v.source || '', author: v.author || '', license: v.license || '', page: v.page || '', w: v.w || v.width || 0, h: v.h || v.height || 0 };
     };
     if (Array.isArray(raw)) raw.forEach(v => take(v && (v.id || v.carId || v.car), v));
     else if (raw && typeof raw === 'object') {
@@ -410,8 +413,13 @@
     const f = String(p.file || '');
     return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars/' + f;
   }
-  function photoCredit(p) {
-    const txt = '출처: ' + [p.source || '사진', p.author, p.license].filter(Boolean).join(' · ');
+  function cutSrc(p) {
+    const f = String(p.cut || '');
+    if (!f) return '';
+    return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars_cut/' + f;
+  }
+  function photoCredit(p, cut) {
+    const txt = '출처: ' + [p.source || '사진', p.author, p.license].filter(Boolean).join(' · ') + (cut ? ' · 배경 제거(변형)' : '');
     return p.page
       ? `<a class="ctsrc" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(txt)}</a>`
       : `<span class="ctsrc">${esc(txt)}</span>`;
@@ -419,8 +427,16 @@
   function carTopHtml(c, t) {
     const p = photoOf(c);
     if (p) {
+      const cut = cutSrc(p);
+      // 1순위 누끼(투명 WebP) → 실패하면 같은 차의 원본 사진(data-fallback) → 그것도 실패하면 도식
+      if (cut) {
+        return `<figure class="cartop hasphoto cut" id="cartop">
+          <div class="ctimg cut"><img class="ctcut" src="${esc(cut)}" data-car="${esc(c.id)}" data-fallback="${esc(photoSrc(p))}" alt="${esc(c.brand + ' ' + c.name)} 사진 — 배경 제거한 컷아웃" loading="lazy" decoding="async" width="${CUT_W}" height="${CUT_H}"></div>
+          <figcaption class="ctcap">${photoCredit(p, true)}</figcaption>
+        </figure>`;
+      }
       return `<figure class="cartop hasphoto" id="cartop">
-        <div class="ctimg"><img src="${esc(photoSrc(p))}" alt="${esc(c.brand + ' ' + c.name)} 사진" loading="lazy" decoding="async" width="${p.w || 640}" height="${p.h || 360}"></div>
+        <div class="ctimg"><img src="${esc(photoSrc(p))}" data-car="${esc(c.id)}" alt="${esc(c.brand + ' ' + c.name)} 사진" loading="lazy" decoding="async" width="${p.w || 640}" height="${p.h || 360}"></div>
         <figcaption class="ctcap">${photoCredit(p)}</figcaption>
       </figure>`;
     }
@@ -504,22 +520,39 @@
       })
       .catch(() => {});
   }
-  /* 사진 파일이 깨졌거나 빠졌으면 도식으로 돌린다 */
+  /* 파일이 깨졌거나 빠졌으면 한 단계씩 내려간다: 누끼 → 원본 사진 → 도식.
+     기준은 '지금 고른 차'가 아니라 실패한 <img> 의 차종(data-car)이다. */
   app.addEventListener('error', e => {
     const img = e.target;
     if (!img || img.tagName !== 'IMG') return;
-    const c = car();
-    delete PHOTOS[c.id];
-    try { localStorage.setItem('ctg.photos', JSON.stringify(PHOTOS)); } catch (err) {}
-    if (split) {
+    const id = img.getAttribute('data-car') || (car() && car().id);
+    const c = CARS.find(x => x.id === id) || car();
+
+    const fallback = img.getAttribute('data-fallback');
+    if (fallback) {                       // 누끼 실패 → 같은 차의 원본 사진
+      img.removeAttribute('data-fallback');
+      img.classList.remove('ctcut');
+      const box = img.closest('.ctimg');
+      if (box) box.classList.remove('cut');
+      const fig = img.closest('.cartop');
+      if (fig) fig.classList.remove('cut');
+      img.src = fallback;
+      return;
+    }
+
+    if (id && PHOTOS[id]) {
+      delete PHOTOS[id];
+      try { localStorage.setItem('ctg.photos', JSON.stringify(PHOTOS)); } catch (err) {}
+    }
+    if (split && id === (car() && car().id)) {
       const f = document.getElementById('cartop');
-      if (f && f.classList.contains('hasphoto')) {
+      if (f && (f.classList.contains('hasphoto') || f.classList.contains('dgm'))) {
         const box = document.createElement('div');
         box.innerHTML = carDiagramHtml(c, trim(c));
         const next = box.firstElementChild;
         if (next) f.replaceWith(next);
       }
-    } else {
+    } else if (!split) {
       const f = document.getElementById('carphoto');
       if (f) f.remove();
     }

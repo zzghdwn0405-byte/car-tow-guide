@@ -650,14 +650,17 @@ html.split .scbody .step p{font-size:12.4px;line-height:1.58}
 html.split .panebody>.memo{margin-top:14px}
 html.split .panebody>.sources{margin-top:12px}
 
-/* 본문 상단 — 실사 사진(있으면) / SVG 도식(없으면). 두 경우 높이가 같아 바뀌어도 밀리지 않는다 */
-html.split .cartop{margin:10px auto 0;padding:0;width:min(100%,calc(38vh * 2.36))}
+/* 본문 상단 — 누끼 컷아웃(있으면) / 실사 사진 / SVG 도식. 세 경우 높이가 같아 바뀌어도 밀리지 않는다 */
+html.split .cartop{margin:10px auto 0;padding:0;width:min(100%,calc(38vh * 2.3))}
 html.split .ctimg{
-  position:relative;width:100%;aspect-ratio:26/11;border-radius:14px;overflow:hidden;
+  position:relative;width:100%;aspect-ratio:1000/435;border-radius:14px;overflow:hidden;
   border:1px solid var(--line);background:var(--field);
 }
 html.split .ctimg img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 html.split .ctimg svg{display:block;width:100%;height:100%}
+/* 누끼 — 어두운 스튜디오 그라데이션 위의 투명 차량. 다크·라이트 모두 같은 톤 */
+html.split .ctimg.cut{border-color:rgba(255,255,255,.10);background:radial-gradient(80% 136% at 50% 4%,#2F3A48 0%,#1C242F 44%,#090D13 100%)}
+:root[data-theme="light"] html.split .ctimg.cut{border-color:#D9DEE6;background:radial-gradient(80% 136% at 50% 4%,#3E4958 0%,#252D38 44%,#12171F 100%)}
 html.split .ctbadge{
   position:absolute;left:8px;bottom:7px;padding:3px 7px;border-radius:6px;
   background:rgba(4,6,10,.62);color:#fff;font-size:10px;font-weight:700;letter-spacing:-.01em;
