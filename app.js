@@ -411,7 +411,7 @@
     return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars/' + f;
   }
   function photoCredit(p) {
-    const txt = '출처: ' + [p.source || '사진', p.license].filter(Boolean).join(' · ');
+    const txt = '출처: ' + [p.source || '사진', p.author, p.license].filter(Boolean).join(' · ');
     return p.page
       ? `<a class="ctsrc" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(txt)}</a>`
       : `<span class="ctsrc">${esc(txt)}</span>`;
