@@ -416,7 +416,7 @@
           ${t.tow ? `<div class="warnbox">${svg(ICON.warn, 2.1)}<div><b>견인 방법</b><span>${esc(t.tow)}</span></div></div>` : ''}
         </div>
 
-        ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>확인 중인 사항</b><p>${esc(c.note)}</p></div></div>` : ''}
+        ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>${c.status === '공식' ? '근거 메모' : '확인 중인 사항'}</b><p>${esc(c.note)}</p></div></div>` : ''}
 
         <div class="psi ${ps.unknown ? 'unknown' : ''}">
           <span class="pic">${svg(ICON.gauge, 1.8)}</span>
@@ -532,7 +532,12 @@
         <div class="tip"><span class="k">SAFE</span><p>(+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>`;
     }
     const h = c.hook || {};
+    const loadBlock = c.load && c.load.length ? `
+      <div class="sl"><b>적재·견인 방법</b><span>${c.load.length}가지 · 위에서부터</span></div>
+      <div class="steps">${steps(c.load)}</div>
+      ${srcLine(c, 'tow')}` : '';
     return `
+      ${loadBlock}
       <div class="sl"><b>구난고리 보관 · 장착</b><span>HOOK</span></div>
       <div class="hookcard">
         <div class="hrow"><span class="hi">${svg(ICON.pin, 1.9)}</span><div><b>보관 위치</b><p>${esc(h.store || '차종 매뉴얼/트렁크 공구함 확인')}</p></div></div>
@@ -548,7 +553,7 @@
       </div>
       <div class="sl"><b>중립(N) · 견인 절차</b><span>${String(c.tow.length).padStart(2, '0')} STEP</span></div>
       <div class="steps">${steps(c.tow)}</div>
-      ${srcLine(c, 'tow')}
+      ${c.load && c.load.length ? '' : srcLine(c, 'tow')}
       <div class="tip"><span class="k">HOOK</span><p>구난고리는 <b>견인 전용</b>입니다. 차체를 들어올리거나 옆으로 당기는 용도로 쓰지 마세요. 커버는 탈거 방향을 확인하고, 재장착 시 딸깍 소리까지 눌러 끼웁니다.</p></div>`;
   }
 
