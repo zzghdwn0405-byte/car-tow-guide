@@ -9,7 +9,9 @@
   "model": "Ioniq 5 (2024 PE)",
   "w": 1000,
   "h": 435,
-  "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다."
+  "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다.",
+  "cutW": 1000,
+  "cutH": 435
  },
  "ev6": {
   "file": "imgs/cars/ev6.jpg",
@@ -19,7 +21,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2021_Kia_EV6_GT-Line_S.jpg",
   "model": "EV6 GT-Line",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/ev6.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "tesla": {
   "file": "imgs/cars/tesla.jpg",
@@ -29,37 +34,49 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_%282023%29_Autofr%C3%BChling_Ulm_IMG_9282.jpg",
   "model": "Model 3 Highland",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/tesla.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "porter": {
   "file": "imgs/cars/porter.jpg",
-  "source": "위키미디어 공용",
-  "author": "Benespit",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:00_hyundai_porter_2.jpg",
-  "model": "Porter II",
-  "w": 1000,
-  "h": 435
+  "source": "제조사 공식 자료",
+  "author": "Hyundai Motor Company",
+  "license": "제조사 제공",
+  "page": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000171778",
+  "model": "Porter II Electric (2025)",
+  "w": 950,
+  "h": 413,
+  "cut": "imgs/cars_cut/porter.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "bongo": {
   "file": "imgs/cars/bongo.jpg",
-  "source": "위키미디어 공용",
-  "author": "Benespit",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:00_KIA_BONGO3_EV_1.jpg",
-  "model": "Bongo III EV",
-  "w": 950,
-  "h": 413
+  "source": "제조사 공식 자료",
+  "author": "Kia Corporation",
+  "license": "제조사 제공",
+  "page": "https://www.kia.com/kr/vehicles/bongo3-ev/gallery",
+  "model": "Bongo III EV (2026)",
+  "w": 888,
+  "h": 386,
+  "cut": "imgs/cars_cut/bongo.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "ray": {
   "file": "imgs/cars/ray.jpg",
-  "source": "위키미디어 공용",
-  "author": "Benespit",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:0_Kia_Ray_5.jpg",
-  "model": "Ray",
-  "w": 1200,
-  "h": 522
+  "source": "제조사 공식 자료",
+  "author": "Kia Corporation",
+  "license": "제조사 제공",
+  "page": "https://www.kia.com/kr/vehicles/ray-ev/gallery",
+  "model": "Ray EV (2024)",
+  "w": 888,
+  "h": 386,
+  "cut": "imgs/cars_cut/ray.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "casper": {
   "file": "imgs/cars/casper.jpg",
@@ -69,7 +86,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Casper_Electric_front_view.png",
   "model": "Casper Electric AX1",
   "w": 822,
-  "h": 358
+  "h": 358,
+  "cut": "imgs/cars_cut/casper.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "torres": {
   "file": "imgs/cars/torres.jpg",
@@ -79,7 +99,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:KGM_Torres_EVX_U100_Latte_Greige_%285%29.jpg",
   "model": "Torres EVX",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/torres.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "eclass": {
   "file": "imgs/cars/eclass.jpg",
@@ -89,7 +112,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W214_1X7A1841.jpg",
   "model": "E-Class W214",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/eclass.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "eqe": {
   "file": "imgs/cars/eqe.jpg",
@@ -99,7 +125,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_V295_350%2B_Classic-Days_2022_DSC_0018.jpg",
   "model": "EQE V295",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/eqe.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "bmw5": {
   "file": "imgs/cars/bmw5.jpg",
@@ -109,7 +138,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:BMW_G60_520i_1X7A2443.jpg",
   "model": "5 Series G60",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/bmw5.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "bmwix": {
   "file": "imgs/cars/bmwix.jpg",
@@ -119,7 +151,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:BMW_iX_IAA_2021_1X7A0204.jpg",
   "model": "iX I20",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/bmwix.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "bmwx5": {
   "file": "imgs/cars/bmwx5.jpg",
@@ -129,7 +164,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:BMW_G05_45e_IMG_3714.jpg",
   "model": "X5 G05",
   "w": 1200,
-  "h": 522
+  "h": 522,
+  "cut": "imgs/cars_cut/bmwx5.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "bmw3": {
   "file": "imgs/cars/bmw3.jpg",
@@ -139,7 +177,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2019_BMW_318d_SE_Automatic_2.0_Front.jpg",
   "model": "3 Series G20",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/bmw3.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "sclass": {
   "file": "imgs/cars/sclass.jpg",
@@ -149,7 +190,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W223_IMG_3951.jpg",
   "model": "S-Class W223",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/sclass.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "glc": {
   "file": "imgs/cars/glc.jpg",
@@ -159,7 +203,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_X254_1X7A6343.jpg",
   "model": "GLC X254",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/glc.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "gle": {
   "file": "imgs/cars/gle.jpg",
@@ -169,7 +216,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE_350_d_4MATIC_AMG_Line_%28V_167%29_%E2%80%93_f_18042021.jpg",
   "model": "GLE V167",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/gle.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "a6": {
   "file": "imgs/cars/a6.jpg",
@@ -179,7 +229,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Audi_A6_C9_IAA_2025_DSC_1920.jpg",
   "model": "A6 C9",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/a6.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "q5": {
   "file": "imgs/cars/q5.jpg",
@@ -189,7 +242,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Audi_Q5_2.0_TDI_quattro_S_line_%28GU%29_%E2%80%93_f_13102025.jpg",
   "model": "Q5 GU",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/q5.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "q7": {
   "file": "imgs/cars/q7.jpg",
@@ -199,7 +255,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Audi_Q7_4M_FL2_3.0_V6_MHEV_quattro_Satellite_Silver_Metallic_01_%28cropped%29.jpg",
   "model": "Q7 4M FL",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/q7.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "tiguan": {
   "file": "imgs/cars/tiguan.jpg",
@@ -209,7 +268,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_III_IMG_8823_%28cropped%29.jpg",
   "model": "Tiguan III CT",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/tiguan.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "xc60": {
   "file": "imgs/cars/xc60.jpg",
@@ -219,7 +281,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2018_Volvo_XC60_R-Design_D5_P-Pulse_2.0_Front.jpg",
   "model": "XC60 II",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cut": "imgs/cars_cut/xc60.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "xc90": {
   "file": "imgs/cars/xc90.jpg",
@@ -229,17 +294,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg",
   "model": "XC90 II FL",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/xc90.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "es300h": {
   "file": "imgs/cars/es300h.jpg",
-  "source": "위키미디어 공용",
-  "author": "Alexander Migl",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Lexus_ES_350_%28GSZ10%29_IMG_4332.jpg",
-  "model": "ES (GSZ10)",
-  "w": 1000,
-  "h": 435
+  "source": "제조사 공식 자료",
+  "author": "Lexus USA Newsroom",
+  "license": "제조사 제공",
+  "page": "https://pressroom.lexus.com/vehicle/2021-lexus-es-hybrid/",
+  "model": "ES 300h XZ10 (2021)",
+  "w": 1100,
+  "h": 478,
+  "cut": "imgs/cars_cut/es300h.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "cayenne": {
   "file": "imgs/cars/cayenne.jpg",
@@ -249,7 +320,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_%28III%2C_Facelift%29_%E2%80%93_f_01012025.jpg",
   "model": "Cayenne III FL",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/cayenne.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "taycan": {
   "file": "imgs/cars/taycan.jpg",
@@ -259,7 +333,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2020_Porsche_Taycan_4S_79kWh_Front.jpg",
   "model": "Taycan J1",
   "w": 1000,
-  "h": 431
+  "h": 431,
+  "cut": "imgs/cars_cut/taycan.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "wrangler": {
   "file": "imgs/cars/wrangler.jpg",
@@ -269,7 +346,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Unlimited_%28JL%29_PHEV_IMG_5808.jpg",
   "model": "Wrangler JL",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/wrangler.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "grandcherokee": {
   "file": "imgs/cars/grandcherokee.jpg",
@@ -279,7 +359,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2022_Jeep_Grand_Cherokee_Summit_Reserve_4x4_in_Bright_White%2C_Front_Left%2C_01-16-2022.jpg",
   "model": "Grand Cherokee WL",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/grandcherokee.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "gv80": {
   "file": "imgs/cars/gv80.jpg",
@@ -289,7 +372,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2021_Genesis_GV80_3.5T_Advanced%2C_front_left%2C_09-09-2023.jpg",
   "model": "GV80 JX1",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cut": "imgs/cars_cut/gv80.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "ev9": {
   "file": "imgs/cars/ev9.jpg",
@@ -299,7 +385,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kia_EV9_1X7A2472.jpg",
   "model": "EV9 MV",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/ev9.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "ev3": {
   "file": "imgs/cars/ev3.jpg",
@@ -309,7 +398,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kia_EV3_GT-Line_Automesse_Ludwigsburg_2025_DSC_2635_%28cropped%29.jpg",
   "model": "EV3 SV",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/ev3.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "konahev": {
   "file": "imgs/cars/konahev.jpg",
@@ -319,7 +411,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2017_Hyundai_Kona_Premium_SE_1.0_Front.jpg",
   "model": "Kona OS",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/konahev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "sonatahev": {
   "file": "imgs/cars/sonatahev.jpg",
@@ -329,17 +424,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Sonata_SEL%2C_front_right.jpg",
   "model": "Sonata DN8 FL",
   "w": 1200,
-  "h": 507
+  "h": 507,
+  "cut": "imgs/cars_cut/sonatahev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "grandeurhev": {
   "file": "imgs/cars/grandeurhev.jpg",
   "source": "위키미디어 공용",
-  "author": "Benespit",
+  "author": "Ki hoon",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:0_Hyundai_Grandeur_%28IG%29_1.jpg",
-  "model": "Grandeur IG",
-  "w": 900,
-  "h": 391
+  "page": "https://commons.wikimedia.org/wiki/File:20200203_Hyundai_Grandeur_Front-side.png",
+  "model": "Grandeur IG (2020, 페이스리프트)",
+  "w": 1000,
+  "h": 435,
+  "cut": "imgs/cars_cut/grandeurhev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "tucsonhev": {
   "file": "imgs/cars/tucsonhev.jpg",
@@ -347,10 +448,13 @@
   "author": "Hyundai Motor Company",
   "license": "제조사 제공",
   "page": "https://www.hyundai.news/eu/models/suv/tucson/images.html",
-  "model": "Tucson NX4 (2026)",
+  "model": "Tucson NX4 (2026, 페이스리프트)",
   "w": 1200,
   "h": 522,
-  "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다."
+  "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다.",
+  "cut": "imgs/cars_cut/tucsonhev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "santafehev": {
   "file": "imgs/cars/santafehev.jpg",
@@ -358,9 +462,13 @@
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey%2C_front_left%2C_2024-06-30.jpg",
-  "model": "Santa Fe MX5",
+  "model": "Santa Fe MX5 (2024)",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/santafehev.webp",
+  "cutW": 1000,
+  "cutH": 435,
+  "note": "촬영 사진 앞 범퍼의 딜러 명판(WORLD CARS)을 지운 변형본이다(차체 손상 없이 주변 범퍼 색으로 채움)."
  },
  "konasx2hev": {
   "file": "imgs/cars/konasx2hev.jpg",
@@ -370,7 +478,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_N_Line_%28SX2%29_DSC_8250.jpg",
   "model": "Kona SX2",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/konasx2hev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "k5hev": {
   "file": "imgs/cars/k5hev.jpg",
@@ -380,7 +491,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2022_Kia_K5_GT-Line_in_Pacific_Blue%2C_Front_Left%2C_09-05-2022.jpg",
   "model": "K5 DL3",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cut": "imgs/cars_cut/k5hev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "k8hev": {
   "file": "imgs/cars/k8hev.jpg",
@@ -390,7 +504,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kia_K8_Hybrid_GL3_HEV_Snow_White_Pearl_%281%29_%28cropped%29.jpg",
   "model": "K8 GL3 HEV",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/k8hev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "sportagehev": {
   "file": "imgs/cars/sportagehev.jpg",
@@ -400,7 +517,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2025_Kia_Sportage_S_front_only.jpg",
   "model": "Sportage NQ5 FL",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/sportagehev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "avantehev": {
   "file": "imgs/cars/avantehev.jpg",
@@ -410,17 +530,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver%2C_front_left%2C_04-04-2026.jpg",
   "model": "Avante CN7",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cut": "imgs/cars_cut/avantehev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "grandeurhev2": {
   "file": "imgs/cars/grandeurhev2.jpg",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_Calligraphy_GN7_Biophilic_Blue_Pearl_%285%29_%28cropped%29.jpg",
-  "model": "Grandeur GN7",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_GN7_Yugi_Bronze_Metallic_(14).jpg",
+  "model": "Grandeur GN7 (2025)",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/grandeurhev2.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "sorentohev": {
   "file": "imgs/cars/sorentohev.jpg",
@@ -430,7 +556,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2024_Kia_Sorento_X-Line_SX_Prestige_%28facelift%29%2C_front_12.20.24.jpg",
   "model": "Sorento MQ4 FL",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/sorentohev.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "sorento": {
   "file": "imgs/cars/sorento.jpg",
@@ -441,7 +570,9 @@
   "page": "https://commons.wikimedia.org/wiki/File:2024_Kia_Sorento_X-Line_SX_Prestige_%28facelift%29%2C_front_12.20.24.jpg",
   "model": "Sorento MQ4 FL",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cutW": 1000,
+  "cutH": 435
  },
  "santafe": {
   "file": "imgs/cars/santafe.jpg",
@@ -450,9 +581,12 @@
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey%2C_front_left%2C_2024-06-30.jpg",
-  "model": "Santa Fe MX5",
+  "model": "Santa Fe MX5 (2024)",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cutW": 1000,
+  "cutH": 435,
+  "note": "촬영 사진 앞 범퍼의 딜러 명판(WORLD CARS)을 지운 변형본이다(차체 손상 없이 주변 범퍼 색으로 채움)."
  },
  "tucson": {
   "file": "imgs/cars/tucson.jpg",
@@ -461,10 +595,12 @@
   "author": "Hyundai Motor Company",
   "license": "제조사 제공",
   "page": "https://www.hyundai.news/eu/models/suv/tucson/images.html",
-  "model": "Tucson NX4 (2026)",
+  "model": "Tucson NX4 (2026, 페이스리프트)",
   "w": 1200,
   "h": 522,
-  "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다."
+  "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다.",
+  "cutW": 1000,
+  "cutH": 435
  },
  "sportage": {
   "file": "imgs/cars/sportage.jpg",
@@ -475,7 +611,9 @@
   "page": "https://commons.wikimedia.org/wiki/File:2025_Kia_Sportage_S_front_only.jpg",
   "model": "Sportage NQ5 FL",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cutW": 1000,
+  "cutH": 435
  },
  "grandeur": {
   "file": "imgs/cars/grandeur.jpg",
@@ -483,10 +621,12 @@
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_Calligraphy_GN7_Biophilic_Blue_Pearl_%285%29_%28cropped%29.jpg",
-  "model": "Grandeur GN7",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_GN7_Yugi_Bronze_Metallic_(14).jpg",
+  "model": "Grandeur GN7 (2025)",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cutW": 1000,
+  "cutH": 435
  },
  "avante": {
   "file": "imgs/cars/avante.jpg",
@@ -497,7 +637,9 @@
   "page": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver%2C_front_left%2C_04-04-2026.jpg",
   "model": "Avante CN7",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cutW": 1000,
+  "cutH": 435
  },
  "k8": {
   "file": "imgs/cars/k8.jpg",
@@ -508,7 +650,9 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kia_K8_Hybrid_GL3_HEV_Snow_White_Pearl_%281%29_%28cropped%29.jpg",
   "model": "K8 GL3 HEV",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cutW": 1000,
+  "cutH": 435
  },
  "k5": {
   "file": "imgs/cars/k5.jpg",
@@ -518,7 +662,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2022_Kia_K5_GT-Line_in_Pacific_Blue%2C_Front_Left%2C_09-05-2022.jpg",
   "model": "K5 DL3",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cut": "imgs/cars_cut/k5.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "palisade": {
   "file": "imgs/cars/palisade.jpg",
@@ -528,7 +675,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Palisade_2.5T_Calligraphy_LX3_Creamy_White_Pearl_%2846%29_%28cropped%29.jpg",
   "model": "Palisade LX3",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/palisade.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "staria": {
   "file": "imgs/cars/staria.jpg",
@@ -538,7 +688,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Staria_1X7A0321.jpg",
   "model": "Staria US4",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/staria.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "ioniq6": {
   "file": "imgs/cars/ioniq6.jpg",
@@ -548,27 +701,36 @@
   "page": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Ioniq_6_Limited%2C_front_4.27.23.jpg",
   "model": "Ioniq 6 CE1",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cut": "imgs/cars_cut/ioniq6.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "porter2": {
   "file": "imgs/cars/porter2.jpg",
-  "source": "위키미디어 공용",
-  "author": "Benespit",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:00_hyundai_porter_2.jpg",
-  "model": "Porter II",
-  "w": 1000,
-  "h": 435
+  "source": "제조사 공식 자료",
+  "author": "Hyundai Motor Company",
+  "license": "제조사 제공",
+  "page": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000123311",
+  "model": "Porter II (2024, LPG)",
+  "w": 960,
+  "h": 418,
+  "cut": "imgs/cars_cut/porter2.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "bongo3": {
   "file": "imgs/cars/bongo3.jpg",
-  "source": "위키미디어 공용",
-  "author": "Benespit",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:00_KIA_BONGO3_EV_1.jpg",
-  "model": "Bongo III EV",
-  "w": 950,
-  "h": 413
+  "source": "제조사 공식 자료",
+  "author": "Kia Corporation",
+  "license": "제조사 제공",
+  "page": "https://www.kia.com/kr/vehicles/bongo3/gallery",
+  "model": "Bongo III (2026, 1톤 4WD)",
+  "w": 888,
+  "h": 386,
+  "cut": "imgs/cars_cut/bongo3.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "kona": {
   "file": "imgs/cars/kona.jpg",
@@ -578,7 +740,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_N_Line_%28SX2%29_DSC_8250.jpg",
   "model": "Kona SX2",
   "w": 950,
-  "h": 413
+  "h": 413,
+  "cut": "imgs/cars_cut/kona.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "niro": {
   "file": "imgs/cars/niro.jpg",
@@ -588,7 +753,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kia_Niro_%28SG2%29_PHEV_Leonberg_2022_1X7A0474.jpg",
   "model": "Niro SG2",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/niro.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "rayice": {
   "file": "imgs/cars/rayice.jpg",
@@ -598,17 +766,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:0_Kia_Ray_5.jpg",
   "model": "Ray",
   "w": 1200,
-  "h": 522
+  "h": 522,
+  "cut": "imgs/cars_cut/rayice.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "sonatalf": {
   "file": "imgs/cars/sonatalf.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:0_Hyundai_Sonata_%28LF%29_0.jpg",
-  "model": "Sonata LF",
-  "w": 1000,
-  "h": 435
+  "page": "https://commons.wikimedia.org/wiki/File:0_Hyundai_Sonata_(LF)_2.jpg",
+  "model": "Sonata LF (2017, 페이스리프트)",
+  "w": 950,
+  "h": 413,
+  "cut": "imgs/cars_cut/sonatalf.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "grandeurhg": {
   "file": "imgs/cars/grandeurhg.jpg",
@@ -618,7 +792,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:13_Hyundai_Grandeur_%28HG%29.jpg",
   "model": "Grandeur HG",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cut": "imgs/cars_cut/grandeurhg.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "k5tf": {
   "file": "imgs/cars/k5tf.jpg",
@@ -628,7 +805,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2011_Kia_Optima_SX_--_04-18-2011.jpg",
   "model": "Optima TF",
   "w": 1200,
-  "h": 522
+  "h": 522,
+  "cut": "imgs/cars_cut/k5tf.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "avanteMD": {
   "file": "imgs/cars/avanteMD.jpg",
@@ -638,7 +818,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2012_Hyundai_Elantra_%28MD2%29_Elite_sedan_%282015-07-03%29_01.jpg",
   "model": "Elantra MD",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/avanteMD.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "k3": {
   "file": "imgs/cars/k3.jpg",
@@ -648,7 +831,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2015_Kia_Forte_01.jpg",
   "model": "Forte YD",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/k3.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "k7premier": {
   "file": "imgs/cars/k7premier.jpg",
@@ -658,7 +844,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2016_Kia_Cadenza_in_Platinum_Graphite%2C_Front_Right%2C_08-02-2022.jpg",
   "model": "K7 YG",
   "w": 1000,
-  "h": 435
+  "h": 435,
+  "cut": "imgs/cars_cut/k7premier.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "sonata2020": {
   "file": "imgs/cars/sonata2020.jpg",
@@ -668,7 +857,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:2020_Hyundai_Sonata_SE%2C_front_left%2C_12-08-2022.jpg",
   "model": "Sonata DN8 FL",
   "w": 1100,
-  "h": 478
+  "h": 478,
+  "cut": "imgs/cars_cut/sonata2020.webp",
+  "cutW": 1000,
+  "cutH": 435
  },
  "_note": "차종 사진 출처 — 위키미디어 공용(CC·퍼블릭도메인, 저작자·라이선스·원문 링크 표기) 중심, 일부는 제조사 공식 보도자료 이미지(저작권 제조사, 앱 내 재배포·상업적 이용 금지 전제). 앱 상단 배너(가로:세로 약 2.3:1)에 맞춰 1200px 이내·JPEG 품질 85로 압축. 배경 제거본(cut)은 rembg 누끼를 1000x435 투명 WebP로 만든 변형본이며, 캡션에 ‘배경 제거(변형)’으로 표기한다(원본 라이선스 유지)."
 }

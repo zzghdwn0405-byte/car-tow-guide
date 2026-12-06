@@ -40,6 +40,24 @@ def load_src(cid, src_dir):
     raise FileNotFoundError(cid)
 
 
+def decontaminate(rgba):
+    """가장자리 색 번짐 제거 — 반투명 테두리 픽셀의 색을 가장 가까운 불투명(차체) 픽셀 색으로 바꾼다.
+
+    잔디·하늘·아스팔트가 차체 윤곽에 얇게 남아 초록/회색 띠로 보이던 문제를 없앤다.
+    알파(모양)는 그대로 두고 RGB만 갈아끼운다.
+    """
+    a = np.array(rgba.split()[-1])
+    core = a >= 245
+    if not core.any():
+        return rgba
+    idx = ndimage.distance_transform_edt(~core, return_distances=False, return_indices=True)
+    arr = np.array(rgba)                      # RGBA
+    filled = arr[idx[0], idx[1], :3]
+    edge = (a > 0) & ~core
+    arr[edge, :3] = filled[edge]
+    return Image.fromarray(arr, 'RGBA')
+
+
 def clean_alpha(rgba):
     """잔여 섬 제거 + 구멍 메움 + 1px 침식/펴짐(배경색 번짐 제거)."""
     a = np.array(rgba.split()[-1])
@@ -97,6 +115,7 @@ def build(cid, src_dir, session, quality=82, shadow=True):
     from rembg import remove
     cut = remove(im, session=session)
     cut = clean_alpha(cut)
+    cut = decontaminate(cut)
     bb = alpha_bbox(cut)
     if not bb:
         return None, {'id': cid, 'flag': 'empty-alpha', 'src': src}
