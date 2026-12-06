@@ -581,12 +581,15 @@
   }
   const shortLoc = s => String(s || '').split('(')[0].split('—')[0].trim();
 
-  function b12Hero(kind, b) {
-    const label = B12_LABEL[kind] || kind;
-    let sub = '';
-    if (kind === 'reset') sub = shortLoc(b && b.reset_loc) || '리셋 버튼 위치는 실차 확인';
-    else if (kind === 'jump_only') sub = shortLoc(b && b.jump_pos) || '리셋 버튼 없이 점프 단자로만 시동';
-    else if (kind === 'normal') sub = shortLoc(b && b.jump_pos) || '리셋 버튼 없음 — 일반 12V 배터리 점프';
+  function b12Hero(kind, b, o) {
+    o = o || {};
+    const label = o.label || B12_LABEL[kind] || kind;
+    let sub = o.sub || '';
+    if (!o.sub) {
+      if (kind === 'reset') sub = shortLoc(b && b.reset_loc) || '리셋 버튼 위치는 실차 확인';
+      else if (kind === 'jump_only') sub = shortLoc(b && b.jump_pos) || '리셋 버튼 없이 점프 단자로만 시동';
+      else if (kind === 'normal') sub = shortLoc(b && b.jump_pos) || '리셋 버튼 없음 — 일반 12V 배터리 점프';
+    }
     const chip = (kind === 'reset' && b && b.reset_window)
       ? `<span class="b12chip">${esc(b.reset_window)} 안에 시동</span>` : '';
     return `
@@ -605,7 +608,7 @@
     if (!b || !b.kind) {
       return `
         <div class="b12card">
-          ${b12Hero('unknown', b)}
+          ${b12Hero('unknown', b, { label: '12V 리셋 유무 미확인', sub: '실차 확인 — 리셋 버튼부터 보세요' })}
           <div class="b12body">
             <div class="b12empty">이 차종의 12V 방전 대응은 아직 취급설명서로 확인하지 못했습니다. 하이브리드 중에는 리셋 버튼이 있는 차가 있으니 실차에서 먼저 확인하세요.</div>
           </div>
