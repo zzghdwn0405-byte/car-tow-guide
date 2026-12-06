@@ -42,7 +42,7 @@
  "porter": {
   "file": "imgs/cars/porter.jpg",
   "source": "제조사 공식 자료",
-  "author": "Hyundai Motor Company",
+  "author": "Hyundai",
   "license": "제조사 제공",
   "page": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000171778",
   "model": "Porter II Electric (2025)",
@@ -55,7 +55,7 @@
  "bongo": {
   "file": "imgs/cars/bongo.jpg",
   "source": "제조사 공식 자료",
-  "author": "Kia Corporation",
+  "author": "Kia",
   "license": "제조사 제공",
   "page": "https://www.kia.com/kr/vehicles/bongo3-ev/gallery",
   "model": "Bongo III EV (2026)",
@@ -68,7 +68,7 @@
  "ray": {
   "file": "imgs/cars/ray.jpg",
   "source": "제조사 공식 자료",
-  "author": "Kia Corporation",
+  "author": "Kia",
   "license": "제조사 제공",
   "page": "https://www.kia.com/kr/vehicles/ray-ev/gallery",
   "model": "Ray EV (2024)",
@@ -302,7 +302,7 @@
  "es300h": {
   "file": "imgs/cars/es300h.jpg",
   "source": "제조사 공식 자료",
-  "author": "Lexus USA Newsroom",
+  "author": "Lexus",
   "license": "제조사 제공",
   "page": "https://pressroom.lexus.com/vehicle/2021-lexus-es-hybrid/",
   "model": "ES 300h XZ10 (2021)",
@@ -709,7 +709,7 @@
  "porter2": {
   "file": "imgs/cars/porter2.jpg",
   "source": "제조사 공식 자료",
-  "author": "Hyundai Motor Company",
+  "author": "Hyundai",
   "license": "제조사 제공",
   "page": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000123311",
   "model": "Porter II (2024, LPG)",
@@ -722,7 +722,7 @@
  "bongo3": {
   "file": "imgs/cars/bongo3.jpg",
   "source": "제조사 공식 자료",
-  "author": "Kia Corporation",
+  "author": "Kia",
   "license": "제조사 제공",
   "page": "https://www.kia.com/kr/vehicles/bongo3/gallery",
   "model": "Bongo III (2026, 1톤 4WD)",
