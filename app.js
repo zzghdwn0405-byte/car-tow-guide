@@ -637,14 +637,19 @@
     const rail = document.getElementById('quickrail');
     if (!pb || !rail) return;
     const cards = Array.from(pb.querySelectorAll('.scard'));
+    let lastJump = '', jumping = false, jt = 0;
     const mark = () => {
-      if (!rail.offsetParent) return;
-      let cur = cards[0] || null, best = -Infinity;
+      if (jumping || !rail.offsetParent) return;
+      let best = -Infinity;
+      let cands = [];
       const top = pb.getBoundingClientRect().top;
       cards.forEach(el => {
         const y = el.getBoundingClientRect().top - top;
-        if (y <= 14 && y > best) { best = y; cur = el; }
+        if (y > 14) return;
+        if (y > best) { best = y; cands = [el]; } else if (y === best) cands.push(el);
       });
+      // 가로 2열이면 같은 높이의 카드가 둘이다 — 마지막에 누른 카드를 우선
+      const cur = cands.find(e => e.dataset.sec === lastJump) || cands[0] || cards[0] || null;
       const sec = cur ? cur.dataset.sec : '';
       rail.querySelectorAll('.qbtn').forEach(b => b.classList.toggle('on', b.dataset.jump === sec));
     };
@@ -652,6 +657,10 @@
       const el = pb.querySelector('.scard[data-sec="' + b.dataset.jump + '"]');
       if (!el) return;
       const y = el.getBoundingClientRect().top - pb.getBoundingClientRect().top + pb.scrollTop - 8;
+      lastJump = b.dataset.jump;
+      jumping = true;
+      clearTimeout(jt);
+      jt = setTimeout(() => { jumping = false; }, 700);
       try { pb.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { pb.scrollTop = Math.max(0, y); }
       rail.querySelectorAll('.qbtn').forEach(x => x.classList.toggle('on', x === b));
     });
