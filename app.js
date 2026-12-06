@@ -113,13 +113,16 @@
   const fieldOf = (c, section) => evidOf(c, section).filter(e => FIELD_TYPES.includes(e.type));
   const locShort = loc => String(loc || '').split('>').pop().trim();
   function srcLine(c, section) {
-    const list = officialOf(c, section);
+    let list = officialOf(c, section);
+    if (!list.length && section === 'tow') list = officialOf(c, 'drive'); // 견인 근거는 구동 문서에 있는 경우가 많다
     if (list.length) {
       const more = list.length > 1 ? ` 외 ${list.length - 1}` : '';
       return `<div class="srcline">출처: ${esc(SRC_LABEL[list[0].type] || list[0].type)} · ${esc(locShort(list[0].loc))}${more}</div>`;
     }
     const s = (c.sources || [])[0];
-    return s ? `<div class="srcline pending">출처: ${esc(s)} <em>· 장·페이지 확인 전</em></div>` : '';
+    if (!s) return '';
+    const hasPage = /p\.\s?\d+|\d+\s?p\b|페이지/.test(s);
+    return `<div class="srcline pending">출처: ${esc(s)}${hasPage ? '' : ' <em>· 장·페이지 확인 전</em>'}</div>`;
   }
 
   /* ── helpers ── */
