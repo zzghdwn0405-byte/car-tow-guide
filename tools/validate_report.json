@@ -1,0 +1,2029 @@
+{
+  "generatedAt": "2026-12-06T00:27:37.482Z",
+  "source": "data.js",
+  "rule": "공식 근거(취급설명서>ERG·정비지침서>공식 카탈로그)만 구동·공기압·점프·고리·비상키 확정. field/community는 문열기 노하우 전용.",
+  "totals": {
+    "cars": 31,
+    "PASS": 0,
+    "HOLD": 31,
+    "FAIL": 0
+  },
+  "gate": {
+    "publishable": [],
+    "legacyWithoutEvidence": [
+      "ev3",
+      "ev9",
+      "es300h",
+      "sclass",
+      "xc60",
+      "a6",
+      "xc90",
+      "q5",
+      "tesla",
+      "ray",
+      "ev6",
+      "eclass",
+      "eqe",
+      "gle",
+      "q7",
+      "gv80",
+      "grandcherokee",
+      "wrangler",
+      "cayenne",
+      "taycan",
+      "tiguan",
+      "ioniq5",
+      "casper",
+      "bmw3",
+      "bmw5",
+      "bmwx5",
+      "glc",
+      "torres",
+      "bmwix"
+    ],
+    "blockedNew": []
+  },
+  "cars": [
+    {
+      "id": "ev3",
+      "name": "기아 EV3",
+      "status": "공식",
+      "drive": "FF/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "ev9",
+      "name": "기아 EV9",
+      "status": "공식",
+      "drive": "RR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "es300h",
+      "name": "렉서스 ES300h",
+      "status": "공식",
+      "drive": "FF",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "sclass",
+      "name": "벤츠 S클래스",
+      "status": "공식",
+      "drive": "FR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "xc60",
+      "name": "볼보 XC60",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "a6",
+      "name": "아우디 A6",
+      "status": "공식",
+      "drive": "FF/AWD/AWD/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "xc90",
+      "name": "볼보 XC90",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "name": "아우디 Q5",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "tesla",
+      "name": "테슬라 모델3 / 모델Y",
+      "status": "공식",
+      "drive": "RR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "ray",
+      "name": "기아 레이 EV",
+      "status": "공식",
+      "drive": "FF",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "bongo",
+      "name": "기아 봉고3 EV",
+      "status": "공식",
+      "drive": "FR",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "ev6",
+      "name": "기아 EV6",
+      "status": "공식",
+      "drive": "RR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "eclass",
+      "name": "벤츠 E클래스",
+      "status": "공식",
+      "drive": "FR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "eqe",
+      "name": "벤츠 EQE",
+      "status": "2차 확인",
+      "drive": "RR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "gle",
+      "name": "벤츠 GLE",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "name": "아우디 Q7",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "gv80",
+      "name": "제네시스 GV80",
+      "status": "공식",
+      "drive": "FR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "grandcherokee",
+      "name": "지프 그랜드체로키",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "wrangler",
+      "name": "지프 랭글러",
+      "status": "공식",
+      "drive": "PT/PT",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "cayenne",
+      "name": "포르쉐 카이엔",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "taycan",
+      "name": "포르쉐 타이칸",
+      "status": "공식",
+      "drive": "RR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "tiguan",
+      "name": "폭스바겐 티구안",
+      "status": "2차 확인",
+      "drive": "FF/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "ioniq5",
+      "name": "현대 아이오닉5",
+      "status": "공식",
+      "drive": "RR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "casper",
+      "name": "현대 캐스퍼 EV",
+      "status": "공식",
+      "drive": "FF",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "porter",
+      "name": "현대 포터2 EV",
+      "status": "확인 필요",
+      "drive": "FR",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 2,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "bmw3",
+      "name": "BMW 3시리즈",
+      "status": "공식",
+      "drive": "FR/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "bmw5",
+      "name": "BMW 5시리즈",
+      "status": "공식",
+      "drive": "FR/RR/AWD/AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "bmwx5",
+      "name": "BMW X5",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "glc",
+      "name": "벤츠 GLC",
+      "status": "공식",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "status-claims-official",
+          "msg": "'공식' 표기인데 구동 근거로 확인되지 않음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "torres",
+      "name": "KG모빌리티 토레스 EVX",
+      "status": "2차 확인",
+      "drive": "FF",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "psi-no-evidence",
+          "msg": "공기압 값이 있는데 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "bmwix",
+      "name": "BMW iX",
+      "status": "2차 확인",
+      "drive": "AWD",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "drive-no-evidence",
+          "msg": "구동 공식 근거 없음 — 확인 필요"
+        },
+        {
+          "level": "HOLD",
+          "code": "jump-no-evidence",
+          "msg": "12V 점프 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        },
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": false,
+      "legacy": true,
+      "sections": {
+        "drive": {
+          "state": "unverified",
+          "values": [],
+          "official": 0,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "unverified",
+          "official": 0
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    }
+  ]
+}

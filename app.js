@@ -1,4 +1,5 @@
-/* 카투가이드 — 앱 로직 (제조사 홈 → 브랜드 목록 → 상세) */
+/* 카투가이드 — 앱 로직 (제조사 홈 → 브랜드 목록 → 상세)
+   데이터는 제조사 취급설명서에서 현장 필수 항목만 간소화한 것. 근거 없는 값은 '확인 필요'. */
 (function () {
   'use strict';
 
@@ -6,6 +7,11 @@
   const LS = { theme: 'ctg.theme', last: 'ctg.last', trims: 'ctg.trims', memo: 'ctg.memo.' };
   const BRAND_LABEL = { 'KG모빌리티': 'KG모빌리티(쌍용)' };
   const BRAND_ORDER = ['현대', '기아', '제네시스', 'KG모빌리티', '테슬라', 'BMW', '벤츠', '아우디', '폭스바겐', '볼보', '렉서스', '포르쉐', '지프'];
+  const SRC_LABEL = {
+    owner_manual: '취급설명서', erg: 'ERG', service_manual: '정비지침서', catalog: '공식 카탈로그',
+    field: '현장 노하우', community: '현장 노하우'
+  };
+  const FIELD_TYPES = ['field', 'community'];
 
   const ICON = {
     bolt: '<path d="M13 2.5 4.8 13.6h5.6L10.4 21.5 19 10.4h-5.6L13 2.5Z"/>',
@@ -23,19 +29,25 @@
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
     info: '<circle cx="12" cy="12" r="8.4"/><path d="M12 11v5M12 7.6h.01"/>',
     tow: '<path d="M3.5 18h9l2.2-6.5H20"/><circle cx="6" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M12 18h3.5M3.5 18V9h4"/>',
-    car: '<path d="M4 16v-3l2-5h12l2 5v3"/><path d="M4 16h16"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/>'
+    car: '<path d="M4 16v-3l2-5h12l2 5v3"/><path d="M4 16h16"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/>',
+    hand: '<path d="M8.5 12.5V5.8a1.7 1.7 0 0 1 3.4 0v5.4"/><path d="M11.9 11V4.6a1.7 1.7 0 0 1 3.4 0V11"/><path d="M15.3 11.4V7.2a1.6 1.6 0 0 1 3.2 0v7.2a6.4 6.4 0 0 1-6.4 6.4h-.6a6 6 0 0 1-4.8-2.4l-2.4-3.2a1.8 1.8 0 0 1 2.7-2.3l1.9 1.9"/>'
   };
   const svg = (p, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 
   const TABS = [
-    { k: 'spec', label: '구동·공기압', icon: 'gauge' },
-    { k: 'door', label: '문열기·갈고리', icon: 'key' },
-    { k: 'jump', label: '12V 점프', icon: 'bolt' },
-    { k: 'tow', label: '구난고리·견인', icon: 'hook' }
+    { k: 'spec', label: '구동·공기압' },
+    { k: 'door', label: '문열기·갈고리' },
+    { k: 'jump', label: '12V 점프' },
+    { k: 'tow', label: '구난고리·견인' }
   ];
+
+  /* 상태값: 공식 / 2차 확인 / 확인 필요 — 모르는 값은 '2차 확인' 스타일로 */
+  const STATUS_LABEL = c => (c.status === '공식' ? '공식 매뉴얼' : (c.status === '2차 확인' ? '2차 확인' : (c.status || '확인 필요')));
   const STATUS = c => c.status === '공식'
     ? `<span class="okbadge ok">${svg(ICON.check, 2.4)}공식 매뉴얼</span>`
-    : `<span class="okbadge partial">${svg(ICON.warn, 2.2)}2차 확인</span>`;
+    : `<span class="okbadge partial">${svg(ICON.warn, 2.2)}${esc(STATUS_LABEL(c))}</span>`;
+  const statusTag = c => c.status === '공식' ? ''
+    : `<span class="tag ${c.status === '2차 확인' ? 'warnT' : 'needT'}">${esc(STATUS_LABEL(c))}</span>`;
 
   const app = document.getElementById('app');
   const toastEl = document.getElementById('toast');
@@ -52,10 +64,14 @@
 
   const qs = new URLSearchParams(location.search);
   const qCar = qs.get('car');
+  const qBrand = qs.get('brand');
+  const qView = qs.get('view');
+  const startView = CARS.some(c => c.id === qCar) ? 'detail'
+    : (qView === 'all' ? 'all' : (qView === 'brand' && qBrand && CARS.some(c => c.brand === qBrand) ? 'brand' : 'home'));
   const state = {
-    view: CARS.some(c => c.id === qCar) ? 'detail' : 'home',
-    backTo: 'home',
-    brand: null,
+    view: startView,
+    backTo: startView === 'detail' ? 'home' : 'home',
+    brand: startView === 'brand' ? qBrand : null,
     carId: CARS.some(c => c.id === qCar) ? qCar : (CARS.some(c => c.id === saved.carId) ? saved.carId : CARS[0].id),
     tab: TABS.some(t => t.k === (qs.get('tab') || saved.tab)) ? (qs.get('tab') || saved.tab) : 'spec',
     query: ''
@@ -91,6 +107,21 @@
     applyTheme(theme);
   }
 
+  /* ── 근거 표기 ── */
+  const evidOf = (c, section) => ((c.evidence && c.evidence[section]) || []).filter(e => e && e.url && e.loc);
+  const officialOf = (c, section) => evidOf(c, section).filter(e => !FIELD_TYPES.includes(e.type));
+  const fieldOf = (c, section) => evidOf(c, section).filter(e => FIELD_TYPES.includes(e.type));
+  const locShort = loc => String(loc || '').split('>').pop().trim();
+  function srcLine(c, section) {
+    const list = officialOf(c, section);
+    if (list.length) {
+      const more = list.length > 1 ? ` 외 ${list.length - 1}` : '';
+      return `<div class="srcline">출처: ${esc(SRC_LABEL[list[0].type] || list[0].type)} · ${esc(locShort(list[0].loc))}${more}</div>`;
+    }
+    const s = (c.sources || [])[0];
+    return s ? `<div class="srcline pending">출처: ${esc(s)} <em>· 장·페이지 확인 전</em></div>` : '';
+  }
+
   /* ── helpers ── */
   function psiRowsOf(c, t) {
     if (t && t.psiUnknown) return null;
@@ -98,7 +129,7 @@
   }
   function psiSummary(c, t) {
     const rows = psiRowsOf(c, t);
-    if (!rows || !rows.length) return { main: '운전석 B필러 라벨 확인', sub: c.psiNote || '제조사 라벨 기준', unknown: true };
+    if (!rows || !rows.length) return { main: 'B필러 라벨 확인', sub: c.psiNote || '제조사 라벨 기준', unknown: true };
     const span = arr => {
       const vals = arr.map(v => String(v));
       if (vals.some(v => v.includes('~'))) return vals[0].includes('~') ? vals[0] : vals.join('~');
@@ -127,6 +158,56 @@
     }).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand, 'ko'));
   }
 
+  /* ── 뒤로가기 (안드로이드 백) ──
+     go(): 새 화면을 history 에 쌓는다 (브랜드·차종·전체목록·홈 이동)
+     swap(): 제자리에서 바꾼다 (탭·검색·트림)
+     back(): 한 단계 뒤로. 기록이 없으면 홈으로(홈에서는 앱 종료 = 정상) */
+  const KEYS = ['view', 'backTo', 'brand', 'carId', 'tab', 'query'];
+  let depth = 0;
+  const snap = () => ({ s: Object.fromEntries(KEYS.map(k => [k, state[k]])), depth, y: window.scrollY });
+  const keep = () => { try { history.replaceState(snap(), ''); } catch (e) {} };
+  function go(patch) {
+    keep();
+    Object.assign(state, patch);
+    depth++;
+    try { history.pushState(snap(), ''); } catch (e) {}
+    saveLast();
+    render();
+    window.scrollTo(0, 0);
+  }
+  function swap(patch) {
+    Object.assign(state, patch);
+    keep();
+    saveLast();
+    render();
+  }
+  function back() {
+    if (state.query) { swap({ query: '' }); return; }
+    if (depth > 0) { history.back(); return; }
+    swap({ view: 'home', backTo: 'home', brand: null, query: '' });
+  }
+  function initNav() {
+    if (state.view !== 'home') {
+      // 딥링크로 바로 연 경우: 아래에 홈 기록을 깔아 두어 뒤로가기 시 홈으로 오게 한다
+      const cur = snap();
+      try {
+        history.replaceState({ s: { view: 'home', backTo: 'home', brand: null, carId: cur.s.carId, tab: cur.s.tab, query: '' }, depth: 0, y: 0 }, '');
+        depth = 1;
+        history.pushState(snap(), '');
+      } catch (e) {}
+    } else {
+      depth = 0;
+      keep();
+    }
+  }
+  window.addEventListener('popstate', e => {
+    if (!e.state || !e.state.s) return;
+    Object.assign(state, e.state.s);
+    depth = e.state.depth || 0;
+    render();
+    window.scrollTo(0, e.state.y || 0);
+  });
+
   /* ── render ── */
   function render() {
     const searching = !!state.query.trim();
@@ -139,6 +220,8 @@
 
     app.innerHTML = searchBar() + body;
     document.getElementById('listBtn').classList.toggle('active', state.view !== 'home' || searching);
+    const nb = document.getElementById('navBack');
+    if (nb) nb.hidden = (state.view === 'home' && !searching);
 
     const qi = $('#q');
     if (qi) {
@@ -155,44 +238,22 @@
     if (clr) clr.onclick = () => { state.query = ''; render(); };
 
     app.querySelectorAll('[data-brand]').forEach(b => b.onclick = () => {
-      state.brand = b.dataset.brand;
-      state.view = 'brand';
-      state.backTo = 'brand';
-      state.query = '';
-      render();
-      window.scrollTo({ top: 0 });
+      go({ brand: b.dataset.brand, view: 'brand', backTo: 'brand', query: '' });
     });
     app.querySelectorAll('[data-car]').forEach(b => b.onclick = () => {
-      state.carId = b.dataset.car;
-      state.tab = 'spec';
-      state.view = 'detail';
-      if (b.dataset.from !== 'brand') state.brand = null;
-      state.query = '';
-      saveLast();
-      render();
-      window.scrollTo({ top: 0 });
+      const patch = { carId: b.dataset.car, tab: 'spec', view: 'detail', backTo: state.view === 'brand' ? 'brand' : (state.view === 'all' ? 'all' : 'home'), query: '' };
+      if (b.dataset.from !== 'brand' && state.view !== 'all') { if (state.view !== 'detail') patch.brand = null; }
+      go(patch);
     });
-    app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
-      state.view = state.view === 'detail' ? state.backTo : 'home';
-      if (state.view !== 'brand') state.brand = null;
-      render();
-      window.scrollTo({ top: 0 });
-    });
-    app.querySelectorAll('[data-home]').forEach(b => b.onclick = () => { state.view = 'home'; state.backTo = 'home'; state.brand = null; state.query = ''; render(); window.scrollTo({ top: 0 }); });
-    app.querySelectorAll('[data-all]').forEach(b => b.onclick = () => {
-      state.view = 'all'; state.backTo = 'all'; state.brand = null; state.query = ''; render(); window.scrollTo({ top: 0 });
-    });
+    app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => back());
+    app.querySelectorAll('[data-home]').forEach(b => b.onclick = () => go({ view: 'home', backTo: 'home', brand: null, query: '' }));
+    app.querySelectorAll('[data-all]').forEach(b => b.onclick = () => go({ view: 'all', backTo: 'all', brand: null, query: '' }));
     app.querySelectorAll('[data-trim]').forEach(b => b.onclick = () => {
       trimMap[state.carId] = +b.dataset.trim;
       localStorage.setItem(LS.trims, JSON.stringify(trimMap));
-      saveLast();
-      render();
+      swap({});
     });
-    app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
-      state.tab = b.dataset.tab;
-      saveLast();
-      render();
-    });
+    app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => swap({ tab: b.dataset.tab }));
 
     const mt = $('#memoToggle');
     if (mt) mt.onclick = () => {
@@ -231,6 +292,14 @@
       </div>`;
   }
 
+  const legend = `
+    <div class="legend">
+      <span class="lg"><i class="sw ok"></i>공식</span>
+      <span class="lg"><i class="sw partial"></i>2차 확인</span>
+      <span class="lg"><i class="sw need"></i>확인 필요</span>
+      <em>취급설명서로 확인된 값만 확정 표기</em>
+    </div>`;
+
   function renderHome() {
     const brands = allBrands();
     const recent = CARS.find(c => c.id === saved.carId);
@@ -238,13 +307,16 @@
       <div class="homehead">
         <div class="eyebrow"><span class="dot"></span>전 차종 ${CARS.length}종</div>
         <h2>제조사별 차종</h2>
-        <p>브랜드를 고르면 최신 모델순으로 정리됩니다. 차종을 누르면 트림별 구동방식·공기압·문열기·구난고리까지 한 화면에.</p>
+        <p>신차 출고 때 받는 제조사 취급설명서에서 현장 필수 항목만 남겼습니다. 구동·견인·12V 점프·문열기·구난고리·공기압을 한 화면에서 봅니다.</p>
       </div>
       ${recent ? `<button class="recent" data-car="${recent.id}">
         <span class="ric">${svg(ICON.car, 1.8)}</span>
         <span class="rtxt"><em>최근 본 차종</em><b>${esc(recent.name)} <i>${esc(brandLabel(recent.brand))}</i></b></span>
         <span class="chev">${svg(ICON.arrow, 2)}</span>
       </button>` : ''}
+      <div class="allrow top">
+        <button class="allbtn" data-all>${svg(ICON.search, 1.9)} 전체 차종 최신순으로 보기</button>
+      </div>
       <div class="brandgrid">
         ${brands.map(b => {
           const list = carsOf(b);
@@ -256,16 +328,13 @@
           </button>`;
         }).join('')}
       </div>
-      <div class="allrow">
-        <button class="allbtn" data-all>${svg(ICON.search, 1.9)} 전체 차종 최신순으로 보기</button>
-      </div>
-      <div class="foot">제조사 공식 매뉴얼·제원 기준. 차량별 실제 사양은 B필러 라벨과 트렁크 공구함으로 최종 확인하세요.</div>`;
+      ${legend}
+      <div class="foot">제조사 취급설명서·공식 제원에서 현장 필수 항목만 간소화했습니다. 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
   }
 
   function renderBrand() {
     const list = carsOf(state.brand);
     return `
-      <button class="backbtn" data-back>${svg(ICON.back, 2)} 목록</button>
       <div class="brandhead">
         <div class="eyebrow"><span class="dot"></span>제조사</div>
         <h2>${esc(brandLabel(state.brand))}</h2>
@@ -274,7 +343,7 @@
       <div class="rows brandrows">
         ${list.map(c => `<button class="row" data-car="${c.id}" data-from="brand">
           <div class="rmain">
-            <div class="rname">${esc(c.name)} <em>${esc(c.code || '')}</em> ${c.status === '2차 확인' ? `<span class="tag warnT">2차 확인</span>` : ''}</div>
+            <div class="rname">${esc(c.name)} <em>${esc(c.code || '')}</em> ${statusTag(c)}</div>
             <div class="rsub"><span class="ryear">${c.year}</span> ${esc(uniqueLabels(c).join(' / '))}</div>
           </div>
           <span class="chev">${svg(ICON.arrow, 2)}</span>
@@ -285,16 +354,15 @@
 
   function renderAll() {
     return `
-      <button class="backbtn" data-back>${svg(ICON.back, 2)} 목록</button>
       <div class="brandhead">
         <div class="eyebrow"><span class="dot"></span>전 차종</div>
         <h2>최신 모델순</h2>
         <p>${CARS.length}개 차종 · 제조사 구분 없이</p>
       </div>
       <div class="rows brandrows">
-        ${CARS.map(c => `<button class="row" data-car="${c.id}">
+        ${CARS.map(c => `<button class="row" data-car="${c.id}" data-from="all">
           <div class="rmain">
-            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${c.status === '2차 확인' ? `<span class="tag warnT">2차 확인</span>` : ''}</div>
+            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${statusTag(c)}</div>
             <div class="rsub"><span class="ryear">${c.year}</span> ${esc(uniqueLabels(c).join(' / '))}</div>
           </div>
           <span class="chev">${svg(ICON.arrow, 2)}</span>
@@ -310,7 +378,7 @@
       <div class="rows">
         ${rows.length ? rows.map(c => `<button class="row" data-car="${c.id}">
           <div class="rmain">
-            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${c.status === '2차 확인' ? `<span class="tag warnT">2차 확인</span>` : ''}</div>
+            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${statusTag(c)}</div>
             <div class="rsub"><span class="ryear">${c.year}</span> ${esc(uniqueLabels(c).join(' / '))}</div>
           </div>
           <span class="chev">${svg(ICON.arrow, 2)}</span>
@@ -345,8 +413,10 @@
         <div class="drive">
           <div class="dhead"><span class="lb">구동</span><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="tag">${esc(t.d)}</span></div>
           <div class="sys">${esc(t.sys)}</div>
-          ${t.tow ? `<div class="warnline">${svg(ICON.warn, 2.1)}<span>${esc(t.tow)}</span></div>` : ''}
+          ${t.tow ? `<div class="warnbox">${svg(ICON.warn, 2.1)}<div><b>견인 방법</b><span>${esc(t.tow)}</span></div></div>` : ''}
         </div>
+
+        ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>확인 중인 사항</b><p>${esc(c.note)}</p></div></div>` : ''}
 
         <div class="psi ${ps.unknown ? 'unknown' : ''}">
           <span class="pic">${svg(ICON.gauge, 1.8)}</span>
@@ -371,11 +441,35 @@
         </div>
       </div>
 
-      <details class="sources">
-        <summary>${svg(ICON.info, 2)} 근거 · 출처 ${c.sources.length}건</summary>
-        <ul>${c.sources.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-      </details>
+      ${sourcesBlock(c)}
       <div class="foot">현장 판단이 우선입니다. 구난고리·공기압은 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
+  }
+
+  function evidenceList(c) {
+    const rows = [];
+    Object.keys(c.evidence || {}).forEach(section => {
+      (c.evidence[section] || []).forEach(e => {
+        if (!e || !e.url) return;
+        const isField = FIELD_TYPES.includes(e.type);
+        rows.push(`<li class="evrow">
+          <span class="evtag ${isField ? 'field' : 'official'}">${esc(SRC_LABEL[e.type] || e.type)}</span>
+          <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.loc || '원문')}</a>
+          ${e.quote ? `<q>${esc(e.quote)}</q>` : ''}
+          ${e.value ? `<em>값 ${esc(e.value)}</em>` : ''}
+        </li>`);
+      });
+    });
+    return rows;
+  }
+
+  function sourcesBlock(c) {
+    const rows = evidenceList(c);
+    return `
+      <details class="sources">
+        <summary>${svg(ICON.info, 2)} 근거 · 출처 ${c.sources.length + rows.length}건</summary>
+        <ul>${c.sources.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+        ${rows.length ? `<div class="evtitle">장·페이지 근거</div><ul class="evlist">${rows.join('')}</ul>` : ''}
+      </details>`;
   }
 
   function renderTab(c, t) {
@@ -387,10 +481,12 @@
           <p>${esc(t.sys)}</p>
           <div class="kv"><span>허용 견인</span><b>${esc(t.tow || '차종 매뉴얼 확인')}</b></div>
         </div>
+        ${srcLine(c, 'drive')}
         <div class="sl"><b>권장 공기압</b><span>${esc(t.label)} · 냉간 psi</span></div>
         ${psiRowsOf(c, t) && psiRowsOf(c, t).length
           ? `<div class="psitable">${psiRows(psiRowsOf(c, t))}</div><div class="psinote">${svg(ICON.info, 2)} ${esc(c.psiNote || '냉간 기준 · 운전석 B필러 라벨 우선')}</div>`
           : `<div class="unknownbox">${svg(ICON.gauge, 1.9)}<div><b>운전석 B필러 라벨 확인</b><span>${esc(c.psiNote || '휠 인치·적재에 따라 값이 달라 제조사 라벨을 우선합니다.')}</span></div></div>`}
+        ${srcLine(c, 'psi')}
         <div class="sl"><b>차량 정보</b><span>확인 상태</span></div>
         <div class="factgrid">
           <div><span>브랜드</span><b>${esc(brandLabel(c.brand))}</b></div>
@@ -403,25 +499,36 @@
         <div class="tip"><span class="k">FIELD</span><p>구동방식은 트림 배지(xDrive·4MATIC·quattro·4MOTION·AWD)로 최종 확인. 배지가 없으면 실차 하부 구동축을 보세요.</p></div>`;
     }
     if (state.tab === 'door') {
+      const doorField = fieldOf(c, 'door');
       return `
-        <div class="sl"><b>비상키 · 문 열기</b><span>${String(c.door.length).padStart(2, '0')} STEP</span></div>
+        <div class="sl"><b>비상키 · 키홀</b><span>공식 · ${String(c.door.length).padStart(2, '0')} STEP</span></div>
         <div class="steps">${steps(c.door)}</div>
+        ${srcLine(c, 'door')}
+
+        <div class="sl fieldhead"><b>강제 문개방 노하우</b><span>현장 노하우</span></div>
         <div class="fieldcard">
-          <div class="fh">${svg(ICON.key, 1.9)} 웨지 · 롱리치 갈고리 실전</div>
+          <div class="fh">${svg(ICON.hand, 1.9)} 현장 노하우 · 웨지 · 롱리치 갈고리</div>
           <ol>
             <li><b>에어웨지</b>는 도어 뒤쪽(래치 쪽) 창틀과 도어 사이에 천을 대고 3~5cm만 넣어 2~3초 간격으로 천천히 팽창. 도어를 벌린 채 오래 두지 않습니다.</li>
             <li><b>롱리치 갈고리</b>는 유리 안쪽으로 넣어 실내 핸들 또는 잠금 노브를 걸어 당깁니다. 잠금 상태에서는 1번 당겨 해제, 2번 당겨 개방하는 차종이 많으니 <b>두 번 당겨</b> 확인.</li>
             <li><b>실내 잠금해제 버튼</b>(센터페시아·도어 트림)은 전원이 살아 있을 때만 작동. 방전이면 12V 점프를 먼저 합니다.</li>
             <li><b>수동 비상 레버</b>는 있는 차종만(테슬라 앞문 등). 없으면 유리 파손은 최후 수단 — 유리 각인의 <b>Laminated</b>를 먼저 확인.</li>
           </ol>
+          ${doorField.length ? `<ul class="evlist field">${doorField.map(e => `<li class="evrow">
+            <span class="evtag field">현장 노하우</span>
+            <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.loc || '원문')}</a>
+            ${e.quote ? `<q>${esc(e.quote)}</q>` : ''}
+          </li>`).join('')}</ul>` : ''}
           ${c.wedge && c.wedge.note ? `<p class="fnote">${svg(ICON.warn, 2.1)} ${esc(c.wedge.note)}</p>` : ''}
           ${c.wedge && (c.wedge.frameless || c.wedge.laminated) ? `<div class="flagrow">${c.wedge.frameless ? '<span class="flag">프레임리스</span>' : ''}${c.wedge.laminated ? '<span class="flag">접합유리</span>' : ''}</div>` : ''}
+          <p class="fnote strong">${svg(ICON.warn, 2.1)} 차종·연식·잠금 상태에 따라 다를 수 있음 — 실차 확인</p>
         </div>`;
     }
     if (state.tab === 'jump') {
       return `
         <div class="sl"><b>12V 점프</b><span>${String(c.jump.length).padStart(2, '0')} STEP</span></div>
         <div class="steps">${steps(c.jump)}</div>
+        ${srcLine(c, 'jump')}
         <div class="tip"><span class="k">SAFE</span><p>(+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>`;
     }
     const h = c.hook || {};
@@ -433,6 +540,7 @@
         <div class="hrow"><span class="hi">${svg(ICON.tow, 1.9)}</span><div><b>뒤 범퍼</b><p>${esc(h.rear || '차종 매뉴얼/범퍼 커버 확인')}</p></div></div>
         <div class="hrow"><span class="hi">${svg(ICON.warn, 1.9)}</span><div><b>나사 방향</b><p>${esc(h.thread || '실물 나사산 확인')}</p></div></div>
       </div>
+      ${srcLine(c, 'hook')}
       <div class="towcard">
         <div class="th">${svg(ICON.tow, 1.9)} 이 트림의 허용 견인</div>
         <div class="tbadge">${svg(ICON.warn, 2.1)} ${esc(t.label)}</div>
@@ -440,32 +548,43 @@
       </div>
       <div class="sl"><b>중립(N) · 견인 절차</b><span>${String(c.tow.length).padStart(2, '0')} STEP</span></div>
       <div class="steps">${steps(c.tow)}</div>
+      ${srcLine(c, 'tow')}
       <div class="tip"><span class="k">HOOK</span><p>구난고리는 <b>견인 전용</b>입니다. 차체를 들어올리거나 옆으로 당기는 용도로 쓰지 마세요. 커버는 탈거 방향을 확인하고, 재장착 시 딸깍 소리까지 눌러 끼웁니다.</p></div>`;
   }
 
   function steps(list) {
     return (list || []).map((s, i) => {
       const tag = s.tag ? `<span class="tagchip ${s.tag === '견인' ? 'tow' : ''}">${esc(s.tag)}</span>` : '';
-      return `<div class="step ${s.warn ? 'warn' : ''}"><div class="n">${String(i + 1).padStart(2, '0')}</div><div><h3>${tag}${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`;
+      return `<div class="step ${s.warn ? 'warn' : ''}"><div class="n">${String(i + 1).padStart(2, '0')}</div><div>${s.warn ? `<div class="wtag">${svg(ICON.warn, 2.2)}주의</div>` : ''}<h3>${tag}${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`;
     }).join('');
   }
 
   function saveLast() {
     try { localStorage.setItem(LS.last, JSON.stringify({ carId: state.carId, tab: state.tab })); } catch (e) {}
-    const c = car();
     const u = new URL(location.href);
-    u.searchParams.set('car', c.id);
-    u.searchParams.set('trim', String(trimIndex(c)));
-    u.searchParams.set('tab', state.tab);
-    history.replaceState(null, '', u.pathname + u.search);
+    u.search = '';
+    if (state.view === 'detail') {
+      const c = car();
+      u.searchParams.set('car', c.id);
+      u.searchParams.set('trim', String(trimIndex(c)));
+      u.searchParams.set('tab', state.tab);
+    } else if (state.view === 'brand' && state.brand) {
+      u.searchParams.set('view', 'brand');
+      u.searchParams.set('brand', state.brand);
+    } else if (state.view === 'all') {
+      u.searchParams.set('view', 'all');
+    }
+    try { history.replaceState(history.state, '', u.pathname + (u.search || '')); } catch (e) {
+      history.replaceState(null, '', u.pathname);
+    }
   }
 
   /* ── header ── */
   document.getElementById('themeBtn').onclick = toggleTheme;
+  document.getElementById('navBack').onclick = back;
   document.getElementById('listBtn').onclick = () => {
-    state.view = 'home'; state.backTo = 'home'; state.brand = null; state.query = '';
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (state.view === 'home' && !state.query) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    go({ view: 'home', backTo: 'home', brand: null, query: '' });
   };
   document.getElementById('shareBtn').onclick = async () => {
     const c = car();
@@ -495,6 +614,7 @@
     if (top) top.classList.toggle('stuck', window.scrollY > 6);
   }, { passive: true });
 
+  initNav();
   render();
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
