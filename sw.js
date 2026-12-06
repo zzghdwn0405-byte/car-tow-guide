@@ -1,5 +1,5 @@
 /* 카투가이드 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'car-tow-guide-v8';
+const CACHE = 'car-tow-guide-v9';
 const ASSETS = [
   './',
   './index.html',

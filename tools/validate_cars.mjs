@@ -129,20 +129,29 @@ function checkCar(c) {
   if (hook.state === 'unverified') add('HOLD', 'hook-no-evidence', '구난고리 공식 근거 없음');
   if (hook.state === 'conflict') add('HOLD', 'hook-conflict', `구난고리 근거 값 충돌: ${hook.values.join(' vs ')}`);
 
-  // 12V 배터리 방전 대응(b12v) — 종류와 근거
+  // 12V 배터리 방전 대응(b12v) — trim 단위(없으면 차종 단위)
   const B12_KINDS = ['reset', 'jump_only', 'normal', 'unknown'];
-  const b12 = c.b12v;
-  let b12kind = '', b12state = 'none';
-  if (b12) {
-    b12kind = String(b12.kind || '');
-    if (!B12_KINDS.includes(b12kind)) add('FAIL', 'b12v-kind', `12V 방전 종류 미정의: ${b12kind}`);
+  const b12list = [];
+  (c.trims || []).forEach((t, i) => { if (t && t.b12v) b12list.push({ b: t.b12v, where: `트림 ${t.name || i + 1}` }); });
+  if (c.b12v) b12list.push({ b: c.b12v, where: '차종' });
+  let b12kind = b12list.length ? String(b12list[0].b.kind || '') : '', b12state = 'none';
+  if (b12list.length) {
     const b12j = judge(c.evidence && c.evidence.b12v);
     b12state = b12j.state;
     if (b12j.misusedField.length) add('FAIL', 'b12v-field-evidence', '12V 방전 근거에 현장 노하우 사용 — 공식 근거만 인정');
     if (b12j.broken.length) add('FAIL', 'b12v-broken-evidence', `12V 방전 근거 ${b12j.broken.length}건이 형식 미비(type/url/loc/quote/value)`);
-    if (b12kind !== 'unknown' && b12j.state === 'unverified') add('HOLD', 'b12v-no-evidence', '12V 방전 항목 공식 근거 없음');
-    if (b12j.state === 'confirmed' && b12j.values[0] !== b12kind) add('FAIL', 'b12v-mismatch', `12V 종류(${b12kind})와 근거값(${b12j.values[0]}) 불일치`);
-    if (b12kind === 'reset' && !String(b12.reset_loc || '').trim()) add('FAIL', 'b12v-reset-no-loc', '리셋 버튼 종류인데 위치(reset_loc) 없음');
+    for (const { b, where } of b12list) {
+      const kind = String(b.kind || '');
+      if (!B12_KINDS.includes(kind)) add('FAIL', 'b12v-kind', `${where} 12V 방전 종류 미정의: ${kind}`);
+      const req = kind === 'reset' ? ['reset_loc', 'reset_how'] : kind === 'jump_only' ? ['jump_pos', 'jump_neg'] : [];
+      req.forEach(k => { if (!String(b[k] || '').trim()) add('FAIL', 'b12v-req', `${where} ${kind} 인데 ${k} 없음`); });
+      if (['하이브리드', '전기'].includes(String(c.type || '')) && kind === 'normal') add('FAIL', 'b12v-normal-on-hybrid', `${where} 전동화 차종인데 normal — 리셋 없음은 설명서로 증명되지 않음`);
+      if (kind !== 'unknown' && b12j.state === 'unverified') add('HOLD', 'b12v-no-evidence', '12V 방전 항목 공식 근거 없음');
+    }
+    const kinds = [...new Set(b12list.map(x => String(x.b.kind || '')))];
+    if (b12j.state === 'confirmed' && kinds.length === 1 && b12j.values[0] !== kinds[0]) {
+      add('FAIL', 'b12v-mismatch', `12V 종류(${kinds[0]})와 근거값(${b12j.values[0]}) 불일치`);
+    }
   }
 
   // 문 열기 — 공식(비상키·키홀) + 현장 노하우 분리

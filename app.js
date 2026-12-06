@@ -530,7 +530,7 @@
     }
     if (state.tab === 'jump') {
       return `
-        ${b12Block(c)}
+        ${b12Block(c, t)}
         <div class="sl"><b>12V 점프</b><span>${String(c.jump.length).padStart(2, '0')} STEP</span></div>
         <div class="steps">${steps(c.jump)}</div>
         ${srcLine(c, 'jump')}
@@ -565,8 +565,8 @@
   /* 12V 배터리 방전 대응 — 하이브리드 리셋 버튼 / 점프 단자 / 일반 배터리 */
   const B12_LABEL = { reset: '리셋 버튼 있음', jump_only: '리셋 없음 · 점프 단자', normal: '일반 12V 배터리', unknown: '미확인' };
 
-  function b12Block(c) {
-    const b = c.b12v;
+  function b12Block(c, t) {
+    const b = (t && t.b12v) || c.b12v;
     if (!b || !b.kind) {
       return `
         <div class="sl"><b>12V 방전 시</b><span>미확인</span></div>
@@ -574,16 +574,17 @@
     }
     const rows = [];
     if (b.kind === 'reset' && b.reset_loc) {
-      rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}리셋 버튼</span><div><b>${esc(b.reset_loc)}</b>${b.reset_window ? `<p>누른 뒤 <b>${esc(b.reset_window)}</b> 안에 시동</p>` : ''}</div></div>`);
+      rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}리셋 버튼</span><div><b>${esc(b.reset_loc)}</b>${b.reset_how ? `<p>${esc(b.reset_how)}</p>` : (b.reset_window ? `<p>누른 뒤 <b>${esc(b.reset_window)}</b> 안에 시동</p>` : '')}</div></div>`);
     }
     if (b.charge) rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.check, 1.8)}충전</span><div><b>${esc(b.charge)}</b></div></div>`);
     if (b.jump_pos) rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}점프 +</span><div><b>${esc(b.jump_pos)}</b></div></div>`);
     if (b.jump_neg) rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}점프 −</span><div><b>${esc(b.jump_neg)}</b></div></div>`);
+    const warn = b.hv_warn || b.warn;
     return `
         <div class="sl"><b>12V 방전 시</b><span class="b12badge ${esc(b.kind)}">${esc(B12_LABEL[b.kind] || b.kind)}</span></div>
         <div class="b12card">
           ${rows.join('')}
-          ${b.warn ? `<p class="b12warn">${svg(ICON.warn, 2.1)} ${esc(b.warn)}</p>` : ''}
+          ${warn ? `<p class="b12warn">${svg(ICON.warn, 2.1)} ${esc(warn)}</p>` : ''}
           ${b.field ? `<p class="b12field">${svg(ICON.pen, 1.9)} ${esc(b.field)}</p>` : ''}
         </div>
         ${srcLine(c, 'b12v')}`;
