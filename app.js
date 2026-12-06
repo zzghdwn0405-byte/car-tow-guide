@@ -504,6 +504,26 @@
       })
       .catch(() => {});
   }
+  /* 사진 파일이 깨졌거나 빠졌으면 도식으로 돌린다 */
+  app.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const c = car();
+    delete PHOTOS[c.id];
+    try { localStorage.setItem('ctg.photos', JSON.stringify(PHOTOS)); } catch (err) {}
+    if (split) {
+      const f = document.getElementById('cartop');
+      if (f && f.classList.contains('hasphoto')) {
+        const box = document.createElement('div');
+        box.innerHTML = carDiagramHtml(c, trim(c));
+        const next = box.firstElementChild;
+        if (next) f.replaceWith(next);
+      }
+    } else {
+      const f = document.getElementById('carphoto');
+      if (f) f.remove();
+    }
+  }, true);
 
   function paneBodyHtml() {
     const c = car(), t = trim(c);
