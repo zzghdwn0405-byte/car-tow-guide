@@ -1,17 +1,17 @@
 {
  "ioniq5": {
-  "file": "imgs/cars/42.jpg",
+  "file": "imgs/cars/ioniq5.jpg",
   "source": "제조사 공식 자료",
   "author": "Hyundai Motor Company",
   "license": "제조사 제공",
   "page": "https://www.hyundai.news/eu/models/electrified/ioniq-5/images.html",
   "model": "Ioniq 5 (2024 PE)",
-  "w": 950,
-  "h": 413,
+  "w": 1000,
+  "h": 435,
   "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다."
  },
  "ev6": {
-  "file": "imgs/cars/15.jpg",
+  "file": "imgs/cars/ev6.jpg",
   "source": "위키미디어 공용",
   "author": "Vauxford",
   "license": "CC BY-SA 4.0",
@@ -21,7 +21,7 @@
   "h": 435
  },
  "tesla": {
-  "file": "imgs/cars/50.jpg",
+  "file": "imgs/cars/tesla.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander-93",
   "license": "CC BY-SA 4.0",
@@ -31,7 +31,7 @@
   "h": 435
  },
  "porter": {
-  "file": "imgs/cars/04.jpg",
+  "file": "imgs/cars/porter.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -41,7 +41,7 @@
   "h": 435
  },
  "bongo": {
-  "file": "imgs/cars/03.jpg",
+  "file": "imgs/cars/bongo.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -51,7 +51,7 @@
   "h": 413
  },
  "ray": {
-  "file": "imgs/cars/02.jpg",
+  "file": "imgs/cars/ray.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -61,7 +61,7 @@
   "h": 522
  },
  "casper": {
-  "file": "imgs/cars/20.jpg",
+  "file": "imgs/cars/casper.jpg",
   "source": "위키미디어 공용",
   "author": "jasonryudotnet",
   "license": "CC BY 3.0",
@@ -71,7 +71,7 @@
   "h": 358
  },
  "torres": {
-  "file": "imgs/cars/36.jpg",
+  "file": "imgs/cars/torres.jpg",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
@@ -81,7 +81,7 @@
   "h": 413
  },
  "eclass": {
-  "file": "imgs/cars/46.jpg",
+  "file": "imgs/cars/eclass.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander-93",
   "license": "CC BY-SA 4.0",
@@ -91,7 +91,7 @@
   "h": 413
  },
  "eqe": {
-  "file": "imgs/cars/45.jpg",
+  "file": "imgs/cars/eqe.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -101,7 +101,7 @@
   "h": 413
  },
  "bmw5": {
-  "file": "imgs/cars/29.jpg",
+  "file": "imgs/cars/bmw5.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander-93",
   "license": "CC BY-SA 4.0",
@@ -111,7 +111,7 @@
   "h": 435
  },
  "bmwix": {
-  "file": "imgs/cars/30.jpg",
+  "file": "imgs/cars/bmwix.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -121,7 +121,7 @@
   "h": 413
  },
  "bmwx5": {
-  "file": "imgs/cars/28.jpg",
+  "file": "imgs/cars/bmwx5.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -131,7 +131,7 @@
   "h": 522
  },
  "bmw3": {
-  "file": "imgs/cars/12.jpg",
+  "file": "imgs/cars/bmw3.jpg",
   "source": "위키미디어 공용",
   "author": "Vauxford",
   "license": "CC BY-SA 4.0",
@@ -141,7 +141,7 @@
   "h": 435
  },
  "sclass": {
-  "file": "imgs/cars/47.jpg",
+  "file": "imgs/cars/sclass.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -151,7 +151,7 @@
   "h": 435
  },
  "glc": {
-  "file": "imgs/cars/48.jpg",
+  "file": "imgs/cars/glc.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -161,7 +161,7 @@
   "h": 435
  },
  "gle": {
-  "file": "imgs/cars/44.jpg",
+  "file": "imgs/cars/gle.jpg",
   "source": "위키미디어 공용",
   "author": "© M 93",
   "license": "CC BY-SA 3.0 de",
@@ -171,17 +171,17 @@
   "h": 435
  },
  "a6": {
-  "file": "imgs/cars/25.jpg",
+  "file": "imgs/cars/a6.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander-93",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Audi_A6_C9_IAA_2025_DSC_1920.jpg",
   "model": "A6 C9",
-  "w": 950,
-  "h": 413
+  "w": 1000,
+  "h": 435
  },
  "q5": {
-  "file": "imgs/cars/26.jpg",
+  "file": "imgs/cars/q5.jpg",
   "source": "위키미디어 공용",
   "author": "© M 93",
   "license": "CC BY-SA 3.0 de",
@@ -191,7 +191,7 @@
   "h": 413
  },
  "q7": {
-  "file": "imgs/cars/27.jpg",
+  "file": "imgs/cars/q7.jpg",
   "source": "위키미디어 공용",
   "author": "Ethan Llamas",
   "license": "CC BY-SA 4.0",
@@ -201,7 +201,7 @@
   "h": 435
  },
  "tiguan": {
-  "file": "imgs/cars/51.jpg",
+  "file": "imgs/cars/tiguan.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander-93",
   "license": "CC BY-SA 4.0",
@@ -211,7 +211,7 @@
   "h": 435
  },
  "xc60": {
-  "file": "imgs/cars/11.jpg",
+  "file": "imgs/cars/xc60.jpg",
   "source": "위키미디어 공용",
   "author": "Vauxford",
   "license": "CC BY-SA 4.0",
@@ -221,7 +221,7 @@
   "h": 478
  },
  "xc90": {
-  "file": "imgs/cars/52.jpg",
+  "file": "imgs/cars/xc90.jpg",
   "source": "위키미디어 공용",
   "author": "© M 93",
   "license": "CC BY-SA 3.0 de",
@@ -231,7 +231,7 @@
   "h": 435
  },
  "es300h": {
-  "file": "imgs/cars/41.jpg",
+  "file": "imgs/cars/es300h.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -241,7 +241,7 @@
   "h": 435
  },
  "cayenne": {
-  "file": "imgs/cars/49.jpg",
+  "file": "imgs/cars/cayenne.jpg",
   "source": "위키미디어 공용",
   "author": "© M 93",
   "license": "CC BY-SA 3.0 de",
@@ -251,37 +251,37 @@
   "h": 435
  },
  "taycan": {
-  "file": "imgs/cars/13.jpg",
+  "file": "imgs/cars/taycan.jpg",
   "source": "위키미디어 공용",
   "author": "Vauxford",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2020_Porsche_Taycan_4S_79kWh_Front.jpg",
   "model": "Taycan J1",
-  "w": 950,
-  "h": 409
+  "w": 1000,
+  "h": 431
  },
  "wrangler": {
-  "file": "imgs/cars/35.jpg",
+  "file": "imgs/cars/wrangler.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Unlimited_%28JL%29_PHEV_IMG_5808.jpg",
   "model": "Wrangler JL",
-  "w": 1100,
-  "h": 478
+  "w": 1000,
+  "h": 435
  },
  "grandcherokee": {
-  "file": "imgs/cars/16.jpg",
+  "file": "imgs/cars/grandcherokee.jpg",
   "source": "위키미디어 공용",
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2022_Jeep_Grand_Cherokee_Summit_Reserve_4x4_in_Bright_White%2C_Front_Left%2C_01-16-2022.jpg",
   "model": "Grand Cherokee WL",
-  "w": 1100,
-  "h": 478
+  "w": 1000,
+  "h": 435
  },
  "gv80": {
-  "file": "imgs/cars/14.jpg",
+  "file": "imgs/cars/gv80.jpg",
   "source": "위키미디어 공용",
   "author": "MercurySable99",
   "license": "CC BY-SA 4.0",
@@ -291,7 +291,7 @@
   "h": 478
  },
  "ev9": {
-  "file": "imgs/cars/38.jpg",
+  "file": "imgs/cars/ev9.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander-93",
   "license": "CC BY-SA 4.0",
@@ -301,7 +301,7 @@
   "h": 435
  },
  "ev3": {
-  "file": "imgs/cars/37.jpg",
+  "file": "imgs/cars/ev3.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -311,17 +311,17 @@
   "h": 413
  },
  "konahev": {
-  "file": "imgs/cars/10.jpg",
+  "file": "imgs/cars/konahev.jpg",
   "source": "위키미디어 공용",
   "author": "Vauxford",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2017_Hyundai_Kona_Premium_SE_1.0_Front.jpg",
   "model": "Kona OS",
-  "w": 1100,
-  "h": 478
+  "w": 1000,
+  "h": 435
  },
  "sonatahev": {
-  "file": "imgs/cars/22.jpg",
+  "file": "imgs/cars/sonatahev.jpg",
   "source": "위키미디어 공용",
   "author": "MercurySable99",
   "license": "CC BY-SA 4.0",
@@ -331,7 +331,7 @@
   "h": 507
  },
  "grandeurhev": {
-  "file": "imgs/cars/00.jpg",
+  "file": "imgs/cars/grandeurhev.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -341,7 +341,7 @@
   "h": 391
  },
  "tucsonhev": {
-  "file": "imgs/cars/43.jpg",
+  "file": "imgs/cars/tucsonhev.jpg",
   "source": "제조사 공식 자료",
   "author": "Hyundai Motor Company",
   "license": "제조사 제공",
@@ -352,7 +352,7 @@
   "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다."
  },
  "santafehev": {
-  "file": "imgs/cars/21.jpg",
+  "file": "imgs/cars/santafehev.jpg",
   "source": "위키미디어 공용",
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
@@ -362,7 +362,7 @@
   "h": 435
  },
  "konasx2hev": {
-  "file": "imgs/cars/32.jpg",
+  "file": "imgs/cars/konasx2hev.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -372,7 +372,7 @@
   "h": 413
  },
  "k5hev": {
-  "file": "imgs/cars/17.jpg",
+  "file": "imgs/cars/k5hev.jpg",
   "source": "위키미디어 공용",
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
@@ -382,7 +382,7 @@
   "h": 478
  },
  "k8hev": {
-  "file": "imgs/cars/39.jpg",
+  "file": "imgs/cars/k8hev.jpg",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
@@ -392,7 +392,7 @@
   "h": 435
  },
  "sportagehev": {
-  "file": "imgs/cars/24.jpg",
+  "file": "imgs/cars/sportagehev.jpg",
   "source": "위키미디어 공용",
   "author": "LuvsMG481",
   "license": "CC BY-SA 4.0",
@@ -402,17 +402,17 @@
   "h": 413
  },
  "avantehev": {
-  "file": "imgs/cars/18.jpg",
+  "file": "imgs/cars/avantehev.jpg",
   "source": "위키미디어 공용",
   "author": "Cutlass",
   "license": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver%2C_front_left%2C_04-04-2026.jpg",
   "model": "Avante CN7",
-  "w": 1200,
-  "h": 522
+  "w": 1100,
+  "h": 478
  },
  "grandeurhev2": {
-  "file": "imgs/cars/31.jpg",
+  "file": "imgs/cars/grandeurhev2.jpg",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
@@ -422,7 +422,7 @@
   "h": 413
  },
  "sorentohev": {
-  "file": "imgs/cars/23.jpg",
+  "file": "imgs/cars/sorentohev.jpg",
   "source": "위키미디어 공용",
   "author": "Kevauto",
   "license": "CC BY-SA 4.0",
@@ -432,7 +432,7 @@
   "h": 435
  },
  "sorento": {
-  "file": "imgs/cars/23.jpg",
+  "file": "imgs/cars/sorento.jpg",
   "source": "위키미디어 공용",
   "author": "Kevauto",
   "license": "CC BY-SA 4.0",
@@ -442,7 +442,7 @@
   "h": 435
  },
  "santafe": {
-  "file": "imgs/cars/21.jpg",
+  "file": "imgs/cars/santafe.jpg",
   "source": "위키미디어 공용",
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
@@ -452,7 +452,7 @@
   "h": 435
  },
  "tucson": {
-  "file": "imgs/cars/43.jpg",
+  "file": "imgs/cars/tucson.jpg",
   "source": "제조사 공식 자료",
   "author": "Hyundai Motor Company",
   "license": "제조사 제공",
@@ -463,7 +463,7 @@
   "note": "제조사 공식 보도자료 이미지. 저작권은 제조사에 있으며, 이 앱에서는 차종 확인용으로만 사용하고 재배포·상업적 이용은 하지 않는다."
  },
  "sportage": {
-  "file": "imgs/cars/24.jpg",
+  "file": "imgs/cars/sportage.jpg",
   "source": "위키미디어 공용",
   "author": "LuvsMG481",
   "license": "CC BY-SA 4.0",
@@ -473,7 +473,7 @@
   "h": 413
  },
  "grandeur": {
-  "file": "imgs/cars/31.jpg",
+  "file": "imgs/cars/grandeur.jpg",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
@@ -483,17 +483,17 @@
   "h": 413
  },
  "avante": {
-  "file": "imgs/cars/18.jpg",
+  "file": "imgs/cars/avante.jpg",
   "source": "위키미디어 공용",
   "author": "Cutlass",
   "license": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver%2C_front_left%2C_04-04-2026.jpg",
   "model": "Avante CN7",
-  "w": 1200,
-  "h": 522
+  "w": 1100,
+  "h": 478
  },
  "k8": {
-  "file": "imgs/cars/39.jpg",
+  "file": "imgs/cars/k8.jpg",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
@@ -503,7 +503,7 @@
   "h": 435
  },
  "k5": {
-  "file": "imgs/cars/17.jpg",
+  "file": "imgs/cars/k5.jpg",
   "source": "위키미디어 공용",
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
@@ -513,7 +513,7 @@
   "h": 478
  },
  "palisade": {
-  "file": "imgs/cars/33.jpg",
+  "file": "imgs/cars/palisade.jpg",
   "source": "위키미디어 공용",
   "author": "Damian B Oh",
   "license": "CC BY-SA 4.0",
@@ -523,7 +523,7 @@
   "h": 413
  },
  "staria": {
-  "file": "imgs/cars/34.jpg",
+  "file": "imgs/cars/staria.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -533,7 +533,7 @@
   "h": 435
  },
  "ioniq6": {
-  "file": "imgs/cars/19.jpg",
+  "file": "imgs/cars/ioniq6.jpg",
   "source": "위키미디어 공용",
   "author": "Kevauto",
   "license": "CC BY-SA 4.0",
@@ -543,7 +543,7 @@
   "h": 478
  },
  "porter2": {
-  "file": "imgs/cars/04.jpg",
+  "file": "imgs/cars/porter2.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -553,7 +553,7 @@
   "h": 435
  },
  "bongo3": {
-  "file": "imgs/cars/03.jpg",
+  "file": "imgs/cars/bongo3.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -563,7 +563,7 @@
   "h": 413
  },
  "kona": {
-  "file": "imgs/cars/32.jpg",
+  "file": "imgs/cars/kona.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -573,7 +573,7 @@
   "h": 413
  },
  "niro": {
-  "file": "imgs/cars/40.jpg",
+  "file": "imgs/cars/niro.jpg",
   "source": "위키미디어 공용",
   "author": "Alexander Migl",
   "license": "CC BY-SA 4.0",
@@ -583,7 +583,7 @@
   "h": 435
  },
  "rayice": {
-  "file": "imgs/cars/02.jpg",
+  "file": "imgs/cars/rayice.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -593,7 +593,7 @@
   "h": 522
  },
  "sonatalf": {
-  "file": "imgs/cars/01.jpg",
+  "file": "imgs/cars/sonatalf.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -603,7 +603,7 @@
   "h": 435
  },
  "grandeurhg": {
-  "file": "imgs/cars/05.jpg",
+  "file": "imgs/cars/grandeurhg.jpg",
   "source": "위키미디어 공용",
   "author": "Benespit",
   "license": "CC BY-SA 4.0",
@@ -613,7 +613,7 @@
   "h": 478
  },
  "k5tf": {
-  "file": "imgs/cars/06.jpg",
+  "file": "imgs/cars/k5tf.jpg",
   "source": "위키미디어 공용",
   "author": "IFCAR",
   "license": "Public domain",
@@ -623,7 +623,7 @@
   "h": 522
  },
  "avanteMD": {
-  "file": "imgs/cars/07.jpg",
+  "file": "imgs/cars/avanteMD.jpg",
   "source": "위키미디어 공용",
   "author": "OSX",
   "license": "Public domain",
@@ -633,7 +633,7 @@
   "h": 435
  },
  "k3": {
-  "file": "imgs/cars/08.jpg",
+  "file": "imgs/cars/k3.jpg",
   "source": "위키미디어 공용",
   "author": "CapCase",
   "license": "CC BY 2.0",
@@ -643,7 +643,7 @@
   "h": 435
  },
  "k7premier": {
-  "file": "imgs/cars/09.jpg",
+  "file": "imgs/cars/k7premier.jpg",
   "source": "위키미디어 공용",
   "author": "Elise240SX",
   "license": "CC BY-SA 4.0",
@@ -653,14 +653,14 @@
   "h": 435
  },
  "sonata2020": {
-  "file": "imgs/cars/22.jpg",
+  "file": "imgs/cars/sonata2020.jpg",
   "source": "위키미디어 공용",
   "author": "MercurySable99",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Sonata_SEL%2C_front_right.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2020_Hyundai_Sonata_SE%2C_front_left%2C_12-08-2022.jpg",
   "model": "Sonata DN8 FL",
-  "w": 1200,
-  "h": 507
+  "w": 1100,
+  "h": 478
  },
- "_note": "차종 사진 출처 — wikimedia: 위키미디어 공용(저작자·라이선스·원문 링크 표기), manufacturer: 제조사 공식 보도자료 이미지(저작권 제조사, 앱 내 재배포·상업적 이용 금지 전제). 파일은 앱 상단 배너(가로:세로 약 2.3:1)에 맞춰 1200px 이내·JPEG 품질 85로 압축."
+ "_note": "차종 사진 출처 — 위키미디어 공용(CC·퍼블릭도메인, 저작자·라이선스·원문 링크 표기) 중심, 일부는 제조사 공식 보도자료 이미지(저작권 제조사, 앱 내 재배포·상업적 이용 금지 전제). 앱 상단 배너(가로:세로 약 2.3:1)에 맞춰 1200px 이내·JPEG 품질 85로 압축."
 }
