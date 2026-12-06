@@ -9,9 +9,17 @@
   const BRAND_ORDER = ['현대', '기아', '제네시스', 'KG모빌리티', '테슬라', 'BMW', '벤츠', '아우디', '폭스바겐', '볼보', '렉서스', '포르쉐', '지프'];
   const SRC_LABEL = {
     owner_manual: '취급설명서', erg: 'ERG', service_manual: '정비지침서', catalog: '공식 카탈로그',
-    field: '현장 노하우', community: '현장 노하우'
+    field: '현장 확인(홍주)', community: '현장 노하우'
   };
   const FIELD_TYPES = ['field', 'community'];
+  /* 4륜 고정 경고 — 트림의 구동 방식이 AWD·4WD 면 t.tow 유무와 상관없이 항상 노출 */
+  const DRIVE_4 = ['AWD', '4WD'];
+  const is4wd = t => DRIVE_4.indexOf(String((t && t.d) || '')) >= 0;
+  const D4_LABEL = '4WD·AWD';
+  const D4_TEXT = '※ 2륜 견인 금지 — 4륜 플랫베드(전체 적재)로만';
+  /* 근거 배지 — 제조사 근거 카드와 일반 요령·현장 확인을 화면에서 구분한다 */
+  const BASIS_GENERAL = '<span class="basis general">일반 요령 · 차종 근거 없음</span>';
+  const BASIS_FIELD = n => `<span class="basis field">현장 확인(홍주)${n ? ` ${n}건` : ''}</span>`;
 
   const ICON = {
     bolt: '<path d="M13 2.5 4.8 13.6h5.6L10.4 21.5 19 10.4h-5.6L13 2.5Z"/>',
@@ -211,6 +219,17 @@
     }
   }
   window.addEventListener('popstate', e => {
+    if (split) {
+      /* 2분할은 한 화면 — 남아 있는 기록을 루트 하나로 접어 두고 화면은 그대로 둔다.
+         이렇게 해야 회전 직후 뒤로가기가 빈 화면을 오가며 헐돌지 않는다. */
+      const wasRewind = splitRewind;
+      splitRewind = false;
+      depth = 0;
+      state.view = 'detail';
+      try { history.replaceState(rootSnap(), ''); } catch (err) {}
+      if (wasRewind) { render(); saveLast(); }
+      return;
+    }
     if (!e.state || !e.state.s) return;
     Object.assign(state, e.state.s);
     depth = e.state.depth || 0;
@@ -336,7 +355,16 @@
       </div>
       <h1 class="${c.name.length > 9 ? 'sm' : ''}">${esc(c.name)}</h1>
       <div class="ph-chips"><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="ph-trim">${esc(t.name)}</span></div>
-      ${t.tow ? `<div class="warnbox">${svg(ICON.warn, 2.1)}<div><b>견인 방법</b><span>${esc(t.tow)}</span></div></div>` : ''}`;
+      ${driveWarnHtml(t)}`;
+  }
+
+  /* 구동 경고 묶음 — 4WD/AWD 고정 경고가 먼저, 그다음 트림의 견인 안내.
+     좁은 높이(폰 가로)에서는 이 묶음을 한 줄로 접고 탭하면 펼친다(styles.css). */
+  function driveWarnHtml(t) {
+    const rows = [];
+    if (is4wd(t)) rows.push(`<div class="warnbox d4">${svg(ICON.warn, 2.1)}<div><b>${D4_LABEL}</b><span>${D4_TEXT}</span></div></div>`);
+    if (t && t.tow) rows.push(`<div class="warnbox">${svg(ICON.warn, 2.1)}<div><b>견인 방법</b><span>${esc(t.tow)}</span></div></div>`);
+    return rows.length ? `<div class="ph-warns">${rows.join('')}</div>` : '';
   }
 
   function paneCardsHtml(c, t) {
@@ -358,7 +386,7 @@
             <div class="sl"><b>12V 점프</b><span>${pad(c.jump.length)} STEP</span></div>
             <div class="steps">${steps(c.jump)}</div>
             ${srcLine(c, 'jump')}
-            <div class="tip"><span class="k">SAFE</span><p>(+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>
+            <div class="tip"><span class="k">SAFE</span><p>${BASIS_GENERAL} (+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>
           </div>
         </section>`;
     const psi = `<section class="scard c-psi" data-sec="psi">
@@ -370,7 +398,7 @@
           <div class="scbody">
             <div class="steps">${steps(c.door)}</div>
             ${srcLine(c, 'door')}
-            <div class="sl fieldhead"><b>강제 문개방 노하우</b><span>현장 노하우</span></div>
+            <div class="sl fieldhead"><b>강제 문개방 노하우</b>${doorBasisTag(c)}</div>
             ${fieldCardHtml(c)}
           </div>
         </section>`;
@@ -399,7 +427,7 @@
       if (!id || !v || typeof v !== 'object') return;
       const file = v.file || v.src || v.url;
       if (!file) return;
-      out[id] = { file, cut: v.cut || '', source: v.source || '', author: v.author || '', license: v.license || '', page: v.page || '', w: v.w || v.width || 0, h: v.h || v.height || 0 };
+      out[id] = { file, cut: v.cut || '', source: v.source || '', author: v.author || '', license: v.license || '', page: v.page || '', model: v.model || '', w: v.w || v.width || 0, h: v.h || v.height || 0 };
     };
     if (Array.isArray(raw)) raw.forEach(v => take(v && (v.id || v.carId || v.car), v));
     else if (raw && typeof raw === 'object') {
@@ -418,11 +446,19 @@
     if (!f) return '';
     return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars_cut/' + f;
   }
+  /* 사진 캡션 — photos.json 의 model 에 연식(2025·2020 등)이 있으면 '사진: …' 줄을 함께 적는다.
+     연식이 없는 model 은 지금처럼 출처 한 줄만 — 캡션 높이가 고정이라 줄이 늘면 잘린다. */
+  function photoShot(p) {
+    const m = String((p && p.model) || '').trim();
+    if (!m || !/(19|20)\d{2}/.test(m)) return '';
+    return `<span class="ctshot">사진: ${esc(m)}</span>`;
+  }
   function photoCredit(p, cut) {
     const txt = '출처: ' + [p.source || '사진', p.author, p.license].filter(Boolean).join(' · ') + (cut ? ' · 배경 제거(변형)' : '');
-    return p.page
+    const link = p.page
       ? `<a class="ctsrc" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(txt)}</a>`
       : `<span class="ctsrc">${esc(txt)}</span>`;
+    return photoShot(p) + link;
   }
   function carTopHtml(c, t) {
     const p = photoOf(c);
@@ -446,8 +482,8 @@
   /* 도식 — 공통 실루엔 + 데이터 기반 하이라이트(구동륜·리프트 축·12V·구난고리) */
   function carDiagramHtml(c, t) {
     const d = String(t.d || '');
-    const drvF = d === 'FF' || d === 'AWD' || d === 'PT';
-    const drvR = d === 'FR' || d === 'RR' || d === 'AWD' || d === 'PT';
+    const drvF = d === 'FF' || d === 'AWD' || d === '4WD' || d === 'PT';
+    const drvR = d === 'FR' || d === 'RR' || d === 'AWD' || d === '4WD' || d === 'PT';
     const lift = d === 'FF' ? 'f' : ((d === 'FR' || d === 'RR') ? 'r' : '');
     const b = t.b12v || c.b12v || {};
     const jp = String(b.jump_pos || '');
@@ -498,7 +534,14 @@
   function refreshTop() {
     // 좁은 화면은 여기서 끼워 넣지 않는다 — 아래 내용이 밀려 CLS 가 생긴다.
     // 대신 매니페스토를 localStorage 에 저장해 두고, 다음 화면부터 첫 렌더에 바로 그린다.
-    if (!split) return;
+    // (캡션만은 사진 아래라 밀리지 않으므로 바로 고친다 — 새로 받은 model 의 연식이 보이게)
+    if (!split) {
+      const fig = document.getElementById('carphoto');
+      const cap = fig && fig.querySelector('figcaption');
+      const p = photoOf(car());
+      if (cap && p) cap.innerHTML = photoCredit(p);
+      return;
+    }
     const f = document.getElementById('cartop');
     if (!f) return;
     const box = document.createElement('div');
@@ -682,6 +725,9 @@
     };
     centerTrim();
     bindRail();
+    app.querySelectorAll('#panehead .ph-warns').forEach(w => {
+      w.onclick = () => w.classList.toggle('opn');
+    });
   }
 
   /* 오른쪽 가장자리 퀵 액션 — 누르면 그 카드로 스크롤, 스크롤 스파이로 현재 카드 표시 */
@@ -881,7 +927,7 @@
         <div class="drive">
           <div class="dhead"><span class="lb">구동</span><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="tag">${esc(t.d)}</span></div>
           <div class="sys">${esc(t.sys)}</div>
-          ${t.tow ? `<div class="warnbox">${svg(ICON.warn, 2.1)}<div><b>견인 방법</b><span>${esc(t.tow)}</span></div></div>` : ''}
+          ${driveWarnHtml(t)}
         </div>
 
         ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>${c.status === '공식' ? '근거 메모' : '확인 중인 사항'}</b><p>${esc(c.note)}</p></div></div>` : ''}
@@ -986,7 +1032,7 @@
         <div class="steps">${steps(c.door)}</div>
         ${srcLine(c, 'door')}
 
-        <div class="sl fieldhead"><b>강제 문개방 노하우</b><span>현장 노하우</span></div>
+        <div class="sl fieldhead"><b>강제 문개방 노하우</b>${doorBasisTag(c)}</div>
         ${fieldCardHtml(c)}`;
     }
     if (state.tab === 'jump') {
@@ -995,7 +1041,7 @@
         <div class="sl"><b>12V 점프</b><span>${String(c.jump.length).padStart(2, '0')} STEP</span></div>
         <div class="steps">${steps(c.jump)}</div>
         ${srcLine(c, 'jump')}
-        <div class="tip"><span class="k">SAFE</span><p>(+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>`;
+        <div class="tip"><span class="k">SAFE</span><p>${BASIS_GENERAL} (+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>`;
     }
     const loadBlock = c.load && c.load.length ? `
       <div class="sl"><b>적재·견인 방법</b><span>${c.load.length}가지 · 위에서부터</span></div>
@@ -1026,10 +1072,16 @@
     return `<div class="unknownbox">${svg(ICON.gauge, 1.9)}<div><b>운전석 B필러 라벨 확인</b><span>${esc(c.psiNote || '휠 인치·적재에 따라 값이 달라 제조사 라벨을 우선합니다.')}</span></div></div>`;
   }
 
+  function doorBasisTag(c) {
+    const n = fieldOf(c, 'door').length;
+    return n ? BASIS_FIELD(n) : BASIS_GENERAL;
+  }
+
   function fieldCardHtml(c) {
     const doorField = fieldOf(c, 'door');
     return `<div class="fieldcard">
           <div class="fh">${svg(ICON.hand, 1.9)} 현장 노하우 · 웨지 · 롱리치 갈고리</div>
+          <div class="basisrow">${BASIS_GENERAL}</div>
           <ol>
             <li><b>에어웨지</b>는 도어 뒤쪽(래치 쪽) 창틀과 도어 사이에 천을 대고 3~5cm만 넣어 2~3초 간격으로 천천히 팽창. 도어를 벌린 채 오래 두지 않습니다.</li>
             <li><b>롱리치 갈고리</b>는 유리 안쪽으로 넣어 실내 핸들 또는 잠금 노브를 걸어 당깁니다. 잠금 상태에서는 1번 당겨 해제, 2번 당겨 개방하는 차종이 많으니 <b>두 번 당겨</b> 확인.</li>
@@ -1037,7 +1089,7 @@
             <li><b>수동 비상 레버</b>는 있는 차종만(테슬라 앞문 등). 없으면 유리 파손은 최후 수단 — 유리 각인의 <b>Laminated</b>를 먼저 확인.</li>
           </ol>
           ${doorField.length ? `<ul class="evlist field">${doorField.map(e => `<li class="evrow">
-            <span class="evtag field">현장 노하우</span>
+            <span class="evtag field">${esc(SRC_LABEL[e.type] || '현장 확인(홍주)')}</span>
             <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.loc || '원문')}</a>
             ${e.quote ? `<q>${esc(e.quote)}</q>` : ''}
           </li>`).join('')}</ul>` : ''}
@@ -1105,7 +1157,7 @@
         <div class="b12card">
           ${b12Hero('unknown', b, { label: '12V 리셋 유무 미확인', sub: '실차 확인 — 리셋 버튼부터 보세요' })}
           <div class="b12body">
-            <div class="b12empty">이 차종의 12V 방전 대응은 아직 취급설명서로 확인하지 못했습니다. 하이브리드 중에는 리셋 버튼이 있는 차가 있으니 실차에서 먼저 확인하세요.</div>
+            <div class="b12empty">${BASIS_GENERAL}<div>이 차종의 12V 방전 대응은 아직 취급설명서로 확인하지 못했습니다. 하이브리드 중에는 리셋 버튼이 있는 차가 있으니 실차에서 먼저 확인하세요.</div></div>
           </div>
         </div>`;
     }
@@ -1124,7 +1176,7 @@
           <div class="b12body">
             ${rows.join('')}
             ${warn ? `<p class="b12warn">${svg(ICON.warn, 2.1)} ${esc(warn)}</p>` : ''}
-            ${b.field ? `<p class="b12field">${svg(ICON.pen, 1.9)} ${esc(b.field)}</p>` : ''}
+            ${b.field ? `<p class="b12field">${svg(ICON.pen, 1.9)} ${BASIS_FIELD(0)} ${esc(b.field)}</p>` : ''}
           </div>
         </div>
         ${srcLine(c, 'b12v')}`;
@@ -1209,12 +1261,31 @@
   }, { passive: true });
 
   /* 화면 폭이 720px을 넘나들면 목록/상세 2분할을 켜고 끈다 */
+  let splitRewind = false;
+  const rootSnap = () => ({ s: { view: 'detail', backTo: 'home', brand: state.brand, carId: state.carId, tab: state.tab, query: state.query }, depth: 0, y: 0 });
+  /* 좁은 화면에서 차종을 눌러 depth 가 쌓인 채 2분할로 회전하면 뒤로가기가 헐돈다.
+     진입 시 쌓인 기록을 되감고(go(-depth)) 현재 기록을 루트(depth 0)로 바꿔 둔다. */
+  function normalizeHistoryForSplit() {
+    const st = history.state;
+    const d = Math.max(depth, (st && st.depth) || 0);
+    depth = 0;
+    state.view = 'detail';
+    if (d > 0) {
+      splitRewind = true;
+      try { history.go(-d); return; } catch (e) { splitRewind = false; }
+    }
+    splitRewind = false;
+    try { history.replaceState(rootSnap(), ''); } catch (e) {}
+    saveLast();
+  }
   function onSplitChange() {
     const on = mqSplit.matches;
     if (on === split) return;
     split = on;
     document.documentElement.classList.toggle('split', split);
     window.scrollTo(0, 0);
+    if (split) normalizeHistoryForSplit();
+    else { depth = 0; keep(); }
     render();
   }
   if (mqSplit.addEventListener) mqSplit.addEventListener('change', onSplitChange);

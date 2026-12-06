@@ -25,7 +25,7 @@ const OUT = process.argv[3] || join(HERE, 'validate_report.json');
 
 const OFFICIAL = ['owner_manual', 'erg', 'service_manual', 'catalog']; // 구동·공기압·점프·고리·비상키 근거
 const FIELD = ['field', 'community'];                                  // 문열기 노하우 전용
-const DRIVE_OK = ['FR', 'RR', 'FF', 'AWD', 'PT'];
+const DRIVE_OK = ['FF', 'FR', 'RR', 'AWD', '4WD', 'PT'];   // 허용 구동 코드 화이트리스트
 // 신규 차종 공개 조건(취급설명서 또는 공식 카탈로그로 구동 확정). 아래는 이 규칙 이전에 들어간 기존 차종.
 const LEGACY = new Set([
   'ioniq5', 'ev6', 'tesla', 'porter', 'bongo', 'ray', 'casper', 'torres', 'eclass', 'eqe', 'bmw5', 'bmwix',
@@ -87,7 +87,12 @@ function checkCar(c) {
 
   // 구동
   const drive = judge(c.evidence && c.evidence.drive);
-  if (!DRIVE_OK.includes(String(c.trims?.[0]?.d || ''))) add('FAIL', 'drive-code', `알 수 없는 구동 코드: ${c.trims?.[0]?.d}`);
+  // 구동 코드 화이트리스트 — 트림 전부 검사(모르는 코드는 화면 색·경고·도식이 다 틀어진다)
+  (c.trims || []).forEach((t, i) => {
+    const d = String((t && t.d) || '');
+    if (!DRIVE_OK.includes(d)) add('FAIL', 'drive-code', `알 수 없는 구동 코드: ${d || '(없음)'} (트림 ${(t && t.name) || i + 1})`);
+  });
+  if (!(c.trims || []).length) add('FAIL', 'drive-code', '트림이 없습니다');
   if (drive.misusedField.length) add('FAIL', 'drive-field-evidence', `구동 근거에 현장 노하우(${drive.misusedField.map(e => e.type).join(',')}) 사용 — 공식 근거만 인정`);
   if (drive.broken.length) add('FAIL', 'drive-broken-evidence', `구동 근거 ${drive.broken.length}건이 형식 미비(type/url/loc/quote/value)`);
   if (drive.state === 'conflict') add('HOLD', 'drive-conflict', `구동 근거 값 충돌: ${drive.values.join(' vs ')}`);

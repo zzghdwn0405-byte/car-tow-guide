@@ -181,16 +181,30 @@ button,input,textarea{font:inherit;color:inherit}
 .db svg{width:13px;height:13px;flex:none;opacity:.9}
 .db[data-d="FR"],.db[data-d="RR"]{color:var(--fr);background:color-mix(in srgb,var(--fr) 12%,transparent);border-color:color-mix(in srgb,var(--fr) 32%,transparent)}
 .db[data-d="FF"]{color:var(--ff);background:color-mix(in srgb,var(--ff) 12%,transparent);border-color:color-mix(in srgb,var(--ff) 32%,transparent)}
-.db[data-d="AWD"]{color:var(--awd);background:color-mix(in srgb,var(--awd) 12%,transparent);border-color:color-mix(in srgb,var(--awd) 32%,transparent)}
+.db[data-d="AWD"],.db[data-d="4WD"]{color:var(--awd);background:color-mix(in srgb,var(--awd) 12%,transparent);border-color:color-mix(in srgb,var(--awd) 32%,transparent)}
 .db[data-d="PT"]{color:var(--pt);background:color-mix(in srgb,var(--pt) 12%,transparent);border-color:color-mix(in srgb,var(--pt) 32%,transparent)}
 .drive .sys{margin-top:7px;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--text2);letter-spacing:-.01em;word-break:keep-all}
 
 /* 경고 박스 (견인 방법·주의 스텝) */
+.ph-warns{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.ph-warns .warnbox{margin-top:0}
 .warnbox{display:flex;align-items:flex-start;gap:8px;margin-top:9px;padding:11px 12px;border-radius:12px;
   background:var(--warn-soft);border:1px solid var(--warn-line);border-left:4px solid var(--warn)}
 .warnbox>svg{width:18px;height:18px;flex:none;color:var(--warn);margin-top:1px}
 .warnbox b{display:block;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--warn)}
 .warnbox span{display:block;margin-top:3px;font-size:12.8px;font-weight:600;line-height:1.55;color:var(--text);word-break:keep-all}
+/* 4WD/AWD 고정 경고 — 트림 견인 안내와 무관하게 항상 나오므로 더 강하게 */
+.warnbox.d4{background:var(--danger-soft);border-color:var(--danger-line);border-left-color:var(--danger)}
+.warnbox.d4>svg,.warnbox.d4 b{color:var(--danger)}
+
+/* 근거 배지 — 일반 요령(차종 근거 없음) / 현장 확인(홍주) */
+.basis{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+  padding:2px 6px;border-radius:5px;border:1px solid var(--line);white-space:nowrap;flex:none;line-height:1.4}
+.basis.general{background:var(--accent-soft);color:var(--text2);border-color:var(--line)}
+.basis.field{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+.basisrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sl.fieldhead{flex-wrap:wrap;row-gap:4px}
+.sl .basis{max-width:none;overflow:visible;font-size:10.5px;letter-spacing:0}
 
 /* 확인 중인 사항 */
 .notebox{display:flex;align-items:flex-start;gap:8px;margin-top:9px;padding:11px 12px;border-radius:12px;
@@ -263,6 +277,7 @@ button,input,textarea{font:inherit;color:inherit}
   background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.42);color:#fff;white-space:nowrap}
 .b12hero-sub{margin-top:7px;font-size:13.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:rgba(255,255,255,.94);word-break:keep-all}
 .b12empty{padding:13px 0 2px;font-size:12.8px;font-weight:600;line-height:1.6;color:var(--text2);word-break:keep-all}
+.b12empty .basis{display:inline-flex;margin-bottom:6px}
 .b12row{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:13px 0;align-items:start}
 .b12row:first-child{padding-top:14px}
 .b12row+.b12row{border-top:1px solid var(--line2)}
@@ -275,7 +290,7 @@ button,input,textarea{font:inherit;color:inherit}
 .b12warn{display:flex;gap:6px;margin:2px 0 0;padding:10px 11px;border-radius:10px;background:var(--warn-soft);border:1px solid var(--warn-line);
   font-size:13px;font-weight:700;line-height:1.55;letter-spacing:-.012em;color:var(--warn);word-break:keep-all}
 .b12warn svg{width:14px;height:14px;flex:none;margin-top:1px}
-.b12field{display:flex;gap:6px;margin:10px 0 0;font-size:12px;font-weight:600;line-height:1.5;color:var(--text3);word-break:keep-all}
+.b12field{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 0;font-size:12px;font-weight:600;line-height:1.5;color:var(--text3);word-break:keep-all}
 .b12field svg{width:13px;height:13px;flex:none;margin-top:1px;color:var(--accent-lt)}
 
 /* 목록 카드의 리셋 유무 표식 */
@@ -413,7 +428,7 @@ button,input,textarea{font:inherit;color:inherit}
 .bigdb svg{width:15px;height:15px}
 .bigdb[data-d="FR"],.bigdb[data-d="RR"]{color:var(--fr);background:color-mix(in srgb,var(--fr) 12%,transparent);border-color:color-mix(in srgb,var(--fr) 30%,transparent)}
 .bigdb[data-d="FF"]{color:var(--ff);background:color-mix(in srgb,var(--ff) 12%,transparent);border-color:color-mix(in srgb,var(--ff) 30%,transparent)}
-.bigdb[data-d="AWD"]{color:var(--awd);background:color-mix(in srgb,var(--awd) 12%,transparent);border-color:color-mix(in srgb,var(--awd) 30%,transparent)}
+.bigdb[data-d="AWD"],.bigdb[data-d="4WD"]{color:var(--awd);background:color-mix(in srgb,var(--awd) 12%,transparent);border-color:color-mix(in srgb,var(--awd) 30%,transparent)}
 .bigdb[data-d="PT"]{color:var(--pt);background:color-mix(in srgb,var(--pt) 12%,transparent);border-color:color-mix(in srgb,var(--pt) 30%,transparent)}
 .specname{font-size:12px;font-weight:800;color:var(--text3);letter-spacing:.01em}
 .speccard>p{margin:8px 0 0;font-size:12.8px;font-weight:600;line-height:1.55;color:var(--text2);letter-spacing:-.01em;word-break:keep-all}
@@ -443,7 +458,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* ───────── door field card ───────── */
 .fieldcard{margin-top:2px;padding:14px;border-radius:15px;background:var(--surface);border:1px solid var(--line)}
-.fieldcard .fh{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--warn)}
+.fieldcard .fh{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--warn);flex-wrap:wrap}
 .fieldcard .fh svg{width:15px;height:15px;color:var(--warn)}
 .fieldcard ol{margin:10px 0 0;padding:0 0 0 17px}
 .fieldcard li{margin:8px 0;font-size:12.5px;font-weight:500;line-height:1.6;color:var(--text2);letter-spacing:-.01em;word-break:keep-all}
@@ -550,6 +565,7 @@ button,input,textarea{font:inherit;color:inherit}
   .app>.hero>.drive{padding:0;background:none;border:0;box-shadow:none;margin-top:8px}
   .app>.hero>.drive .dhead,.app>.hero>.drive .sys{display:none}
   .app>.hero>.drive .warnbox{margin-top:0}
+  .app>.hero>.drive .ph-warns{margin-top:0}
   .app>.hero>.drive:not(:has(.warnbox)){display:none}
   .notebox{margin-top:8px;padding:9px 10px}
   .notebox p{font-size:11.8px}
@@ -564,8 +580,11 @@ button,input,textarea{font:inherit;color:inherit}
 /* ── 세로 화면 상세 상단 사진(있을 때만) ── */
 .carphoto{margin:8px 0 0}
 .carphoto img{display:block;width:100%;height:clamp(120px,18vh,160px);object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
-.carphoto figcaption{margin-top:5px;padding:0 2px}
+.carphoto figcaption{margin-top:5px;padding:0 2px;min-height:33px}
 .carphoto .ctsrc{font-size:11px;font-weight:700;color:var(--text3);text-decoration:none;border-bottom:1px dotted var(--line)}
+/* 사진 연식 캡션 — photos.json 의 model 에 연식이 있을 때만 한 줄 추가 */
+.ctshot{display:block;font-size:11px;font-weight:800;letter-spacing:-.01em;color:var(--text2);line-height:1.45;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ───────── 2분할(넓은 화면 ≥720px): 왼쪽 목록 / 오른쪽 상세 ─────────
    세로·좁은 화면은 위쪽 기존 규칙 그대로. 여기서부터는 html.split 일 때만 적용. */
@@ -620,7 +639,8 @@ html.split .panehead h1{margin:4px 0 0;font-size:27px;line-height:1.08;letter-sp
 html.split .panehead h1.sm{font-size:23px}
 html.split .ph-chips{display:flex;align-items:center;gap:7px;margin-top:8px;min-width:0}
 html.split .ph-trim{font-size:11.5px;font-weight:700;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-html.split .panehead .warnbox{margin-top:8px;padding:9px 11px}
+html.split .panehead .ph-warns{margin-top:8px}
+html.split .panehead .warnbox{padding:9px 11px}
 html.split .panehead .warnbox b{display:inline;margin-right:6px}
 html.split .panehead .warnbox span{display:inline;margin:0;font-size:12.4px;line-height:1.45}
 html.split .panebody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 2px calc(18px + env(safe-area-inset-bottom))}
@@ -666,7 +686,9 @@ html.split .ctbadge{
   background:rgba(4,6,10,.62);color:#fff;font-size:10px;font-weight:700;letter-spacing:-.01em;
   border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
 }
-html.split .ctcap{height:44px;overflow:hidden;padding:6px 2px 0}
+html.split .ctcap{height:58px;overflow:hidden;padding:6px 2px 0}
+html.split .ctcap .ctsrc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;line-height:1.35}
+html.split .ctcap .ctshot{font-size:10.5px;line-height:1.35;margin-bottom:1px}
 html.split .dg-cap{margin:0;font-size:12px;font-weight:700;letter-spacing:-.015em;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.split .dg-leg{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:3px;font-size:10px;font-weight:700;color:var(--text3)}
 html.split .dg-leg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
@@ -720,10 +742,41 @@ html.split[data-theme="dark"] .qbtn.on{background:rgba(110,231,183,.10);border-c
   html.split .splitcards{flex-direction:row;gap:12px;align-items:flex-start}
   html.split .scol{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:12px}
 }
-@media (max-height:520px){
-  html.split .panehead{padding:9px 0 8px}
-  html.split .panehead h1{font-size:22px}
-  html.split .panehead h1.sm{font-size:20px}
-  html.split .panehead .warnbox{margin-top:6px;padding:8px 10px}
-  html.split .panehead .warnbox span{font-size:12px}
+@media (max-height:520px) and (min-width:720px){
+  /* 폰 가로(높이 520px 이하) — 헤드를 한 줄(차종명 + 구동 칩 + 경고 1줄)로 줄이고
+     사진(hero)은 카드 맨 아래로 보내 첫 화면에 「견인」 카드부터 보이게 한다. */
+  html.split .panehead{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:6px 0;border-bottom:1px solid var(--line2);overflow:hidden}
+  html.split .panehead .ph-top{display:none}
+  html.split .panehead h1{margin:0;font-size:18px;line-height:1.15;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+  html.split .panehead h1.sm{font-size:16px}
+  html.split .ph-chips{margin:0;flex:none;gap:5px}
+  html.split .ph-chips .db{height:26px;padding:0 8px;font-size:11.5px}
+  html.split .ph-chips .ph-trim{display:none}
+  html.split .panehead .ph-warns{margin:0;flex:1 1 0;min-width:0;flex-direction:row;gap:6px;overflow:hidden;cursor:pointer}
+  html.split .panehead .ph-warns .warnbox+.warnbox{display:none}
+  html.split .panehead .warnbox{flex:1 1 0;min-width:0;padding:3px 7px;border-left-width:3px;align-items:center;gap:6px}
+  html.split .panehead .warnbox>svg{width:13px;height:13px;margin:0}
+  html.split .panehead .warnbox>div{display:flex;align-items:baseline;gap:5px;min-width:0;overflow:hidden}
+  html.split .panehead .warnbox b{display:none}
+  html.split .panehead .warnbox span{display:block;margin:0;font-size:11px;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  /* 탭하면 펼침 — 경고가 잘렸거나 둘 이상일 때 */
+  html.split .panehead .ph-warns.opn{flex-wrap:wrap;overflow:visible;max-height:48vh;overflow-y:auto}
+  html.split .panehead .ph-warns.opn .warnbox{display:flex;flex:1 1 100%}
+  html.split .panehead .ph-warns.opn .warnbox b{display:inline;flex:none;margin:0;font-size:10px;white-space:nowrap}
+  html.split .panehead .ph-warns.opn .warnbox{flex-wrap:wrap;align-items:flex-start}
+  html.split .panehead .ph-warns.opn .warnbox>div{flex:1 1 auto;flex-wrap:wrap}
+  html.split .panehead .ph-warns.opn .warnbox span{white-space:normal;overflow:visible;text-overflow:clip}
+
+  /* 본문: 사진을 카드 아래로 — 첫 화면에 카드 제목·본문이 바로 보인다 */
+  html.split .panebody{display:flex;flex-direction:column}
+  html.split .panebody>*{flex:0 0 auto}
+  html.split .panebody .trimblock{order:1;margin-top:6px}
+  html.split .panebody .trimblock .trimlabel{margin-bottom:3px}
+  html.split .panebody .trims .trim{min-height:38px;padding:5px 10px}
+  html.split .panebody .notebox{order:2}
+  html.split .panebody .splitcards{order:3;margin-top:8px}
+  html.split .panebody .cartop{order:4;margin-top:14px}
+  html.split .panebody .memo{order:5}
+  html.split .panebody .sources{order:6}
+  html.split .panebody .foot{order:7}
 }
