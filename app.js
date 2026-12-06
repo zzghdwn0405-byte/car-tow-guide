@@ -347,7 +347,7 @@
       <div class="rows brandrows">
         ${list.map(c => `<button class="row" data-car="${c.id}" data-from="brand">
           <div class="rmain">
-            <div class="rname">${esc(c.name)} <em>${esc(c.code || '')}</em> ${statusTag(c)}</div>
+            <div class="rname">${esc(c.name)} <em>${esc(c.code || '')}</em> ${b12Tag(c)} ${statusTag(c)}</div>
             <div class="rsub"><span class="ryear">${c.year}</span> ${esc(uniqueLabels(c).join(' / '))}</div>
           </div>
           <span class="chev">${svg(ICON.arrow, 2)}</span>
@@ -366,7 +366,7 @@
       <div class="rows brandrows">
         ${CARS.map(c => `<button class="row" data-car="${c.id}" data-from="all">
           <div class="rmain">
-            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${statusTag(c)}</div>
+            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${b12Tag(c)} ${statusTag(c)}</div>
             <div class="rsub"><span class="ryear">${c.year}</span> ${esc(uniqueLabels(c).join(' / '))}</div>
           </div>
           <span class="chev">${svg(ICON.arrow, 2)}</span>
@@ -382,7 +382,7 @@
       <div class="rows">
         ${rows.length ? rows.map(c => `<button class="row" data-car="${c.id}">
           <div class="rmain">
-            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${statusTag(c)}</div>
+            <div class="rname">${esc(c.name)} <em>${esc(brandLabel(c.brand))}</em> ${b12Tag(c)} ${statusTag(c)}</div>
             <div class="rsub"><span class="ryear">${c.year}</span> ${esc(uniqueLabels(c).join(' / '))}</div>
           </div>
           <span class="chev">${svg(ICON.arrow, 2)}</span>
@@ -563,15 +563,55 @@
   }
 
   /* 12V 배터리 방전 대응 — 하이브리드 리셋 버튼 / 점프 단자 / 일반 배터리 */
-  const B12_LABEL = { reset: '리셋 버튼 있음', jump_only: '리셋 없음 · 점프 단자', normal: '일반 12V 배터리', unknown: '미확인' };
+  const B12_LABEL = { reset: '12V 리셋 버튼 있음', jump_only: '리셋 버튼 없음 · 점프 단자로', normal: '일반 12V 배터리', unknown: '미확인 — 실차 확인' };
+  const B12_TAG = { reset: '리셋', jump_only: '리셋없음', normal: '일반 12V' };
+  const B12_ICON = { reset: ICON.bolt, jump_only: ICON.warn, normal: ICON.bolt, unknown: ICON.info };
+
+  /* 목록·카드 공통 — 트림 중 대표 b12v (리셋 있는 트림을 우선) */
+  function b12Of(c) {
+    if (c.b12v && c.b12v.kind) return c.b12v;
+    const list = (c.trims || []).map(t => t && t.b12v).filter(b => b && b.kind);
+    if (!list.length) return null;
+    return list.find(b => b.kind === 'reset') || list[0];
+  }
+  function b12Tag(c) {
+    const b = b12Of(c);
+    if (!b || !B12_TAG[b.kind]) return '';
+    return `<span class="b12tag ${esc(b.kind)}">${b.kind === 'reset' ? svg(ICON.bolt, 2.6) : ''}${esc(B12_TAG[b.kind])}</span>`;
+  }
+  const shortLoc = s => String(s || '').split('(')[0].split('—')[0].trim();
+
+  function b12Hero(kind, b) {
+    const label = B12_LABEL[kind] || kind;
+    let sub = '';
+    if (kind === 'reset') sub = shortLoc(b && b.reset_loc) || '리셋 버튼 위치는 실차 확인';
+    else if (kind === 'jump_only') sub = shortLoc(b && b.jump_pos) || '리셋 버튼 없이 점프 단자로만 시동';
+    else if (kind === 'normal') sub = shortLoc(b && b.jump_pos) || '리셋 버튼 없음 — 일반 12V 배터리 점프';
+    const chip = (kind === 'reset' && b && b.reset_window)
+      ? `<span class="b12chip">${esc(b.reset_window)} 안에 시동</span>` : '';
+    return `
+      <div class="b12hero ${esc(kind)}">
+        <div class="b12hero-top">
+          <span class="b12hero-ic">${svg(B12_ICON[kind] || ICON.info, 2.2)}</span>
+          <span class="b12hero-t">${esc(label)}</span>
+          ${chip}
+        </div>
+        ${sub ? `<div class="b12hero-sub">${esc(sub)}</div>` : ''}
+      </div>`;
+  }
 
   function b12Block(c, t) {
     const b = (t && t.b12v) || c.b12v;
     if (!b || !b.kind) {
       return `
-        <div class="sl"><b>12V 방전 시</b><span>미확인</span></div>
-        <div class="unknownbox">${svg(ICON.info, 1.9)}<div><b>12V 리셋·점프 단자 미확인</b><span>이 차종의 12V 방전 대응은 아직 취급설명서로 확인하지 못했습니다. 하이브리드 중에는 리셋 버튼이 있는 차가 있으니 실차에서 먼저 확인하세요.</span></div></div>`;
+        <div class="b12card">
+          ${b12Hero('unknown', b)}
+          <div class="b12body">
+            <div class="b12empty">이 차종의 12V 방전 대응은 아직 취급설명서로 확인하지 못했습니다. 하이브리드 중에는 리셋 버튼이 있는 차가 있으니 실차에서 먼저 확인하세요.</div>
+          </div>
+        </div>`;
     }
+    const kind = B12_LABEL[b.kind] ? b.kind : 'unknown';
     const rows = [];
     if (b.kind === 'reset' && b.reset_loc) {
       rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}리셋 버튼</span><div><b>${esc(b.reset_loc)}</b>${b.reset_how ? `<p>${esc(b.reset_how)}</p>` : (b.reset_window ? `<p>누른 뒤 <b>${esc(b.reset_window)}</b> 안에 시동</p>` : '')}</div></div>`);
@@ -581,11 +621,13 @@
     if (b.jump_neg) rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}점프 −</span><div><b>${esc(b.jump_neg)}</b></div></div>`);
     const warn = b.hv_warn || b.warn;
     return `
-        <div class="sl"><b>12V 방전 시</b><span class="b12badge ${esc(b.kind)}">${esc(B12_LABEL[b.kind] || b.kind)}</span></div>
         <div class="b12card">
-          ${rows.join('')}
-          ${warn ? `<p class="b12warn">${svg(ICON.warn, 2.1)} ${esc(warn)}</p>` : ''}
-          ${b.field ? `<p class="b12field">${svg(ICON.pen, 1.9)} ${esc(b.field)}</p>` : ''}
+          ${b12Hero(kind, b)}
+          <div class="b12body">
+            ${rows.join('')}
+            ${warn ? `<p class="b12warn">${svg(ICON.warn, 2.1)} ${esc(warn)}</p>` : ''}
+            ${b.field ? `<p class="b12field">${svg(ICON.pen, 1.9)} ${esc(b.field)}</p>` : ''}
+          </div>
         </div>
         ${srcLine(c, 'b12v')}`;
   }
