@@ -193,10 +193,11 @@
     if (state.view !== 'home') {
       // 딥링크로 바로 연 경우: 아래에 홈 기록을 깔아 두어 뒤로가기 시 홈으로 오게 한다
       const cur = snap();
+      const detailUrl = location.pathname + location.search;
       try {
-        history.replaceState({ s: { view: 'home', backTo: 'home', brand: null, carId: cur.s.carId, tab: cur.s.tab, query: '' }, depth: 0, y: 0 }, '');
+        history.replaceState({ s: { view: 'home', backTo: 'home', brand: null, carId: cur.s.carId, tab: cur.s.tab, query: '' }, depth: 0, y: 0 }, '', location.pathname);
         depth = 1;
-        history.pushState(snap(), '');
+        history.pushState(snap(), '', detailUrl);
       } catch (e) {}
     } else {
       depth = 0;
