@@ -24,7 +24,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px s
 <script src="draft.js"></script>
 <script>
 const DRAFT=(window.BLOG_DRAFT||'').trim();
-const PRE={1:'imgs/01.jpg',2:'imgs/02.jpg',3:'imgs/03.jpg',4:'imgs/04.jpg'};
+const PRE={1:'imgs/01.jpg?v=15',2:'imgs/02.jpg?v=15',3:'imgs/03.jpg?v=15',4:'imgs/04.jpg?v=15'};
 const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
 태그: #연습 #해솔공원
 
@@ -100,7 +100,7 @@ const pick=(n,label)=>`<label class="btn">${label}<input type="file" accept="ima
 function setup(d){
   const ph=d.blocks.filter(b=>b.k==='p'),has=!!S.raw.trim();
   return `<h1>1. 원고 넣기</h1>
-  ${DRAFT?`<p class="chip">📄 14번 글 원고·사진 4장이 미리 들어 있어요</p>`:''}
+  ${DRAFT?`<p class="chip">📄 15번 글 원고·사진 4장이 미리 들어 있어요</p>`:''}
   <textarea id="raw" placeholder="원고 전체를 길게 눌러 붙여넣기">${esc(S.raw)}</textarea>
   <div class="row"><button class="go" data-a="read">원고 읽기</button></div>
   <div class="row"><button data-a="fresh">최신 원고 불러오기</button><button data-a="sample">연습해 보기</button></div>
