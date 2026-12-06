@@ -27,11 +27,30 @@
   const car = q.get('car') || '';
   const view = q.get('view') || 'all';
   const tab = q.get('tab') || '';
+  const scroll = q.get('scroll') || '';
   const f = document.getElementById('f');
   f.width = w; f.height = h;
   f.src = '../?view=' + encodeURIComponent(view)
     + (car ? '&car=' + encodeURIComponent(car) : '')
     + (tab ? '&tab=' + encodeURIComponent(tab) : '');
-  document.getElementById('cap').textContent = w + '×' + h + ' · ' + theme + ' · ' + (car || '첫 화면');
+  document.getElementById('cap').textContent = w + '×' + h + ' · ' + theme + ' · ' + (car || '첫 화면')
+    + (scroll ? ' · scroll=' + scroll : '');
+  // 사진(hero)이 첫 화면 아래에 있을 때 그 위치로 — QA 캡처용. scroll=hero | scroll=<px>
+  if (scroll) {
+    const apply = () => {
+      try {
+        const d = f.contentDocument;
+        const body = d && d.querySelector('.panebody, .shell');
+        if (!body) return;
+        if (scroll === 'hero') {
+          const hero = d.querySelector('#cartop') || d.querySelector('.cartop') || d.querySelector('.carphoto');
+          if (hero) body.scrollTop = Math.max(0, hero.offsetTop - body.offsetTop - 8);
+        } else {
+          body.scrollTop = Math.max(0, parseInt(scroll, 10) || 0);
+        }
+      } catch (e) {}
+    };
+    f.addEventListener('load', () => { apply(); setTimeout(apply, 400); setTimeout(apply, 1200); });
+  }
 </script>
 </body></html>
