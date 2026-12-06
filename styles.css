@@ -43,7 +43,7 @@ body{
 }
 button,input,textarea{font:inherit;color:inherit}
 .shell{
-  position:relative;width:100%;max-width:560px;min-height:100dvh;margin:0 auto;overflow-x:hidden;
+  position:relative;width:100%;max-width:none;min-height:100dvh;margin:0 auto;overflow-x:hidden;
   background:var(--bg);
   background-image:
     radial-gradient(120% 40% at 50% -10%, var(--accent-soft) 0%, transparent 62%),
@@ -54,7 +54,7 @@ button,input,textarea{font:inherit;color:inherit}
 /* ───────── header ───────── */
 .top{
   position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;
-  padding:calc(10px + env(safe-area-inset-top)) 12px 8px;
+  padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));
   background:var(--topbg);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
   border-bottom:1px solid transparent;
 }
@@ -85,7 +85,7 @@ button,input,textarea{font:inherit;color:inherit}
 :root[data-theme="light"] #themeBtn .ic-sun{display:block}
 
 /* ───────── app ───────── */
-.app{padding:4px 14px calc(34px + env(safe-area-inset-bottom));outline:none}
+.app{padding:4px calc(14px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));outline:none}
 
 /* search */
 .search{
@@ -482,5 +482,82 @@ button,input,textarea{font:inherit;color:inherit}
 }
 @media (min-width:600px){
   .shell{min-height:100dvh;margin:0 auto}
-  .app{padding-left:22px;padding-right:22px}
+  .app{padding-left:calc(22px + env(safe-area-inset-left));padding-right:calc(22px + env(safe-area-inset-right))}
+}
+
+/* ───────── 넓은 화면: 앱 셸이 화면 폭을 꽉 채움 ───────── */
+@media (min-width:700px){
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  .row{min-width:0}
+  .brandgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:760px){
+  .hero h1{font-size:40px}
+  .hero h1.sm{font-size:31px}
+}
+@media (min-width:1100px){
+  .app{padding-left:calc(34px + env(safe-area-inset-left));padding-right:calc(34px + env(safe-area-inset-right))}
+  .rows{gap:10px}
+  .brandgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* ───────── 가로(landscape): 헤더·검색 압축 ───────── */
+@media (orientation:landscape) and (min-width:600px){
+  .top{padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:2px}
+  .app{padding-top:0}
+  .search{height:44px;margin-top:4px}
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  .homehead{padding:14px 2px 2px}
+  .homehead h2,.brandhead h2{font-size:24px}
+  .brandhead{padding-top:4px}
+  .homehead p,.brandhead p{margin-top:5px;font-size:12px}
+  .listhead{margin-top:10px}
+  .legend{margin-top:10px}
+}
+
+/* 가로 + 넓은 화면: 상세 = 좌(차종 요약·트림·탭) / 우(선택한 탭 내용) 2분할 */
+@media (orientation:landscape) and (min-width:700px){
+  .app{
+    display:grid;grid-template-columns:clamp(272px,37vw,340px) minmax(0,1fr);column-gap:24px;
+    align-items:start;
+  }
+  /* 페이지 단위 블록은 항상 좌우 두 칸 전체 */
+  .app>.search,.app>.homehead,.app>.brandhead,.app>.recent,.app>.allrow,.app>.brandgrid,
+  .app>.legend,.app>.listhead,.app>.rows,.app>.memo,.app>.sources,.app>.foot{grid-column:1/-1}
+
+  /* 좌: 요약 / 우: 탭 내용 */
+  .app>.detailnav{grid-column:1;grid-row:2;margin-top:0}
+  .app>.hero{grid-column:1;grid-row:3;padding-top:6px;display:flex;flex-direction:column}
+  .app>.tabbody{grid-column:2;grid-row:2/span 6;min-width:0}
+  .app>.tabbody>.sl:first-child{margin-top:8px}
+
+  /* 숏은 가로 화면에서 탭바가 항상 보이도록 요약 순서를 차종 → 탭 → 트림 → 주의로 */
+  .app>.hero>.eyebrow{order:1}
+  .app>.hero>h1{order:2}
+  .app>.hero>.meta{order:3}
+  .app>.hero>.tabs{order:4}
+  .app>.hero>.trimblock{order:5}
+  .app>.hero>.drive{order:6}
+  .app>.hero>.notebox{order:7}
+  .app>.hero>.psi{order:8}
+
+  .app .backbtn{min-height:36px;padding-top:4px;padding-bottom:4px}
+  .hero h1{font-size:26px;margin-top:5px}
+  .hero h1.sm{font-size:22px}
+  .hero .meta{margin-top:6px;font-size:11.5px}
+  .trimblock{margin-top:9px}
+  .drive{margin-top:9px;padding:10px 12px}
+  /* 가로 좌측 요약에서는 구동 배지를 트림 칩이 이미 보여주므로, 견인 주의만 남기고 구동 박스는 생략해 탭을 한 화면에 남긴다 */
+  .app>.hero>.drive{padding:0;background:none;border:0;box-shadow:none;margin-top:8px}
+  .app>.hero>.drive .dhead,.app>.hero>.drive .sys{display:none}
+  .app>.hero>.drive .warnbox{margin-top:0}
+  .app>.hero>.drive:not(:has(.warnbox)){display:none}
+  .notebox{margin-top:8px;padding:9px 10px}
+  .notebox p{font-size:11.8px}
+  .psi{margin-top:8px;padding:8px 10px;gap:8px}
+  .psi .pic{width:24px;height:24px}
+  .psi .pmain{font-size:12.5px}
+  .psi .psub{font-size:10.5px}
+  .tabs{margin-top:9px}
+  .app .memo{margin-top:16px}
 }
