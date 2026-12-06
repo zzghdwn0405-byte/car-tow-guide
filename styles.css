@@ -560,3 +560,101 @@ button,input,textarea{font:inherit;color:inherit}
   .tabs{margin-top:9px}
   .app .memo{margin-top:16px}
 }
+
+/* ───────── 2분할(넓은 화면 ≥720px): 왼쪽 목록 / 오른쪽 상세 ─────────
+   세로·좁은 화면은 위쪽 기존 규칙 그대로. 여기서부터는 html.split 일 때만 적용. */
+html.split{height:100%;overflow:hidden}
+html.split body{height:100%;overflow:hidden}
+html.split .shell{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+html.split .app{
+  flex:1;min-height:0;display:grid;align-items:stretch;row-gap:0;column-gap:0;
+  grid-template-columns:clamp(280px,32vw,360px) minmax(0,1fr);
+  padding:0;overflow:hidden;
+}
+
+/* 왼쪽: 검색 + 제조사 + 차종 목록 (자체 스크롤) */
+html.split .split-l{
+  display:flex;flex-direction:column;min-width:0;min-height:0;
+  padding:0 10px 0 calc(10px + env(safe-area-inset-left));
+  border-right:1px solid var(--line);background:var(--bg);
+}
+html.split .split-l .search{margin:8px 0 0;height:44px;flex:none}
+html.split .lbrands{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+html.split .lbrands::-webkit-scrollbar{display:none}
+html.split .lbrands .brand{height:44px;padding:0 12px;font-size:12px;gap:4px}
+html.split .split-l .listhead{flex:none;margin:8px 2px 0}
+html.split .carlist{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:6px;
+  padding:6px 0 calc(14px + env(safe-area-inset-bottom));
+}
+html.split .carlist .empty{padding:26px 6px}
+html.split .srow{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;width:100%;min-height:56px;flex:none;
+  text-align:left;padding:9px 11px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s;
+}
+html.split .srow:active{transform:scale(.99)}
+html.split .srow.on{border-color:var(--ok);background:var(--ok-soft);box-shadow:inset 0 0 0 1px var(--ok)}
+html.split .srow .sname{display:flex;align-items:center;gap:5px;min-width:0;font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.split .srow .sname em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:.03em}
+html.split .srow .ssub{font-size:11.5px;font-weight:600;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.split .srow .ssub i{font-style:normal;font-weight:800;color:var(--accent-lt);margin-right:1px}
+:root[data-theme="light"] html.split .srow .ssub i{color:#4B5563}
+
+/* 오른쪽: 차종명·구동 칩·견인 경고 고정 + 카드 전체 펼침 (자체 스크롤) */
+html.split .split-r{
+  display:flex;flex-direction:column;min-width:0;min-height:0;
+  padding:0 calc(16px + env(safe-area-inset-right)) 0 16px;background:var(--bg);
+}
+html.split .panehead{flex:none;padding:12px 0 10px;border-bottom:1px solid var(--line2)}
+html.split .panehead .ph-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+html.split .panehead h1{margin:4px 0 0;font-size:27px;line-height:1.08;letter-spacing:-.045em;font-weight:800}
+html.split .panehead h1.sm{font-size:23px}
+html.split .ph-chips{display:flex;align-items:center;gap:7px;margin-top:8px;min-width:0}
+html.split .ph-trim{font-size:11.5px;font-weight:700;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html.split .panehead .warnbox{margin-top:8px;padding:9px 11px}
+html.split .panehead .warnbox b{display:inline;margin-right:6px}
+html.split .panehead .warnbox span{display:inline;margin:0;font-size:12.4px;line-height:1.45}
+html.split .panebody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 2px calc(18px + env(safe-area-inset-bottom))}
+html.split .panebody .trimblock{margin-top:10px}
+html.split .ph-sys{display:flex;gap:6px;align-items:flex-start;margin:8px 2px 0;font-size:12px;font-weight:600;line-height:1.5;color:var(--text2);word-break:keep-all}
+html.split .ph-sys svg{width:14px;height:14px;flex:none;margin-top:1px;color:var(--accent-lt);opacity:.85}
+:root[data-theme="light"] html.split .ph-sys svg{color:#4B5563}
+
+html.split .splitcards{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+html.split .scol{display:contents}
+html.split .scard.c-tow{order:1}
+html.split .scard.c-b12{order:2}
+html.split .scard.c-psi{order:3}
+html.split .scard.c-door{order:4}
+html.split .scard.c-hook{order:5}
+html.split .scard{min-width:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+html.split .schead{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--line2);font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--text3)}
+html.split .schead svg{width:13px;height:13px;flex:none;color:var(--accent-lt)}
+:root[data-theme="light"] html.split .schead svg{color:#374151}
+html.split .schead em{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.01em;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+html.split .scbody{padding:2px 13px 12px}
+html.split .scbody>.sl{margin-top:13px}
+html.split .scbody>.sl:first-child{margin-top:9px}
+html.split .scbody .b12card{margin:10px 0 0;box-shadow:none}
+html.split .scbody .fieldcard{margin-top:8px}
+html.split .scbody .towcard{margin:10px 0 0;box-shadow:none}
+html.split .scbody .step{padding:11px 2px}
+html.split .scbody .step h3{font-size:14px}
+html.split .scbody .step p{font-size:12.4px;line-height:1.58}
+html.split .panebody>.memo{margin-top:14px}
+html.split .panebody>.sources{margin-top:12px}
+
+@media (min-width:1000px){
+  /* 두 칸은 서로 높이에 묶이지 않는 독립 열— 카드 사이 빈 공간이 생기지 않는다 */
+  html.split .splitcards{flex-direction:row;gap:12px;align-items:flex-start}
+  html.split .scol{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:12px}
+}
+@media (max-height:520px){
+  html.split .panehead{padding:9px 0 8px}
+  html.split .panehead h1{font-size:22px}
+  html.split .panehead h1.sm{font-size:20px}
+  html.split .panehead .warnbox{margin-top:6px;padding:8px 10px}
+  html.split .panehead .warnbox span{font-size:12px}
+}

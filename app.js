@@ -51,6 +51,11 @@
 
   const app = document.getElementById('app');
   const toastEl = document.getElementById('toast');
+
+  /* 넓은 화면(≥720px) = 왼쪽 목록 / 오른쪽 상세 2분할 */
+  const mqSplit = window.matchMedia('(min-width:720px)');
+  let split = mqSplit.matches;
+  document.documentElement.classList.toggle('split', split);
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const brandLabel = b => BRAND_LABEL[b] || b;
@@ -190,6 +195,7 @@
     swap({ view: 'home', backTo: 'home', brand: null, query: '' });
   }
   function initNav() {
+    if (split) { depth = 0; keep(); return; } // 2분할은 한 화면 — history 를 쌓지 않는다
     if (state.view !== 'home') {
       // 딥링크로 바로 연 경우: 아래에 홈 기록을 깔아 두어 뒤로가기 시 홈으로 오게 한다
       const cur = snap();
@@ -214,6 +220,7 @@
 
   /* ── render ── */
   function render() {
+    if (split) { renderSplit(); return; }
     const searching = !!state.query.trim();
     let body;
     if (searching) body = renderSearch();
@@ -284,6 +291,249 @@
         if (st) st.textContent = '저장됨';
       };
     }
+  }
+
+  /* ───── 2분할(넓은 화면): 왼쪽 목록 / 오른쪽 상세 ─────
+     선택은 history 를 쌓지 않는다(swap) — 뒤로가기로 목록↔상세가 튀지 않게.
+     선택 시 오른쪽(헤드·본문)만 다시 그린다. */
+  function splitCars() {
+    const q = state.query.trim().toLowerCase().replace(/\s+/g, '');
+    const base = state.brand ? carsOf(state.brand) : CARS;
+    if (!q) return base;
+    return base.filter(c => (c.name + c.brand + c.code + c.years + ' ' + c.trims.map(t => t.name + t.label + t.sys).join(' ')).toLowerCase().replace(/\s+/g, '').includes(q));
+  }
+
+  function listHeadHtml() {
+    return `<b>${esc(state.brand ? brandLabel(state.brand) : '전 차종')}</b><span>${splitCars().length}종</span>`;
+  }
+
+  function srowHtml(c) {
+    const on = c.id === state.carId;
+    return `<button class="srow ${on ? 'on' : ''}" data-pick="${c.id}" role="option" aria-selected="${on}">
+      <span class="sname">${esc(c.name)}${c.code ? ` <em>${esc(c.code)}</em>` : ''} ${b12Tag(c)}</span>
+      <span class="ssub"><i>${c.year}</i> ${esc(brandLabel(c.brand))} · ${esc(uniqueLabels(c).join(' / '))}</span>
+    </button>`;
+  }
+
+  function carListHtml() {
+    const rows = splitCars();
+    if (!rows.length) return `<div class="empty">검색 결과가 없습니다.<br>차종명·브랜드·코드로 다시 검색해 보세요.</div>`;
+    return rows.map(srowHtml).join('');
+  }
+
+  function brandChipsHtml() {
+    return `<button class="brand ${state.brand ? '' : 'on'}" data-lbrand="" role="tab" aria-selected="${!state.brand}"><span class="bd"></span>전체</button>`
+      + allBrands().map(b => `<button class="brand ${state.brand === b ? 'on' : ''}" data-lbrand="${esc(b)}" role="tab" aria-selected="${state.brand === b}"><span class="bd"></span>${esc(brandLabel(b))}</button>`).join('');
+  }
+
+  function paneHeadHtml() {
+    const c = car(), t = trim(c);
+    return `
+      <div class="ph-top">
+        <div class="eyebrow"><span class="dot"></span>${esc(c.brand)} · ${esc(c.type)} · ${c.year}</div>
+        ${STATUS(c)}
+      </div>
+      <h1 class="${c.name.length > 9 ? 'sm' : ''}">${esc(c.name)}</h1>
+      <div class="ph-chips"><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="ph-trim">${esc(t.name)}</span></div>
+      ${t.tow ? `<div class="warnbox">${svg(ICON.warn, 2.1)}<div><b>견인 방법</b><span>${esc(t.tow)}</span></div></div>` : ''}`;
+  }
+
+  function paneCardsHtml(c, t) {
+    const pad = n => String(n).padStart(2, '0');
+    const b12k = (b12Of(c) || {}).kind;
+    const tow = `<section class="scard c-tow">
+          <div class="schead">${svg(ICON.tow, 1.9)}<span>견인</span><em>${esc(t.label)}</em></div>
+          <div class="scbody">
+            ${c.load && c.load.length ? `<div class="sl"><b>적재·견인 방법</b><span>${c.load.length}가지 · 위에서부터</span></div><div class="steps">${steps(c.load)}</div>${srcLine(c, 'tow')}` : ''}
+            <div class="sl"><b>중립(N) · 견인 절차</b><span>${pad(c.tow.length)} STEP</span></div>
+            <div class="steps">${steps(c.tow)}</div>
+            ${c.load && c.load.length ? '' : srcLine(c, 'tow')}
+          </div>
+        </section>`;
+    const b12 = `<section class="scard c-b12">
+          <div class="schead">${svg(ICON.bolt, 1.9)}<span>12V</span><em>${esc(B12_TAG[b12k] || '미확인')}</em></div>
+          <div class="scbody">
+            ${b12Block(c, t)}
+            <div class="sl"><b>12V 점프</b><span>${pad(c.jump.length)} STEP</span></div>
+            <div class="steps">${steps(c.jump)}</div>
+            ${srcLine(c, 'jump')}
+            <div class="tip"><span class="k">SAFE</span><p>(+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>
+          </div>
+        </section>`;
+    const psi = `<section class="scard c-psi">
+          <div class="schead">${svg(ICON.gauge, 1.9)}<span>공기압</span><em>${esc(t.label)} · 냉간</em></div>
+          <div class="scbody">${psiBlockHtml(c, t)}${srcLine(c, 'psi')}</div>
+        </section>`;
+    const door = `<section class="scard c-door">
+          <div class="schead">${svg(ICON.key, 1.9)}<span>문열기</span><em>공식 ${pad(c.door.length)} STEP</em></div>
+          <div class="scbody">
+            <div class="steps">${steps(c.door)}</div>
+            ${srcLine(c, 'door')}
+            <div class="sl fieldhead"><b>강제 문개방 노하우</b><span>현장 노하우</span></div>
+            ${fieldCardHtml(c)}
+          </div>
+        </section>`;
+    const hook = `<section class="scard c-hook">
+          <div class="schead">${svg(ICON.hook, 1.9)}<span>구난고리</span><em>HOOK</em></div>
+          <div class="scbody">${hookCardHtml(c)}${srcLine(c, 'hook')}</div>
+        </section>`;
+    /* 화면이 넓으면 두 칸으로 나뉜다(좌: 견인·공기압·구난고리 / 우: 12V·문열기).
+       좁을 때는 .scol 이 display:contents 라 order 순서(견인→12V→공기압→문열기→구난고리)로 한 줄에 쌓인다. */
+    return `<div class="splitcards">
+        <div class="scol">${tow}${psi}${hook}</div>
+        <div class="scol">${b12}${door}</div>
+      </div>`;
+  }
+
+  function paneBodyHtml() {
+    const c = car(), t = trim(c);
+    return `
+      ${trimBlockHtml(c)}
+      <p class="ph-sys">${svg(ICON.drive, 1.8)}<span>${esc(t.sys)}</span></p>
+      ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>${c.status === '공식' ? '근거 메모' : '확인 중인 사항'}</b><p>${esc(c.note)}</p></div></div>` : ''}
+      ${paneCardsHtml(c, t)}
+      ${memoHtml(c)}
+      ${sourcesBlock(c)}
+      <div class="foot">현장 판단이 우선입니다. 구난고리·공기압은 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
+  }
+
+  function renderSplit() {
+    app.innerHTML = `
+      <aside class="split-l">
+        ${searchBar()}
+        <div class="lbrands" id="lbrands" role="tablist" aria-label="제조사">${brandChipsHtml()}</div>
+        <div class="listhead" id="lhead">${listHeadHtml()}</div>
+        <div class="carlist" id="carlist" role="listbox" aria-label="차종 목록">${carListHtml()}</div>
+      </aside>
+      <section class="split-r" aria-label="차종 상세">
+        <div class="panehead" id="panehead">${paneHeadHtml()}</div>
+        <div class="panebody" id="panebody">${paneBodyHtml()}</div>
+      </section>`;
+
+    const nb = document.getElementById('navBack');
+    if (nb) nb.hidden = true;
+    const lb = document.getElementById('listBtn');
+    if (lb) lb.classList.toggle('active', !!(state.query || state.brand));
+    const top = document.querySelector('.top');
+    if (top) top.classList.remove('stuck');
+    bindList();
+    bindPane();
+    // 마지막에 본 차종이 목록 밖에 있으면 가운데로 — 오른쪽이 무엇을 보여 주는지 바로 보이게
+    const cl = document.getElementById('carlist');
+    const cur = cl && cl.querySelector('.srow.on');
+    if (cur) {
+      const r = cur.getBoundingClientRect(), cr = cl.getBoundingClientRect();
+      if (r.bottom > cr.bottom || r.top < cr.top) cl.scrollTop += (r.top - cr.top) - (cr.height - r.height) / 2;
+    }
+  }
+
+  function bindList() {
+    const qi = $('#q');
+    const sb = app.querySelector('.search');
+    if (qi) {
+      qi.oninput = e => {
+        state.query = e.target.value;
+        if (sb) sb.classList.toggle('hasq', !!state.query);
+        refreshList();
+      };
+      qi.onkeydown = e => {
+        if (e.key !== 'Escape') return;
+        state.query = ''; qi.value = '';
+        if (sb) sb.classList.remove('hasq');
+        refreshList();
+      };
+    }
+    const clr = $('#clearQ');
+    if (clr) clr.onclick = () => {
+      state.query = '';
+      if (qi) { qi.value = ''; qi.focus(); }
+      if (sb) sb.classList.remove('hasq');
+      refreshList();
+    };
+    app.querySelectorAll('#lbrands [data-lbrand]').forEach(b => b.onclick = () => {
+      const want = b.dataset.lbrand || '';
+      state.brand = (want && want !== state.brand) ? want : null;
+      app.querySelectorAll('#lbrands [data-lbrand]').forEach(x => {
+        const on = (x.dataset.lbrand || '') === (state.brand || '');
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', String(on));
+      });
+      refreshList();
+    });
+    bindRows();
+  }
+
+  function bindRows() {
+    app.querySelectorAll('#carlist [data-pick]').forEach(b => b.onclick = () => pick(b.dataset.pick));
+  }
+
+  function refreshList() {
+    const cl = document.getElementById('carlist');
+    if (!cl) return;
+    cl.innerHTML = carListHtml();
+    bindRows();
+    const h = document.getElementById('lhead');
+    if (h) h.innerHTML = listHeadHtml();
+    cl.scrollTop = 0;
+  }
+
+  function bindPane() {
+    app.querySelectorAll('#panebody [data-trim]').forEach(b => b.onclick = () => {
+      trimMap[state.carId] = +b.dataset.trim;
+      localStorage.setItem(LS.trims, JSON.stringify(trimMap));
+      keep(); saveLast();
+      refreshPane(true);
+    });
+    const mt = $('#memoToggle');
+    if (mt) mt.onclick = () => {
+      const box = $('#memoBox');
+      box.classList.toggle('open');
+      mt.setAttribute('aria-expanded', box.classList.contains('open'));
+      if (box.classList.contains('open')) { const t2 = $('#memoText'); if (t2) t2.focus(); }
+    };
+    const ta = $('#memoText');
+    if (ta) ta.oninput = () => {
+      const v = ta.value;
+      if (v.trim()) localStorage.setItem(memoKey(car().id), v);
+      else localStorage.removeItem(memoKey(car().id));
+      const box = $('#memoBox');
+      if (box) box.classList.toggle('has', !!v.trim());
+      const st = $('#memoState');
+      if (st) st.textContent = '저장됨';
+    };
+    centerTrim();
+  }
+
+  function centerTrim() {
+    const at = app.querySelector('#panebody .trim.on');
+    if (!at || !at.parentElement) return;
+    const row = at.parentElement;
+    const ar = at.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    row.scrollLeft = Math.max(0, row.scrollLeft + (ar.left - rr.left) - (rr.width - ar.width) / 2);
+  }
+
+  function refreshPane(keepScroll) {
+    const ph = document.getElementById('panehead');
+    const pb = document.getElementById('panebody');
+    if (!ph || !pb) return;
+    const y = pb.scrollTop;
+    ph.innerHTML = paneHeadHtml();
+    pb.innerHTML = paneBodyHtml();
+    bindPane();
+    pb.scrollTop = keepScroll ? y : 0;
+  }
+
+  function pick(id) {
+    if (state.carId !== id) { state.carId = id; state.tab = 'spec'; }
+    state.view = 'detail';
+    keep();
+    saveLast();
+    app.querySelectorAll('#carlist .srow').forEach(r => {
+      const on = r.dataset.pick === id;
+      r.classList.toggle('on', on);
+      r.setAttribute('aria-selected', String(on));
+    });
+    refreshPane(false);
   }
 
   function searchBar() {
@@ -394,7 +644,6 @@
     const c = car();
     const t = trim(c);
     const ps = psiSummary(c, t);
-    const mem = getMemo(c.id);
     return `
       <div class="detailnav">
         <button class="backbtn" data-back>${svg(ICON.back, 2)} ${state.brand ? esc(brandLabel(state.brand)) : '목록'}</button>
@@ -405,14 +654,7 @@
         <h1 class="${c.name.length > 9 ? 'sm' : ''}">${esc(c.name)}</h1>
         <div class="meta"><span>${esc([c.code, c.years].filter(Boolean).join(' · '))}</span><span class="sep"></span>${STATUS(c)}</div>
 
-        <div class="trimblock">
-          <div class="trimlabel"><b>트림 · 등급 선택</b><span>${c.trims.length}개</span></div>
-          <div class="trims" role="tablist" aria-label="트림">
-            ${c.trims.map((tt, i) => `<button class="trim ${i === trimIndex(c) ? 'on' : ''}" data-trim="${i}" role="tab" aria-selected="${i === trimIndex(c)}">
-              <span class="tname">${esc(tt.name)}</span><span class="tdrive">${esc(tt.label)}</span>
-            </button>`).join('')}
-          </div>
-        </div>
+        ${trimBlockHtml(c)}
 
         <div class="drive">
           <div class="dhead"><span class="lb">구동</span><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="tag">${esc(t.d)}</span></div>
@@ -434,7 +676,26 @@
 
       <section class="tabbody">${renderTab(c, t)}</section>
 
-      <div class="memo ${mem ? 'has open' : ''}" id="memoBox">
+      ${memoHtml(c)}
+
+      ${sourcesBlock(c)}
+      <div class="foot">현장 판단이 우선입니다. 구난고리·공기압은 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
+  }
+
+  function trimBlockHtml(c) {
+    return `<div class="trimblock">
+          <div class="trimlabel"><b>트림 · 등급 선택</b><span>${c.trims.length}개</span></div>
+          <div class="trims" role="tablist" aria-label="트림">
+            ${c.trims.map((tt, i) => `<button class="trim ${i === trimIndex(c) ? 'on' : ''}" data-trim="${i}" role="tab" aria-selected="${i === trimIndex(c)}">
+              <span class="tname">${esc(tt.name)}</span><span class="tdrive">${esc(tt.label)}</span>
+            </button>`).join('')}
+          </div>
+        </div>`;
+  }
+
+  function memoHtml(c) {
+    const mem = getMemo(c.id);
+    return `<div class="memo ${mem ? 'has open' : ''}" id="memoBox">
         <button class="mhead" id="memoToggle" aria-expanded="${!!mem}">
           <span class="mi">${svg(ICON.pen, 1.9)}</span><b>내 현장 메모</b><span class="dot"></span><span class="sp"></span>
           <span class="st">${mem ? '저장됨' : '이 차종에만 저장'}</span>
@@ -443,10 +704,7 @@
           <textarea id="memoText" placeholder="예: 23년식 20인치 · 앞범퍼 커버 오른쪽 · 구난고리 트렁크 오른쪽 수납함">${esc(mem)}</textarea>
           <div class="savehint"><span>이 기기에 자동 저장</span><span id="memoState">${mem ? '저장됨' : ''}</span></div>
         </div>
-      </div>
-
-      ${sourcesBlock(c)}
-      <div class="foot">현장 판단이 우선입니다. 구난고리·공기압은 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
+      </div>`;
   }
 
   function evidenceList(c) {
@@ -487,9 +745,7 @@
         </div>
         ${srcLine(c, 'drive')}
         <div class="sl"><b>권장 공기압</b><span>${esc(t.label)} · 냉간 psi</span></div>
-        ${psiRowsOf(c, t) && psiRowsOf(c, t).length
-          ? `<div class="psitable">${psiRows(psiRowsOf(c, t))}</div><div class="psinote">${svg(ICON.info, 2)} ${esc(c.psiNote || '냉간 기준 · 운전석 B필러 라벨 우선')}</div>`
-          : `<div class="unknownbox">${svg(ICON.gauge, 1.9)}<div><b>운전석 B필러 라벨 확인</b><span>${esc(c.psiNote || '휠 인치·적재에 따라 값이 달라 제조사 라벨을 우선합니다.')}</span></div></div>`}
+        ${psiBlockHtml(c, t)}
         ${srcLine(c, 'psi')}
         <div class="sl"><b>차량 정보</b><span>확인 상태</span></div>
         <div class="factgrid">
@@ -503,14 +759,54 @@
         <div class="tip"><span class="k">FIELD</span><p>구동방식은 트림 배지(xDrive·4MATIC·quattro·4MOTION·AWD)로 최종 확인. 배지가 없으면 실차 하부 구동축을 보세요.</p></div>`;
     }
     if (state.tab === 'door') {
-      const doorField = fieldOf(c, 'door');
       return `
         <div class="sl"><b>비상키 · 키홀</b><span>공식 · ${String(c.door.length).padStart(2, '0')} STEP</span></div>
         <div class="steps">${steps(c.door)}</div>
         ${srcLine(c, 'door')}
 
         <div class="sl fieldhead"><b>강제 문개방 노하우</b><span>현장 노하우</span></div>
-        <div class="fieldcard">
+        ${fieldCardHtml(c)}`;
+    }
+    if (state.tab === 'jump') {
+      return `
+        ${b12Block(c, t)}
+        <div class="sl"><b>12V 점프</b><span>${String(c.jump.length).padStart(2, '0')} STEP</span></div>
+        <div class="steps">${steps(c.jump)}</div>
+        ${srcLine(c, 'jump')}
+        <div class="tip"><span class="k">SAFE</span><p>(+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>`;
+    }
+    const loadBlock = c.load && c.load.length ? `
+      <div class="sl"><b>적재·견인 방법</b><span>${c.load.length}가지 · 위에서부터</span></div>
+      <div class="steps">${steps(c.load)}</div>
+      ${srcLine(c, 'tow')}` : '';
+    return `
+      ${loadBlock}
+      <div class="sl"><b>구난고리 보관 · 장착</b><span>HOOK</span></div>
+      ${hookCardHtml(c)}
+      ${srcLine(c, 'hook')}
+      <div class="towcard">
+        <div class="th">${svg(ICON.tow, 1.9)} 이 트림의 허용 견인</div>
+        <div class="tbadge">${svg(ICON.warn, 2.1)} ${esc(t.label)}</div>
+        <div class="tbody">${esc(t.tow || '차종 매뉴얼 확인')}</div>
+      </div>
+      <div class="sl"><b>중립(N) · 견인 절차</b><span>${String(c.tow.length).padStart(2, '0')} STEP</span></div>
+      <div class="steps">${steps(c.tow)}</div>
+      ${c.load && c.load.length ? '' : srcLine(c, 'tow')}
+      <div class="tip"><span class="k">HOOK</span><p>구난고리는 <b>견인 전용</b>입니다. 차체를 들어올리거나 옆으로 당기는 용도로 쓰지 마세요. 커버는 탈거 방향을 확인하고, 재장착 시 딸깍 소리까지 눌러 끼웁니다.</p></div>`;
+  }
+
+  /* 탭·2분할 카드가 함께 쓰는 블록 */
+  function psiBlockHtml(c, t) {
+    const rows = psiRowsOf(c, t);
+    if (rows && rows.length) {
+      return `<div class="psitable">${psiRows(rows)}</div><div class="psinote">${svg(ICON.info, 2)} ${esc(c.psiNote || '냉간 기준 · 운전석 B필러 라벨 우선')}</div>`;
+    }
+    return `<div class="unknownbox">${svg(ICON.gauge, 1.9)}<div><b>운전석 B필러 라벨 확인</b><span>${esc(c.psiNote || '휠 인치·적재에 따라 값이 달라 제조사 라벨을 우선합니다.')}</span></div></div>`;
+  }
+
+  function fieldCardHtml(c) {
+    const doorField = fieldOf(c, 'door');
+    return `<div class="fieldcard">
           <div class="fh">${svg(ICON.hand, 1.9)} 현장 노하우 · 웨지 · 롱리치 갈고리</div>
           <ol>
             <li><b>에어웨지</b>는 도어 뒤쪽(래치 쪽) 창틀과 도어 사이에 천을 대고 3~5cm만 넣어 2~3초 간격으로 천천히 팽창. 도어를 벌린 채 오래 두지 않습니다.</li>
@@ -527,39 +823,16 @@
           ${c.wedge && (c.wedge.frameless || c.wedge.laminated) ? `<div class="flagrow">${c.wedge.frameless ? '<span class="flag">프레임리스</span>' : ''}${c.wedge.laminated ? '<span class="flag">접합유리</span>' : ''}</div>` : ''}
           <p class="fnote strong">${svg(ICON.warn, 2.1)} 차종·연식·잠금 상태에 따라 다를 수 있음 — 실차 확인</p>
         </div>`;
-    }
-    if (state.tab === 'jump') {
-      return `
-        ${b12Block(c, t)}
-        <div class="sl"><b>12V 점프</b><span>${String(c.jump.length).padStart(2, '0')} STEP</span></div>
-        <div class="steps">${steps(c.jump)}</div>
-        ${srcLine(c, 'jump')}
-        <div class="tip"><span class="k">SAFE</span><p>(+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>`;
-    }
+  }
+
+  function hookCardHtml(c) {
     const h = c.hook || {};
-    const loadBlock = c.load && c.load.length ? `
-      <div class="sl"><b>적재·견인 방법</b><span>${c.load.length}가지 · 위에서부터</span></div>
-      <div class="steps">${steps(c.load)}</div>
-      ${srcLine(c, 'tow')}` : '';
-    return `
-      ${loadBlock}
-      <div class="sl"><b>구난고리 보관 · 장착</b><span>HOOK</span></div>
-      <div class="hookcard">
+    return `<div class="hookcard">
         <div class="hrow"><span class="hi">${svg(ICON.pin, 1.9)}</span><div><b>보관 위치</b><p>${esc(h.store || '차종 매뉴얼/트렁크 공구함 확인')}</p></div></div>
         <div class="hrow"><span class="hi">${svg(ICON.tow, 1.9)}</span><div><b>앞 범퍼</b><p>${esc(h.front || '차종 매뉴얼/범퍼 커버 확인')}</p></div></div>
         <div class="hrow"><span class="hi">${svg(ICON.tow, 1.9)}</span><div><b>뒤 범퍼</b><p>${esc(h.rear || '차종 매뉴얼/범퍼 커버 확인')}</p></div></div>
         <div class="hrow"><span class="hi">${svg(ICON.warn, 1.9)}</span><div><b>나사 방향</b><p>${esc(h.thread || '실물 나사산 확인')}</p></div></div>
-      </div>
-      ${srcLine(c, 'hook')}
-      <div class="towcard">
-        <div class="th">${svg(ICON.tow, 1.9)} 이 트림의 허용 견인</div>
-        <div class="tbadge">${svg(ICON.warn, 2.1)} ${esc(t.label)}</div>
-        <div class="tbody">${esc(t.tow || '차종 매뉴얼 확인')}</div>
-      </div>
-      <div class="sl"><b>중립(N) · 견인 절차</b><span>${String(c.tow.length).padStart(2, '0')} STEP</span></div>
-      <div class="steps">${steps(c.tow)}</div>
-      ${c.load && c.load.length ? '' : srcLine(c, 'tow')}
-      <div class="tip"><span class="k">HOOK</span><p>구난고리는 <b>견인 전용</b>입니다. 차체를 들어올리거나 옆으로 당기는 용도로 쓰지 마세요. 커버는 탈거 방향을 확인하고, 재장착 시 딸깍 소리까지 눌러 끼웁니다.</p></div>`;
+      </div>`;
   }
 
   /* 12V 배터리 방전 대응 — 하이브리드 리셋 버튼 / 점프 단자 / 일반 배터리 */
@@ -666,13 +939,29 @@
   document.getElementById('themeBtn').onclick = toggleTheme;
   document.getElementById('navBack').onclick = back;
   document.getElementById('listBtn').onclick = () => {
+    if (split) {
+      state.query = '';
+      state.brand = null;
+      const qi = $('#q');
+      if (qi) qi.value = '';
+      const sb = app.querySelector('.search');
+      if (sb) sb.classList.remove('hasq');
+      app.querySelectorAll('#lbrands [data-lbrand]').forEach(x => {
+        const on = !x.dataset.lbrand;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', String(on));
+      });
+      refreshList();
+      return;
+    }
     if (state.view === 'home' && !state.query) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     go({ view: 'home', backTo: 'home', brand: null, query: '' });
   };
   document.getElementById('shareBtn').onclick = async () => {
     const c = car();
+    const isDetail = split || state.view === 'detail';
     const u = new URL(location.href);
-    if (state.view === 'detail') {
+    if (isDetail) {
       u.searchParams.set('car', c.id);
       u.searchParams.set('trim', String(trimIndex(c)));
       u.searchParams.set('tab', state.tab);
@@ -680,7 +969,7 @@
       u.search = '';
     }
     const url = u.toString();
-    const title = state.view === 'detail' ? `카투가이드 · ${c.brand} ${c.name} ${trim(c).label}` : '카투가이드 — 차종별 구동·점프·문열기';
+    const title = isDetail ? `카투가이드 · ${c.brand} ${c.name} ${trim(c).label}` : '카투가이드 — 차종별 구동·점프·문열기';
     try {
       if (navigator.share) { await navigator.share({ title, text: '현장 견인·긴급출동 차종 가이드', url }); return; }
       await navigator.clipboard.writeText(url);
@@ -696,6 +985,18 @@
     const top = document.querySelector('.top');
     if (top) top.classList.toggle('stuck', window.scrollY > 6);
   }, { passive: true });
+
+  /* 화면 폭이 720px을 넘나들면 목록/상세 2분할을 켜고 끈다 */
+  function onSplitChange() {
+    const on = mqSplit.matches;
+    if (on === split) return;
+    split = on;
+    document.documentElement.classList.toggle('split', split);
+    window.scrollTo(0, 0);
+    render();
+  }
+  if (mqSplit.addEventListener) mqSplit.addEventListener('change', onSplitChange);
+  else if (mqSplit.addListener) mqSplit.addListener(onSplitChange);
 
   initNav();
   render();
