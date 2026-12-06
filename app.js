@@ -1010,6 +1010,7 @@
           <div class="spectop"><span class="bigdb" data-d="${esc(t.d)}">${svg(ICON.drive, 1.9)}${esc(t.label)}</span><span class="specname">${esc(t.name)}</span></div>
           <p>${esc(t.sys)}</p>
           <div class="kv"><span>허용 견인</span><b>${esc(t.tow || '차종 매뉴얼 확인')}</b></div>
+          ${is4wd(t) ? `<div class="d4note">${svg(ICON.warn, 2.1)} ${D4_TEXT}</div>` : ''}
         </div>
         ${srcLine(c, 'drive')}
         <div class="sl"><b>권장 공기압</b><span>${esc(t.label)} · 냉간 psi</span></div>

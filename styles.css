@@ -435,6 +435,10 @@ button,input,textarea{font:inherit;color:inherit}
 .kv{display:flex;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line2);font-size:12.5px;line-height:1.55}
 .kv span{flex:none;font-weight:800;color:var(--text3);letter-spacing:.02em}
 .kv b{font-weight:700;color:var(--text2);word-break:keep-all}
+/* 구동방식 카드의 4WD 고정 경고 — 옆 화면(가로 좌·우 분리)에서도 칩과 함께 보이게 */
+.d4note{display:flex;gap:6px;margin-top:10px;padding:9px 10px;border-radius:10px;align-items:flex-start;
+  background:var(--danger-soft);border:1px solid var(--danger-line);font-size:12.3px;font-weight:800;line-height:1.45;color:var(--danger);word-break:keep-all}
+.d4note svg{width:15px;height:15px;flex:none;margin-top:1px}
 
 .psitable{border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
 .psirow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line2)}
