@@ -40,13 +40,19 @@
     const apply = () => {
       try {
         const d = f.contentDocument;
-        const body = d && d.querySelector('.panebody, .shell');
-        if (!body) return;
-        if (scroll === 'hero') {
-          const hero = d.querySelector('#cartop') || d.querySelector('.cartop') || d.querySelector('.carphoto');
-          if (hero) body.scrollTop = Math.max(0, hero.offsetTop - body.offsetTop - 8);
+        if (!d) return;
+        const hero = d.querySelector('#cartop') || d.querySelector('.cartop') || d.querySelector('.carphoto');
+        const pane = d.querySelector('.panebody');
+        if (pane) {
+          if (scroll === 'hero' && hero) {
+            pane.scrollTop += Math.round(hero.getBoundingClientRect().top - pane.getBoundingClientRect().top) - 8;
+          } else {
+            pane.scrollTop = Math.max(0, parseInt(scroll, 10) || 0);
+          }
+        } else if (hero && scroll === 'hero') {
+          hero.scrollIntoView({ block: 'start' });   // 세로 화면은 창이 스크롤된다
         } else {
-          body.scrollTop = Math.max(0, parseInt(scroll, 10) || 0);
+          d.documentElement.scrollTop = Math.max(0, parseInt(scroll, 10) || 0);
         }
       } catch (e) {}
     };
