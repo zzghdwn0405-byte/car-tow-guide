@@ -84,7 +84,7 @@ let note='';
 let S={raw:'',mode:'seq',step:0,view:'setup'},P={},db=null,copied=false,armed=false;
 const save=()=>{try{localStorage.setItem('bloghelp2',JSON.stringify(S))}catch(e){}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('bloghelp2'))||{})}catch(e){}
-if(DRAFT&&(!S.raw||(S.dver&&S.dver!==DVER))){S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0}
+if(DRAFT&&(!S.raw||S.dver!==DVER)){S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0}
 if(!S.raw&&DRAFT){S.raw=DRAFT;S.dver=DVER}
 Object.entries(PRE).forEach(([n,u])=>{P[n]=u});
 function openDB(){return new Promise(res=>{try{const q=indexedDB.open('bloghelp',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
