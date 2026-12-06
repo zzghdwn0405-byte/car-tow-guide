@@ -24,6 +24,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px s
 <script src="draft.js"></script>
 <script>
 const DRAFT=(window.BLOG_DRAFT||'').trim();
+const DVER=(t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+'_'+h})(DRAFT);
 const PRE={1:'imgs/01.jpg?v=15',2:'imgs/02.jpg?v=15',3:'imgs/03.jpg?v=15',4:'imgs/04.jpg?v=15'};
 const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
 태그: #연습 #해솔공원
@@ -83,7 +84,8 @@ let note='';
 let S={raw:'',mode:'seq',step:0,view:'setup'},P={},db=null,copied=false,armed=false;
 const save=()=>{try{localStorage.setItem('bloghelp2',JSON.stringify(S))}catch(e){}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('bloghelp2'))||{})}catch(e){}
-if(!S.raw&&DRAFT)S.raw=DRAFT;
+if(DRAFT&&(!S.raw||(S.dver&&S.dver!==DVER))){S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0}
+if(!S.raw&&DRAFT){S.raw=DRAFT;S.dver=DVER}
 Object.entries(PRE).forEach(([n,u])=>{P[n]=u});
 function openDB(){return new Promise(res=>{try{const q=indexedDB.open('bloghelp',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
 function store(n,f){try{const o=db.transaction('p','readwrite').objectStore('p');n===null?o.clear():o.put(f,n)}catch(e){}}
@@ -147,7 +149,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.mode){S.mode=b.dataset.mode;S.step=0;render()}
   else if(b.dataset.go){move(+b.dataset.go)}
   else if(a==='read'){S.step=0;render()}
-  else if(a==='fresh'){if(!DRAFT){alertLine('불러올 원고가 없어요.');return}S.raw=DRAFT;S.view='setup';S.step=0;render()}
+  else if(a==='fresh'){if(!DRAFT){alertLine('불러올 원고가 없어요.');return}S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;render()}
   else if(a==='sample'){if(S.raw.trim()&&S.raw!==SAMPLE){alertLine('지금 원고가 있어요. 먼저 새 글을 눌러 주세요.');return}S.raw=SAMPLE;S.step=0;render()}
   else if(a==='reset'){if(!armed){armed=true;render();return}armed=false;S={raw:'',mode:S.mode,step:0,view:'setup'};P={};note='';store(null);render()}
   else if(a==='start'){S.view='run';move(S.step)}
