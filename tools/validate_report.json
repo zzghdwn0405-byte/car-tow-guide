@@ -1,29 +1,56 @@
 {
-  "generatedAt": "2026-12-06T06:08:15.713Z",
+  "generatedAt": "2026-12-06T06:24:36.150Z",
   "source": "data.js",
   "rule": "공식 근거(취급설명서>ERG·정비지침서>공식 카탈로그)만 구동·공기압·점프·고리·비상키 확정. field/community는 문열기 노하우 전용.",
   "totals": {
-    "cars": 40,
-    "PASS": 9,
-    "HOLD": 31,
+    "cars": 66,
+    "PASS": 33,
+    "HOLD": 33,
     "FAIL": 0,
     "b12v": {
-      "reset": 7,
-      "missing": 31,
-      "jump_only": 2
+      "missing": 54,
+      "reset": 9,
+      "jump_only": 2,
+      "unknown": 1
     }
   },
   "gate": {
     "publishable": [
+      "sportage",
       "sportagehev",
+      "santafe",
       "santafehev",
       "konasx2hev",
+      "palisade",
+      "sorentohev",
+      "grandeur",
+      "grandeurhev2",
+      "avante",
+      "tucson",
       "tucsonhev",
+      "niro",
+      "rayice",
+      "bongo3",
+      "sorento",
+      "k5",
+      "k8",
       "k8hev",
+      "staria",
       "sonatahev",
+      "avantehev",
+      "ioniq6",
+      "kona",
+      "porter2",
       "k5hev",
+      "sonata2020",
       "konahev",
-      "grandeurhev"
+      "grandeurhev",
+      "k7premier",
+      "sonatalf",
+      "k3",
+      "grandeurhg",
+      "k5tf",
+      "avanteMD"
     ],
     "legacyWithoutEvidence": [
       "ev3",
@@ -59,6 +86,48 @@
     "blockedNew": []
   },
   "cars": [
+    {
+      "id": "sportage",
+      "name": "기아 스포티지",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
     {
       "id": "sportagehev",
       "name": "기아 스포티지 하이브리드",
@@ -523,6 +592,48 @@
       }
     },
     {
+      "id": "santafe",
+      "name": "현대 싼타페",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "santafehev",
       "name": "현대 싼타페 하이브리드",
       "status": "공식",
@@ -594,6 +705,90 @@
         "b12v": {
           "kind": "reset",
           "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "palisade",
+      "name": "현대 팰리세이드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "sorentohev",
+      "name": "기아 쏘렌토 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "unknown",
+          "state": "unverified"
         },
         "hook": {
           "state": "confirmed",
@@ -810,6 +1005,174 @@
       }
     },
     {
+      "id": "grandeur",
+      "name": "현대 그랜저",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "grandeurhev2",
+      "name": "현대 그랜저 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "avante",
+      "name": "현대 아반떼",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "tucson",
+      "name": "현대 투싼",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "tucsonhev",
       "name": "현대 투싼 하이브리드",
       "status": "공식",
@@ -847,6 +1210,96 @@
         "door": {
           "state": "confirmed",
           "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "niro",
+      "name": "기아 니로",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "rayice",
+      "name": "기아 레이",
+      "status": "공식",
+      "drive": "FF",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
           "field": 0
         }
       }
@@ -923,6 +1376,48 @@
       }
     },
     {
+      "id": "bongo3",
+      "name": "기아 봉고3",
+      "status": "공식",
+      "drive": "FR",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "bongo",
       "name": "기아 봉고3 EV",
       "status": "공식",
@@ -978,6 +1473,48 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "sorento",
+      "name": "기아 쏘렌토",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -1049,6 +1586,90 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "k5",
+      "name": "기아 K5",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "k8",
+      "name": "기아 K8",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -1771,8 +2392,92 @@
       }
     },
     {
+      "id": "staria",
+      "name": "현대 스타리아",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "sonatahev",
       "name": "현대 쏘나타 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "avantehev",
+      "name": "현대 아반떼 하이브리드",
       "status": "공식",
       "drive": "FF",
       "level": "PASS",
@@ -1884,6 +2589,48 @@
       }
     },
     {
+      "id": "ioniq6",
+      "name": "현대 아이오닉6",
+      "status": "공식",
+      "drive": "RR",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "RR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "casper",
       "name": "현대 캐스퍼 EV",
       "status": "공식",
@@ -1950,6 +2697,96 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "kona",
+      "name": "현대 코나",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "porter2",
+      "name": "현대 포터2",
+      "status": "공식",
+      "drive": "FR",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -2336,6 +3173,48 @@
       }
     },
     {
+      "id": "sonata2020",
+      "name": "현대 쏘나타 (DN8)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "konahev",
       "name": "현대 코나 하이브리드",
       "status": "공식",
@@ -2542,6 +3421,258 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "k7premier",
+      "name": "기아 K7 프리미어",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "sonatalf",
+      "name": "현대 쏘나타 (LF)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "k3",
+      "name": "기아 K3 (YD)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "grandeurhg",
+      "name": "현대 그랜저 (HG)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "k5tf",
+      "name": "기아 K5 (TF)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "avanteMD",
+      "name": "현대 아반떼 (MD)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
