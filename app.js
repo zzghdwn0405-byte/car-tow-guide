@@ -310,8 +310,9 @@
   function srowHtml(c) {
     const on = c.id === state.carId;
     return `<button class="srow ${on ? 'on' : ''}" data-pick="${c.id}" role="option" aria-selected="${on}">
-      <span class="sname">${esc(c.name)}${c.code ? ` <em>${esc(c.code)}</em>` : ''} ${b12Tag(c)}</span>
-      <span class="ssub"><i>${c.year}</i> ${esc(brandLabel(c.brand))} · ${esc(uniqueLabels(c).join(' / '))}</span>
+      <span class="sic">${svg(ICON.car, 1.7)}</span>
+      <span class="sname">${esc(c.name)}${c.code ? ` <em>${esc(c.code)}</em>` : ''}</span>
+      ${b12Tag(c)}
     </button>`;
   }
 
@@ -341,7 +342,7 @@
   function paneCardsHtml(c, t) {
     const pad = n => String(n).padStart(2, '0');
     const b12k = (b12Of(c) || {}).kind;
-    const tow = `<section class="scard c-tow">
+    const tow = `<section class="scard c-tow" data-sec="tow">
           <div class="schead">${svg(ICON.tow, 1.9)}<span>견인</span><em>${esc(t.label)}</em></div>
           <div class="scbody">
             ${c.load && c.load.length ? `<div class="sl"><b>적재·견인 방법</b><span>${c.load.length}가지 · 위에서부터</span></div><div class="steps">${steps(c.load)}</div>${srcLine(c, 'tow')}` : ''}
@@ -350,7 +351,7 @@
             ${c.load && c.load.length ? '' : srcLine(c, 'tow')}
           </div>
         </section>`;
-    const b12 = `<section class="scard c-b12">
+    const b12 = `<section class="scard c-b12" data-sec="b12">
           <div class="schead">${svg(ICON.bolt, 1.9)}<span>12V</span><em>${esc(B12_TAG[b12k] || '미확인')}</em></div>
           <div class="scbody">
             ${b12Block(c, t)}
@@ -360,11 +361,11 @@
             <div class="tip"><span class="k">SAFE</span><p>(+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>
           </div>
         </section>`;
-    const psi = `<section class="scard c-psi">
+    const psi = `<section class="scard c-psi" data-sec="psi">
           <div class="schead">${svg(ICON.gauge, 1.9)}<span>공기압</span><em>${esc(t.label)} · 냉간</em></div>
           <div class="scbody">${psiBlockHtml(c, t)}${srcLine(c, 'psi')}</div>
         </section>`;
-    const door = `<section class="scard c-door">
+    const door = `<section class="scard c-door" data-sec="door">
           <div class="schead">${svg(ICON.key, 1.9)}<span>문열기</span><em>공식 ${pad(c.door.length)} STEP</em></div>
           <div class="scbody">
             <div class="steps">${steps(c.door)}</div>
@@ -373,7 +374,7 @@
             ${fieldCardHtml(c)}
           </div>
         </section>`;
-    const hook = `<section class="scard c-hook">
+    const hook = `<section class="scard c-hook" data-sec="hook">
           <div class="schead">${svg(ICON.hook, 1.9)}<span>구난고리</span><em>HOOK</em></div>
           <div class="scbody">${hookCardHtml(c)}${srcLine(c, 'hook')}</div>
         </section>`;
@@ -385,11 +386,130 @@
       </div>`;
   }
 
+  /* ── 차종 사진(imgs/photos.json) — 있으면 실사 hero, 없으면 SVG 도식 ──
+     사진 파일은 다른 작업이 만들어 두는 압축본이라 그대로 쓴다(변환 금지). */
+  let PHOTOS = {};
+  try { PHOTOS = JSON.parse(localStorage.getItem('ctg.photos') || '{}') || {}; } catch (e) { PHOTOS = {}; }
+  function normPhotos(raw) {
+    const out = {};
+    const take = (id, v) => {
+      if (!id || !v || typeof v !== 'object') return;
+      const file = v.file || v.src || v.url;
+      if (!file) return;
+      out[id] = { file, source: v.source || '', author: v.author || '', license: v.license || '', page: v.page || '', w: v.w || v.width || 0, h: v.h || v.height || 0 };
+    };
+    if (Array.isArray(raw)) raw.forEach(v => take(v && (v.id || v.carId || v.car), v));
+    else if (raw && typeof raw === 'object') {
+      const src = raw.cars && typeof raw.cars === 'object' ? raw.cars : raw;
+      Object.keys(src).forEach(k => take(k, src[k]));
+    }
+    return out;
+  }
+  function photoOf(c) { return PHOTOS[c.id] || null; }
+  function photoSrc(p) {
+    const f = String(p.file || '');
+    return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars/' + f;
+  }
+  function photoCredit(p) {
+    const txt = '출처: ' + [p.source || '사진', p.license].filter(Boolean).join(' · ');
+    return p.page
+      ? `<a class="ctsrc" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(txt)}</a>`
+      : `<span class="ctsrc">${esc(txt)}</span>`;
+  }
+  function carTopHtml(c, t) {
+    const p = photoOf(c);
+    if (p) {
+      return `<figure class="cartop hasphoto" id="cartop">
+        <div class="ctimg"><img src="${esc(photoSrc(p))}" alt="${esc(c.brand + ' ' + c.name)} 사진" loading="lazy" decoding="async" width="${p.w || 640}" height="${p.h || 360}"></div>
+        <figcaption class="ctcap">${photoCredit(p)}</figcaption>
+      </figure>`;
+    }
+    return carDiagramHtml(c, t);
+  }
+
+  /* 도식 — 공통 실루엔 + 데이터 기반 하이라이트(구동륜·리프트 축·12V·구난고리) */
+  function carDiagramHtml(c, t) {
+    const d = String(t.d || '');
+    const drvF = d === 'FF' || d === 'AWD' || d === 'PT';
+    const drvR = d === 'FR' || d === 'RR' || d === 'AWD' || d === 'PT';
+    const lift = d === 'FF' ? 'f' : ((d === 'FR' || d === 'RR') ? 'r' : '');
+    const b = t.b12v || c.b12v || {};
+    const jp = String(b.jump_pos || '');
+    const jump = /엔진룸|본넷|후드|모터룸/.test(jp) ? 'f' : (/트렁크|적재함|화물|집칸/.test(jp) ? 'r' : '');
+    const cap = lift
+      ? `${t.label} · 2륜 견인 시 ${lift === 'f' ? '앞' : '뒤'}축을 들어 올림`
+      : (d === 'PT' ? '파트타임 4WD · 견인 방법은 아래 카드 문구 우선' : `${t.label} · 플랫베드(전체 적재) 우선`);
+    const wheels = (x, cls) => `<rect class="dg-w ${cls}" x="${x}" y="24" width="32" height="15" rx="7"/><rect class="dg-w ${cls}" x="${x}" y="109" width="32" height="15" rx="7"/>`;
+    const hot = (x, y, glyph) => `<g class="dg-hot" transform="translate(${x} ${y})"><circle class="dg-hotbg" r="9.5"/><g class="dg-ic" transform="translate(-7 -7) scale(.58)">${glyph}</g></g>`;
+    return `
+      <figure class="cartop dgm" id="cartop">
+        <div class="ctimg">
+          <svg viewBox="0 0 340 148" role="img" aria-label="${esc(c.name)} ${esc(t.label)} 도식 — 구동륜과 견인 시 들어 올릴 축">
+            <text class="dg-t" x="30" y="15">앞</text>
+            <text class="dg-t" x="310" y="15" text-anchor="end">뒤</text>
+            <rect class="dg-body" x="30" y="40" width="280" height="70" rx="22"/>
+            <path class="dg-line" d="M112 40 L98 110 M228 40 L242 110"/>
+            ${wheels(68, drvF ? 'on' : '')}
+            ${wheels(240, drvR ? 'on' : '')}
+            ${lift ? `<rect class="dg-lift" x="${lift === 'f' ? 62 : 234}" y="18" width="44" height="113" rx="16"/>` : ''}
+            ${jump ? hot(jump === 'f' ? 72 : 268, 75, ICON.bolt) : ''}
+            ${hot(25, 75, ICON.hook)}
+            ${hot(315, 75, ICON.hook)}
+          </svg>
+          <span class="ctbadge">도식 · 실제 위치와 다를 수 있음 — 실차 확인</span>
+        </div>
+        <figcaption class="ctcap">
+          <p class="dg-cap">${esc(cap)}</p>
+          <div class="dg-leg">
+            <span><i class="dgi on"></i>구동륜</span>
+            ${lift ? '<span><i class="dgi lift"></i>리프트 축</span>' : ''}
+            ${jump ? '<span><i class="dgi hot"></i>12V 점프</span>' : ''}
+            <span><i class="dgi hot"></i>구난고리</span>
+          </div>
+        </figcaption>
+      </figure>`;
+  }
+
+  /* 세로 화면 상세 상단 — 사진이 있을 때만(없으면 기존 화면 그대로) */
+  function narrowPhotoHtml(c) {
+    const p = photoOf(c);
+    if (!p) return '';
+    return `<figure class="carphoto" id="carphoto">
+      <img src="${esc(photoSrc(p))}" alt="${esc(c.brand + ' ' + c.name)} 사진" loading="lazy" decoding="async" width="${p.w || 640}" height="${p.h || 360}">
+      <figcaption>${photoCredit(p)}</figcaption>
+    </figure>`;
+  }
+  function refreshTop() {
+    // 좁은 화면은 여기서 끼워 넣지 않는다 — 아래 내용이 밀려 CLS 가 생긴다.
+    // 대신 매니페스토를 localStorage 에 저장해 두고, 다음 화면부터 첫 렌더에 바로 그린다.
+    if (!split) return;
+    const f = document.getElementById('cartop');
+    if (!f) return;
+    const box = document.createElement('div');
+    box.innerHTML = carTopHtml(car(), trim(car()));
+    const next = box.firstElementChild;
+    if (next) f.replaceWith(next);
+  }
+  function loadPhotos() {
+    if (location.protocol.indexOf('http') !== 0) return;
+    fetch('imgs/photos.json', { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(raw => {
+        if (!raw) return;
+        const next = normPhotos(raw);
+        if (JSON.stringify(next) === JSON.stringify(PHOTOS)) return;
+        PHOTOS = next;
+        try { localStorage.setItem('ctg.photos', JSON.stringify(next)); } catch (e) {}
+        refreshTop();
+      })
+      .catch(() => {});
+  }
+
   function paneBodyHtml() {
     const c = car(), t = trim(c);
     return `
       ${trimBlockHtml(c)}
-      <p class="ph-sys">${svg(ICON.drive, 1.8)}<span>${esc(t.sys)}</span></p>
+      ${carTopHtml(c, t)}
       ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>${c.status === '공식' ? '근거 메모' : '확인 중인 사항'}</b><p>${esc(c.note)}</p></div></div>` : ''}
       ${paneCardsHtml(c, t)}
       ${memoHtml(c)}
@@ -398,6 +518,7 @@
   }
 
   function renderSplit() {
+    const rail = [['tow', ICON.tow, '견인'], ['b12', ICON.bolt, '12V'], ['psi', ICON.gauge, '공기압'], ['door', ICON.key, '문열기'], ['hook', ICON.hook, '구난고리']];
     app.innerHTML = `
       <aside class="split-l">
         ${searchBar()}
@@ -406,8 +527,13 @@
         <div class="carlist" id="carlist" role="listbox" aria-label="차종 목록">${carListHtml()}</div>
       </aside>
       <section class="split-r" aria-label="차종 상세">
-        <div class="panehead" id="panehead">${paneHeadHtml()}</div>
-        <div class="panebody" id="panebody">${paneBodyHtml()}</div>
+        <div class="pane-main">
+          <div class="panehead" id="panehead">${paneHeadHtml()}</div>
+          <div class="panebody" id="panebody">${paneBodyHtml()}</div>
+        </div>
+        <nav class="quickrail" id="quickrail" aria-label="카드 바로가기">
+          ${rail.map(r => `<button class="qbtn" data-jump="${r[0]}" aria-label="${r[2]} 카드로 이동">${svg(r[1], 1.9)}<span>${r[2]}</span></button>`).join('')}
+        </nav>
       </section>`;
 
     const nb = document.getElementById('navBack');
@@ -502,6 +628,39 @@
       if (st) st.textContent = '저장됨';
     };
     centerTrim();
+    bindRail();
+  }
+
+  /* 오른쪽 가장자리 퀵 액션 — 누르면 그 카드로 스크롤, 스크롤 스파이로 현재 카드 표시 */
+  function bindRail() {
+    const pb = document.getElementById('panebody');
+    const rail = document.getElementById('quickrail');
+    if (!pb || !rail) return;
+    const cards = Array.from(pb.querySelectorAll('.scard'));
+    const mark = () => {
+      if (!rail.offsetParent) return;
+      let cur = cards[0] || null, best = -Infinity;
+      const top = pb.getBoundingClientRect().top;
+      cards.forEach(el => {
+        const y = el.getBoundingClientRect().top - top;
+        if (y <= 14 && y > best) { best = y; cur = el; }
+      });
+      const sec = cur ? cur.dataset.sec : '';
+      rail.querySelectorAll('.qbtn').forEach(b => b.classList.toggle('on', b.dataset.jump === sec));
+    };
+    rail.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
+      const el = pb.querySelector('.scard[data-sec="' + b.dataset.jump + '"]');
+      if (!el) return;
+      const y = el.getBoundingClientRect().top - pb.getBoundingClientRect().top + pb.scrollTop - 8;
+      try { pb.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { pb.scrollTop = Math.max(0, y); }
+      rail.querySelectorAll('.qbtn').forEach(x => x.classList.toggle('on', x === b));
+    });
+    let raf = 0;
+    pb.onscroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; mark(); });
+    };
+    mark();
   }
 
   function centerTrim() {
@@ -649,6 +808,7 @@
         <button class="backbtn" data-back>${svg(ICON.back, 2)} ${state.brand ? esc(brandLabel(state.brand)) : '목록'}</button>
         <button class="homebtn" data-home>제조사</button>
       </div>
+      ${narrowPhotoHtml(c)}
       <section class="hero">
         <div class="eyebrow"><span class="dot"></span>${esc(c.brand)} · ${esc(c.type)} · ${c.year}</div>
         <h1 class="${c.name.length > 9 ? 'sm' : ''}">${esc(c.name)}</h1>
@@ -1000,6 +1160,7 @@
 
   initNav();
   render();
+  loadPhotos();
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
