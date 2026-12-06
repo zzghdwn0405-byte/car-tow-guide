@@ -129,6 +129,22 @@ function checkCar(c) {
   if (hook.state === 'unverified') add('HOLD', 'hook-no-evidence', '구난고리 공식 근거 없음');
   if (hook.state === 'conflict') add('HOLD', 'hook-conflict', `구난고리 근거 값 충돌: ${hook.values.join(' vs ')}`);
 
+  // 12V 배터리 방전 대응(b12v) — 종류와 근거
+  const B12_KINDS = ['reset', 'jump_only', 'normal', 'unknown'];
+  const b12 = c.b12v;
+  let b12kind = '', b12state = 'none';
+  if (b12) {
+    b12kind = String(b12.kind || '');
+    if (!B12_KINDS.includes(b12kind)) add('FAIL', 'b12v-kind', `12V 방전 종류 미정의: ${b12kind}`);
+    const b12j = judge(c.evidence && c.evidence.b12v);
+    b12state = b12j.state;
+    if (b12j.misusedField.length) add('FAIL', 'b12v-field-evidence', '12V 방전 근거에 현장 노하우 사용 — 공식 근거만 인정');
+    if (b12j.broken.length) add('FAIL', 'b12v-broken-evidence', `12V 방전 근거 ${b12j.broken.length}건이 형식 미비(type/url/loc/quote/value)`);
+    if (b12kind !== 'unknown' && b12j.state === 'unverified') add('HOLD', 'b12v-no-evidence', '12V 방전 항목 공식 근거 없음');
+    if (b12j.state === 'confirmed' && b12j.values[0] !== b12kind) add('FAIL', 'b12v-mismatch', `12V 종류(${b12kind})와 근거값(${b12j.values[0]}) 불일치`);
+    if (b12kind === 'reset' && !String(b12.reset_loc || '').trim()) add('FAIL', 'b12v-reset-no-loc', '리셋 버튼 종류인데 위치(reset_loc) 없음');
+  }
+
   // 문 열기 — 공식(비상키·키홀) + 현장 노하우 분리
   const door = judge(c.evidence && c.evidence.door, { allowField: true });
   if (door.state === 'unverified') add('HOLD', 'door-no-evidence', '비상키/키홀 공식 근거 없음');
@@ -154,6 +170,7 @@ function checkCar(c) {
       drive: { state: drive.state, values: drive.values, official: drive.officialCount, field: drive.fieldCount },
       psi: { state: psi.state, values: psi.values, official: psi.officialCount },
       jump: { state: jump.state, official: jump.officialCount },
+      b12v: { kind: b12kind, state: b12state },
       hook: { state: hook.state, official: hook.officialCount },
       door: { state: door.state, official: door.officialCount, field: door.fieldCount }
     }
@@ -172,7 +189,11 @@ const report = {
   generatedAt: new Date().toISOString(),
   source: 'data.js',
   rule: '공식 근거(취급설명서>ERG·정비지침서>공식 카탈로그)만 구동·공기압·점프·고리·비상키 확정. field/community는 문열기 노하우 전용.',
-  totals: { cars: results.length, ...tally },
+  totals: { cars: results.length, ...tally,
+    b12v: results.reduce((o, r) => {
+      const k = r.sections.b12v.kind || 'missing';
+      o[k] = (o[k] || 0) + 1; return o;
+    }, {}) },
   gate: {
     publishable: results.filter(r => r.publishable && !r.legacy).map(r => r.id),
     legacyWithoutEvidence: results.filter(r => r.legacy && !r.publishable).map(r => r.id),

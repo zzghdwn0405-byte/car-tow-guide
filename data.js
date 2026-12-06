@@ -791,6 +791,495 @@ window.CARS = [
   hook:{store:'트렁크 바닥 공구함(2차 확인).', front:'앞범퍼 커버 눌러 탈거 → 구난고리 시계방향.', rear:'리어범퍼 커버 탈거 → 시계방향.', thread:'시계방향 조임.'},
   wedge:{note:'측면 접합유리 사양 확인. 웨지 압력 최소화.'},
   sources:['기아 EV3(SV) 2026 제원·카탈로그','기아 EV3 취급설명서 — 12V·비상키(2차 확인)']
+},
+/* ───────────────── 현대 코나 하이브리드 ───────────────── */
+{
+  id:'konahev', brand:'현대', name:'코나 하이브리드', code:'OS HEV', years:'2019~2023', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'손잡이 안 비상 키홀에 비상키를 넣어 잠금 해제합니다. 이때 운전석 도어만 열립니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'리셋 버튼을 누른 뒤 15초 안에 시동. 그래도 안 되면 아래 점프 순서.'},
+    {t:'점프 (+)', d:'방전 배터리의 양극(+)(1)과 보조 배터리 의 양극(+)(2)을 점프 케이블로 연결 하십시오.'},
+    {t:'점프 (-)', d:'보조 배터리 (-) → 방전 차량의 래치(도장 없는 차체 금속)'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'트렁크 공구 박스 안 견인 후크', front:'범퍼 홀 커버를 위쪽 눌러 탈거 → 후크를 넣어 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'reset',
+    reset_loc:'운전석 좌측 무릎 앞 버튼부(스티어링 휠 좌측 아래)',
+    reset_window:'15초',
+    jump_pos:'방전 차량 12V 배터리 양극(+) 단자 — 단자 위치는 설명서 그림 확인(실차 확인)',
+    jump_neg:'보조 배터리 (-) → 방전 차량의 래치(도장 없는 차체 금속)',
+    charge:'READY(주행 가능) 켜진 채 30분 정차·주행',
+    warn:'리셋 버튼을 누른 뒤 15초 안에 시동하지 않으면 12V가 자동 분리됩니다. 다시 누르고 바로 시동. 충전 전 반복하면 과방전.',
+    field:'2026-12-06 현장 확인(홍주님): 운전석 왼쪽 무릎 앞 버튼들 사이에 리셋 버튼 있음'
+  },
+  sources:['현대 코나 하이브리드(OS HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '현대 코나 하이브리드 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR', loc:'6장 타이어 및 휠 > 타이어 체인 (p.260)', quote:'본 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR', loc:'8장 비상 시동 > 점프 스타트 요령 (p.358)', quote:'방전 배터리의 양극(+)(1)과 보조 배터리 의 양극(+)(2)을 점프 케이블로 연결 하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR', loc:'5장 편의 장치 > 스마트 키 > 비상 키 (p.148)', quote:'운전석 도어를 잠금/잠금 해제하면 운전석 도어만 잠금/잠금 해제됩니다.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR', loc:'8장 차량 견인 > 탈부착 견인 후크 (p.372)', quote:'범퍼의 홀 커버 위쪽을 눌러 분리하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR', loc:'챕터 12V 배터리 비상 시동 (p.14)', quote:'12V BATT RESET 버튼(스티어링 휠 좌측에 위치)을 눌러 12V 배터리 충전을 시도 해야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR', loc:'8장 비상 시동 (p.357)', quote:'시동이 걸리지 않는 경우, 우선 12V BATT RESET 버튼(스티어링 휠 좌측 아래)을 눌러 12V 배터리를 다시 연결하십시오. 이 때 12V BATT RESET 버튼을 누르고 반드시 15초 안에 시동을 걸어야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR', loc:'8장 비상 시동 > 주의 (p.358)', quote:'12V BATT RESET 버튼을 누른 후 15초 이내에 시동을 걸지 않으면 과방전을 차단하기 위해 12V 배터리는 자동으로 고전압 배터리에서 분리됩니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/OSHEV/2020/ko_KR', loc:'8장 점프 스타트 요령 > 주의 (p.359)', quote:'하이브리드 차량으로 타 차량을 점프 스타트 하지 마십시오.', value:'reset' }
+    ]
+  }
+},
+/* ───────────────── 현대 쏘나타 하이브리드 ───────────────── */
+{
+  id:'sonatahev', brand:'현대', name:'쏘나타 하이브리드', code:'DN8 HEV', years:'2020~2024', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'커버 아래 레버를 비상키로 누른 뒤 커버를 뒤쪽으로 밀어 탈거하고, 키홈에 넣어 운전석 도어를 엽니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'리셋 버튼을 누른 뒤 30초 안에 시동. 그래도 안 되면 아래 점프 순서.'},
+    {t:'점프 (+)', d:'엔진룸의 운전석 쪽에 있는 퓨즈 박스 커버를 여십시오.'},
+    {t:'점프 (-)', d:'(-) 충전 단자(4) — 차체 접지'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'트렁크 공구 박스 안 견인 후크', front:'TMK(타이어 응급처치키트)에서 후크를 꺼내 범퍼 홀 커버를 눌러 탈거 → 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'reset',
+    reset_loc:'운전석 클러스터 하단(스티어링 휠 좌측) · 도어 잠김 시 트렁크 오픈 버튼도 리셋',
+    reset_window:'30초',
+    jump_pos:'엔진룸 운전석 쪽 퓨즈 박스 커버 안 충전 단자(+)',
+    jump_neg:'(-) 충전 단자(4) — 차체 접지',
+    charge:'READY(주행 가능) 켜진 채 30분 정차·주행',
+    warn:'30초 안에 시동하지 않으면 자동 차단. 충전 전 반복하면 과방전 — 그때는 점프가 필요합니다.',
+    field:''
+  },
+  sources:['현대 쏘나타 하이브리드(DN8 HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '현대 쏘나타 하이브리드 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR', loc:'6장 타이어 및 휠 > 타이어 체인 (p.312)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR', loc:'8장 점프 스타트 (p.454)', quote:'엔진룸의 운전석 쪽에 있는 퓨즈 박스 커버를 여십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR', loc:'5장 편의 장치 > 도어 > 비상 키 (p.160)', quote:'비상 시 커버 탈거 후 키를 이용하여 운전석 도어를 잠그거나 열 수 있습니다(3).', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR', loc:'8장 차량 견인 > 탈부착 견인 후크 (p.468)', quote:'범퍼의 홀 커버를 눌러 홀 커버를 분리하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR', loc:'하이브리드 자동차 시작하기 > 12V 배터리 비상 시동 (p.20)', quote:'배터리 방전이 의심되는 경우, 점프 스타트를 시도하기 전에 우선 12 V BATT RESET 버튼(스티어링 휠 좌측에 위치) 또는 트렁크 오픈 버튼을 눌러 12 V 배터리 충전을 시도해야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR', loc:'8장 비상 시동 > 12V 배터리 리셋 (p.453)', quote:'차량 방전 시에는 12 V BATT RESET 버튼 또는 트렁크 오픈 버튼을 눌러 12 V 배터리 보호 시스템을 해제하여 배터리 충전을 시도해야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR', loc:'8장 비상 시동 > 주의 (p.453)', quote:'12 V BATT RESET 버튼을 누른 후 30초 이내에 시동을 걸지 않으면 과방전을 방지하기 위해 12 V 배터리 전원이 자동으로 차단됩니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2024/ko_KR', loc:'8장 점프 스타트 > 주의 (p.454)', quote:'하이브리드 차량으로 다른 차량을 점프 스타트하지 마십시오.', value:'reset' }
+    ]
+  }
+},
+/* ───────────────── 현대 그랜저 IG 하이브리드 ───────────────── */
+{
+  id:'grandeurhev', brand:'현대', name:'그랜저 IG 하이브리드', code:'IG HEV', years:'2016~2022', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'커버를 바깥쪽으로 들어올려 탈거하고 비상키로 운전석 도어를 엽니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'이 차종은 리셋 버튼이 없습니다. 아래 점프 순서로 갑니다.'},
+    {t:'점프 (+)', d:'점프케이블의 (+)측 집게를 차량의  충전단자에 연결하고(1)'},
+    {t:'점프 (-)', d:'트렁크 래치(4) — 도장·코팅 없는 차체 금속'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'트렁크 공구 박스 안 견인 후크', front:'공구 박스의 견인 후크를 꺼내 범퍼 홀 커버를 눌러 탈거 → 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'normal',
+    reset_loc:'',
+    reset_window:'',
+    jump_pos:'트렁크 안쪽 12V 배터리 충전 단자(+)',
+    jump_neg:'트렁크 래치(4) — 도장·코팅 없는 차체 금속',
+    charge:'',
+    warn:'배터리가 트렁크에 있습니다. 전원이 죽으면 트렁크가 안 열리니 뒷좌석 시트 하단 비상 케이블로 먼저 여십시오.',
+    field:''
+  },
+  sources:['현대 그랜저 IG 하이브리드(IG HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '현대 그랜저 IG 하이브리드 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.hyundai.com/full_pdf/IGHEV/2019/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/IGHEV/2019/ko_KR', loc:'5장 타이어 및 휠 > 타이어 체인 (p.337)', quote:'본 차량은 앞바퀴가 구동되는 전륜구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/IGHEV/2019/ko_KR', loc:'6장 배터리 방전 시 점프 스타트 요령 (p.343)', quote:'점프케이블의 (+)측 집게를 차량의  충전단자에 연결하고(1)', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/IGHEV/2019/ko_KR', loc:'4장 편의 장치 > 차 밖에서의 잠금/해제 > 비상 키 (p.106)', quote:'비상 시 커버 탈거 후 키(3)를 이용하여 운전석 도어를 잠그거나 열 수 있습니다.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/IGHEV/2019/ko_KR', loc:'6장 차량 견인 > 탈부착 견인 후크 (p.356)', quote:'탈부착 견인 후크  가능한 자사 직영 서비스센터 또는 견인전문업체 견 인트럭을 사용할 것을 권장합니다.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/IGHEV/2019/ko_KR', loc:'6장 비상 시동 > 배터리 방전 시 점프 스타트 요령 (p.343)', quote:'점프케이블의 (+)측 집게를 차량의  충전단자에 연결하고(1), 점프케이블의 또다른 (+)측 집게를 보조배터리의 (+) 단자에 연결하십시오(2).', value:'normal' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/IGHEV/2019/ko_KR', loc:'6장 비상 시동 > 점프 케이블 연결 순서 (p.343)', quote:'「4장 편의장치-트렁크-비상시 트렁크 잠금 해제 장치」를 참고하시어 트렁크를 여십시오.', value:'normal' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/IGHEV/2019/ko_KR', loc:'7장 정기 점검 > 퓨즈 > 트렁크 안쪽 (p.399)', quote:'트렁크 안쪽', value:'normal' }
+    ]
+  }
+},
+/* ───────────────── 현대 투싼 하이브리드 ───────────────── */
+{
+  id:'tucsonhev', brand:'현대', name:'투싼 하이브리드', code:'NX4 HEV', years:'2021~', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'커버를 바깥쪽으로 들어올려 탈거하고 비상키로 운전석 도어를 엽니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'리셋 버튼을 누른 뒤 15초 안에 시동. 그래도 안 되면 아래 점프 순서.'},
+    {t:'점프 (+)', d:'방전 배터리의 양극(+)(1)과 보조 배터리 의 양극(+)(2)을 점프 케이블로 연결 하십시오.'},
+    {t:'점프 (-)', d:'(-)는 방전 차량의 래치(4) 또는 도장 없는 차체 금속'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'트렁크 공구 박스 안 견인 후크', front:'공구 박스의 견인 후크를 꺼내 범퍼 홀 커버 아래쪽을 눌러 탈거 → 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'reset',
+    reset_loc:'스티어링 휠 좌측',
+    reset_window:'15초',
+    jump_pos:'방전 차량 12V 배터리 양극(+) 단자 — 단자 위치는 설명서 그림 확인(실차 확인)',
+    jump_neg:'(-)는 방전 차량의 래치(4) 또는 도장 없는 차체 금속',
+    charge:'READY(주행 가능) 켜진 채 30분 정차·주행',
+    warn:'15초 안에 시동하지 않으면 자동 차단 — 다시 누르고 즉시 시동. 충전 전 반복하면 과방전.',
+    field:''
+  },
+  sources:['현대 투싼 하이브리드(NX4 HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '현대 투싼 하이브리드 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR', loc:'6장 타이어 및 휠 > 타이어 체인 (p.284)', quote:'2륜구동 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR', loc:'8장 점프 스타트 요령 (p.413)', quote:'방전 배터리의 양극(+)(1)과 보조 배터리 의 양극(+)(2)을 점프 케이블로 연결 하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR', loc:'5장 편의 장치 > 도어 > 비상 키 (p.157)', quote:'비상 시 커버 탈거 후 키(3)를 이용하여 운전석 도어를 잠그거나 열 수 있습니다.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR', loc:'8장 차량 견인 > 탈부착 견인 후크 (p.427)', quote:'범퍼의 홀 커버 아래쪽을 눌러 분리하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR', loc:'12V 배터리 비상 시동 (p.20)', quote:'배터리 방전이 의심되는 경우, 점프 스타트를 시도하기 전에 우선 12V BATT RESET 버튼(스티어링 휠 좌측에 위치)을 눌러 12V 배터리 충전을 시도 해야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR', loc:'8장 엔진 시동이 안 걸릴 때 (p.411)', quote:'시동이 걸리지 않는 경우, 우선 「12V BATT RESET」 버튼(스티어링 휠 좌측에 위치)을 눌러 12V 배터리를 다시 연결하십시오. 이 때 「12V BATT RESET」 버튼을 누르고 반드시 15초 안에 시동을 걸어야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR', loc:'8장 12V 배터리 방전시 > 주의 (p.412)', quote:'「12V BATT RESET」 버튼을 누른 후 15초 이내에 시동을 걸지 않으면 과방전을 방지하기 위해 12V 배터리 전원이 자동으로 차단됩니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2023/ko_KR', loc:'8장 점프 스타트 요령 > 주의 (p.413)', quote:'하이브리드 차량으로 타 차량을 점프 스타트 하지 마십시오.', value:'reset' }
+    ]
+  }
+},
+/* ───────────────── 현대 싼타페 하이브리드 ───────────────── */
+{
+  id:'santafehev', brand:'현대', name:'싼타페 하이브리드', code:'MX5 HEV', years:'2024~', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'커버를 분리한 뒤 비상키로 운전석 도어를 엽니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'이 차종은 리셋 버튼이 없습니다. 아래 점프 순서로 갑니다.'},
+    {t:'점프 (+)', d:'엔진룸의 운전석 쪽에 있는 퓨즈 박스 커버를 여십시오.'},
+    {t:'점프 (-)', d:'(-) 충전 단자(4) — 차체 접지'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'화물칸 공구 박스 안 견인 후크', front:'화물칸 공구 박스의 후크를 꺼내 범퍼 홀 커버를 눌러 탈거 → 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'jump_only',
+    reset_loc:'',
+    reset_window:'',
+    jump_pos:'엔진룸 운전석 쪽 퓨즈 박스 커버 안 점프 충전 단자(+)',
+    jump_neg:'(-) 충전 단자(4) — 차체 접지',
+    charge:'',
+    warn:'이 세대 설명서에는 12V BATT RESET 버튼이 없습니다. 점프 단자로만 시동하고, 하이브리드로 타 차량 점프는 금지.',
+    field:''
+  },
+  sources:['현대 싼타페 하이브리드(MX5 HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '현대 싼타페 하이브리드 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2024/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2024/ko_KR', loc:'6장 타이어 및 휠 > 타이어 체인 (p.393)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2024/ko_KR', loc:'8장 비상 시동 > 점프 스타트 (p.569)', quote:'엔진룸의 운전석 쪽에 있는 퓨즈 박스 커버를 여십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2024/ko_KR', loc:'5장 편의 장치 > 도어 > 비상 키 (p.190)', quote:'비상시 커버를 분리한 후 비상 키를 이용하여 운전석 도어를 잠그거나 열 수 있습니다(3).', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2024/ko_KR', loc:'8장 차량 견인 > 탈부착 견인 후크 (p.589)', quote:'화물칸 공구 박스 내에 있는 견인 후크를 꺼내십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2024/ko_KR', loc:'하이브리드 자동차 시작하기 > 배터리에 대한 정보 (p.7)', quote:'12 V 배터리가 장착되어 있습니다.', value:'jump_only' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2024/ko_KR', loc:'8장 비상 시동 > 점프 스타트 (p.569)', quote:'엔진룸의 운전석 쪽에 있는 퓨즈 박스 커버를 여십시오.', value:'jump_only' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2024/ko_KR', loc:'8장 점프 스타트 (p.569)', quote:'점프 케이블의 - 집게 한쪽을 다른 차량이나 보조 배터리의 - 단자(3)에 연결하고, - 집게 다른 한쪽을 방전된 차량의 - 충전 단자(4)에 연결하십시오.', value:'jump_only' }
+    ]
+  }
+},
+/* ───────────────── 현대 코나 하이브리드 (2세대) ───────────────── */
+{
+  id:'konasx2hev', brand:'현대', name:'코나 하이브리드 (2세대)', code:'SX2 HEV', years:'2023~', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'손잡이를 당긴 채 비상키로 안쪽 해제 버튼을 눌러 커버를 탈거하고, 키로 운전석 도어를 엽니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'리셋 버튼을 누른 뒤 30초 안에 시동. 그래도 안 되면 아래 점프 순서.'},
+    {t:'점프 (+)', d:'엔진룸의 운전석 쪽에 있는 퓨즈 박스 커버를 여십시오.'},
+    {t:'점프 (-)', d:'(-) 충전 단자(4) — 차체 접지'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'트렁크 공구 박스 안 견인 후크', front:'TMK에서 후크를 꺼내 범퍼 홀 커버를 눌러 탈거 → 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'reset',
+    reset_loc:'운전석 클러스터 하단(스티어링 휠 좌측) · 도어 잠김 시 테일게이트 열림 버튼(외부)',
+    reset_window:'30초',
+    jump_pos:'엔진룸 운전석 쪽 퓨즈 박스 커버 안 충전 단자(+)',
+    jump_neg:'(-) 충전 단자(4) — 차체 접지',
+    charge:'READY(주행 가능) 켜진 채 30분 정차·주행',
+    warn:'30초 안에 시동하지 않으면 자동 차단. 충전 전 반복하면 과방전 — 그때는 점프가 필요합니다.',
+    field:'2026-12-06 확인: 2세대(2023~)는 리셋 위치가 1세대와 다름(클러스터 하단)'
+  },
+  sources:['현대 코나 하이브리드 (2세대)(SX2 HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '현대 코나 하이브리드 (2세대) 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2024/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2024/ko_KR', loc:'6장 타이어 및 휠 > 타이어 체인 (p.346)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2024/ko_KR', loc:'8장 비상 시동 > 점프 스타트 (p.524)', quote:'엔진룸의 운전석 쪽에 있는 퓨즈 박스 커버를 여십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2024/ko_KR', loc:'5장 편의 장치 > 도어 > 비상 키 (p.166)', quote:'비상시 커버 탈거 후 키를 이용하여 운전석 도어를 잠그거나 열 수 있습니다(4).', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2024/ko_KR', loc:'8장 차량 견인 > 탈부착 견인 후크 (p.544)', quote:'타이어 응급 처치 키트(TMK)에서 견인 후크를 꺼내십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2024/ko_KR', loc:'12V 배터리 비상 시동 (p.23)', quote:'배터리 방전이 의심되는 경우, 점프 스타트를 시도하기 전에 우선 12 V BATT RESET 버튼(스티어링 휠 좌측에 위치) 또는 테일게이트 열림 버튼(외부)을 눌러 12 V 배터리 보호 시스템을 해제하여 12 V 배터리 충전을 시도해야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2024/ko_KR', loc:'8장 비상 시동 > 12V 배터리 리셋 (p.523)', quote:'도어가 잠겨 있는 경우에는 테일게이트 열림/닫힘 버튼(외부)을 누르십시오. 도어가 열려 있는 경우에는 운전석 클러스터 하단의 12 V BATT RESET 버튼을 누르십시오.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2024/ko_KR', loc:'8장 비상 시동 > 주의 (p.524)', quote:'12 V BATT RESET 버튼을 누른 후 30초 이내에 시동을 걸지 않으면 과방전을 방지하기 위해 12 V 배터리 전원이 자동으로 차단됩니다.', value:'reset' }
+    ]
+  }
+},
+/* ───────────────── 기아 K5 하이브리드 ───────────────── */
+{
+  id:'k5hev', brand:'기아', name:'K5 하이브리드', code:'DL3 HEV', years:'2020~2023', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'커버를 탈거하고 비상키로 운전석 도어만 잠금/해제합니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'리셋 버튼을 누른 뒤 15초 안에 시동. 그래도 안 되면 아래 점프 순서.'},
+    {t:'점프 (+)', d:'보조배터리의 양극(+)과 엔진룸 퓨즈/릴레이 박스 내부 충전단자를 점프 케이블로 연결하십시오.'},
+    {t:'점프 (-)', d:'방전 차량의 래치(4) 또는 도장 없는 차체 금속'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'화물칸 공구 박스 안 견인 후크', front:'공구 박스의 견인 후크를 꺼내 범퍼 홀 커버 아래쪽을 눌러 탈거 → 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'reset',
+    reset_loc:'스티어링 휠 좌측',
+    reset_window:'15초',
+    jump_pos:'엔진룸 퓨즈/릴레이 박스 내부 충전 단자(+)',
+    jump_neg:'방전 차량의 래치(4) 또는 도장 없는 차체 금속',
+    charge:'READY(주행 가능) 켜진 채 30분 정차·주행',
+    warn:'15초 안에 시동하지 않으면 자동 차단 — 다시 누르고 즉시 시동. 충전 전 반복하면 과방전.',
+    field:''
+  },
+  sources:['기아 K5 하이브리드(DL3 HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '기아 K5 하이브리드 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.kia.com/full_pdf/DL3KH/2021/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/DL3KH/2021/ko_KR', loc:'5장 타이어 및 휠 > 타이어 체인 (p.435)', quote:'본 차량은 앞바퀴가 구동되는 전륜구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/DL3KH/2021/ko_KR', loc:'비상 시동 > 점프 스타트 요령 (p.444)', quote:'보조배터리의 양극(+)과 엔진룸 퓨즈/릴레이 박스 내부 충전단자를 점프 케이블로 연결하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/DL3KH/2021/ko_KR', loc:'3장 편의 장치 > 도어 > 비상 키 (p.116)', quote:'비상 시 커버 탈거 후 비상 키를 이용하여 운전석 도어를 잠그거나 열 수 있습니다.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/DL3KH/2021/ko_KR', loc:'5장 차량 견인 > 탈부착 견인 후크 (p.458)', quote:'범퍼의 홀 커버 아래쪽을 눌러 분리하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/DL3KH/2021/ko_KR', loc:'비상시 응급 조치 > 엔진 시동이 안 걸릴 때 (p.443)', quote:'시동이 걸리지 않는 경우, 우선 「12V BATT RESET」 버튼(스티어링 휠 좌측에 위치)을 눌러 12V 배터리를 다시 연결하십시오. 이 때 「12V BATT RESET」 버튼을 누르고 반드시 15초 안에 시동을 걸어야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/DL3KH/2021/ko_KR', loc:'비상 시동 > 주의 (p.443)', quote:'「12V BATT RESET」 버튼을 누른 후 15초 이내에 시동을 걸지 않으면 배터리 과방전을 차단하기 위해 자동으로 전원을 차단합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/DL3KH/2021/ko_KR', loc:'비상 시동 > 점프 스타트 요령 (p.444)', quote:'보조배터리의 양극(+)과 엔진룸 퓨즈/릴레이 박스 내부 충전단자를 점프 케이블로 연결하십시오.', value:'reset' }
+    ]
+  }
+},
+/* ───────────────── 기아 K8 하이브리드 ───────────────── */
+{
+  id:'k8hev', brand:'기아', name:'K8 하이브리드', code:'GL3 HEV', years:'2021~2024', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'커버 아래 레버를 비상키로 눌러 커버를 탈거하고, 키로 운전석 도어를 엽니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'리셋 버튼을 누른 뒤 15초 안에 시동. 그래도 안 되면 아래 점프 순서.'},
+    {t:'점프 (+)', d:'보조배터리의 양극(+)과 엔진룸 퓨즈/릴레이 박스 내부 충전단자를 점프 케이블로 연결하십시오.'},
+    {t:'점프 (-)', d:'방전 차량의 래치(4) 또는 도장 없는 차체 금속'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'화물칸 공구 박스 안 견인 후크', front:'공구 박스의 견인 후크를 꺼내 범퍼 홀 커버 아래쪽을 눌러 탈거 → 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'reset',
+    reset_loc:'스티어링 휠 좌측',
+    reset_window:'15초',
+    jump_pos:'엔진룸 퓨즈/릴레이 박스 내부 충전 단자(+)',
+    jump_neg:'방전 차량의 래치(4) 또는 도장 없는 차체 금속',
+    charge:'READY(주행 가능) 켜진 채 30분 정차·주행',
+    warn:'15초 안에 시동하지 않으면 자동 차단 — 다시 누르고 즉시 시동. 충전 전 반복하면 과방전.',
+    field:''
+  },
+  sources:['기아 K8 하이브리드(GL3 HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '기아 K8 하이브리드 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.kia.com/full_pdf/GL3KH/2022/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/GL3KH/2022/ko_KR', loc:'5장 타이어 및 휠 > 타이어 체인 (p.490)', quote:'2륜구동 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/GL3KH/2022/ko_KR', loc:'비상 시동 > 점프 스타트 요령 (p.501)', quote:'보조배터리의 양극(+)과 엔진룸 퓨즈/릴레이 박스 내부 충전단자를 점프 케이블로 연결하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/GL3KH/2022/ko_KR', loc:'3장 편의 장치 > 도어 > 비상 키 (p.119)', quote:'비상시 커버(2)를 탈거하여 사용하십시오.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/GL3KH/2022/ko_KR', loc:'5장 차량 견인 > 탈부착 견인 후크 (p.516)', quote:'범퍼의 홀 커버 아래쪽을 눌러 분리하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/GL3KH/2022/ko_KR', loc:'비상시 응급조치 > 하이브리드 비상 시동 (p.500)', quote:'2. 스티어링 휠 좌측에 위치한 「12V BATT RESET」 버튼을 누르십시오.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/GL3KH/2022/ko_KR', loc:'비상시 응급조치 > 하이브리드 비상 시동 (p.500)', quote:'버튼을 누르고 약 15초 이내에 시동을 거십시오.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/GL3KH/2022/ko_KR', loc:'비상 시동 > 점프 스타트 요령 (p.501)', quote:'보조배터리의 양극(+)과 엔진룸 퓨즈/릴레이 박스 내부 충전단자를 점프 케이블로 연결하십시오.', value:'reset' }
+    ]
+  }
+},
+/* ───────────────── 기아 스포티지 하이브리드 ───────────────── */
+{
+  id:'sportagehev', brand:'기아', name:'스포티지 하이브리드', code:'NQ5 HEV', years:'2022~', type:'하이브리드', status:'공식',
+  trims:[{name:'HEV', d:'FF', label:'전륜 FF', sys:'가솔린 엔진 + 전기모터 하이브리드, 전륜구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}],
+  psi:null,
+  psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상키로 운전석만', d:'손잡이 커버를 탈거하고 비상키로 운전석 도어만 잠금/해제합니다.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 탈거 시 흠집 주의', d:'커버는 전용 홈 방향으로만 밀어 분리. 무리하게 힘을 주면 흠집·분실.', warn:true}
+  ],
+  jump:[
+    {t:'리셋 버튼 먼저', d:'리셋 버튼을 누른 뒤 15초 안에 시동. 그래도 안 되면 아래 점프 순서.'},
+    {t:'점프 (+)', d:'방전 엔진룸 퓨즈 박스 내부 충전 단자(1)와 보조 배터리 의 양극(+)(2)을 점프 케이블로 연결 하십시오.'},
+    {t:'점프 (-)', d:'방전 차량의 래치(4) 또는 도장 없는 차체 금속'},
+    {t:'하이브리드로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
+  ],
+  tow:[
+    {t:'12V 방전이면 리셋·점프 먼저', tag:'N', d:'시동이 안 걸리면 변속 조작이 잠깁니다. 12V 방전 항목의 순서를 먼저 보십시오.'},
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'하이브리드는 앞바퀴를 지면에 두고 끌면 구동계에 무리가 갑니다. 가능하면 4륜을 모두 띄웁니다.'},
+    {t:'불가피하면 앞바퀴를 들어 2륜', tag:'견인', d:'전륜차라 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받칩니다.', warn:true}
+  ],
+  hook:{store:'화물칸 공구 박스 안 견인 후크', front:'공구 박스의 견인 후크를 꺼내 범퍼 홀 커버 아래쪽을 눌러 탈거 → 오른쪽으로 끝까지 조임.', rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
+  b12v:{
+    kind:'reset',
+    reset_loc:'스티어링 휠 좌측',
+    reset_window:'15초',
+    jump_pos:'엔진룸 퓨즈 박스 내부 충전 단자(1)',
+    jump_neg:'방전 차량의 래치(4) 또는 도장 없는 차체 금속',
+    charge:'READY(주행 가능) 켜진 채 30분 정차·주행',
+    warn:'15초 안에 시동하지 않으면 자동 차단 — 다시 누르고 즉시 시동. 충전 전 반복하면 과방전.',
+    field:''
+  },
+  sources:['기아 스포티지 하이브리드(NQ5 HEV) 취급설명서 — 12V 배터리 방전·비상 시동·점프', '기아 스포티지 하이브리드 취급설명서 — 견인·비상키', '출처 PDF: https://ownersmanual.kia.com/full_pdf/NQ5KH/2024/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/NQ5KH/2024/ko_KR', loc:'6장 타이어 및 휠 > 타이어 체인 (p.204)', quote:'2륜 구동 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/NQ5KH/2024/ko_KR', loc:'배터리 방전 시 점프 스타트 요령 (p.320)', quote:'방전 엔진룸 퓨즈 박스 내부 충전 단자(1)와 보조 배터리 의 양극(+)(2)을 점프 케이블로 연결 하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/NQ5KH/2024/ko_KR', loc:'4장 편의 장치 > 도어 > 비상키 잠금 및 해제 (p.82)', quote:'비상시 커버(2) 탈거 후 비상키(1)를 이용하', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/NQ5KH/2024/ko_KR', loc:'6장 차량 견인 > 탈부착 견인 후크 (p.331)', quote:'범퍼의 홀 커버 아래쪽을 눌러 분리하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/NQ5KH/2024/ko_KR', loc:'엔진 시동이 걸리지 않을 때 (p.319)', quote:'시동이 걸리지 않는 경우, 우선 「12 V BATT RESET」버튼(스티어링 휠 좌측에 위치)을 눌러 12 V 배터리를 다시 연결하십시오. 이 때 「12 V BATT RESET」버튼을 누르고 반드시 15초 안에 시동을 걸어야 합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/NQ5KH/2024/ko_KR', loc:'12V 배터리 방전 시 > 주의 (p.319)', quote:'「12 V BATT RESET」버튼을 누른 후 15초 이내에 시동을 걸지 않으면 배터리 과방전을 차단하기 위해 자동으로 전원을 차단합니다.', value:'reset' },
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/NQ5KH/2024/ko_KR', loc:'배터리 방전 시 점프 스타트 요령 (p.320)', quote:'방전 엔진룸 퓨즈 박스 내부 충전 단자(1)와 보조 배터리 의 양극(+)(2)을 점프 케이블로 연결 하십시오.', value:'reset' }
+    ]
+  }
 }
 ];
 
@@ -799,7 +1288,9 @@ const CTG_YEAR = {
   ioniq5:2024, ev6:2024, tesla:2025, porter:2024, bongo:2024, ray:2024, casper:2024, torres:2023,
   eclass:2024, eqe:2024, bmw5:2024, bmwix:2022, bmwx5:2024, bmw3:2024, sclass:2026, glc:2023, gle:2024,
   a6:2026, q5:2025, q7:2024, tiguan:2024, xc60:2026, xc90:2025, es300h:2026, cayenne:2024, taycan:2024,
-  wrangler:2024, grandcherokee:2024, gv80:2024, ev9:2026, ev3:2026
+  wrangler:2024, grandcherokee:2024, gv80:2024, ev9:2026, ev3:2026,
+  konahev:2023, sonatahev:2024, grandeurhev:2022, tucsonhev:2025, santafehev:2026,
+  konasx2hev:2026, k5hev:2023, k8hev:2024, sportagehev:2026
 };
 window.CARS.forEach(c => { c.year = CTG_YEAR[c.id] || 2020; });
 window.CARS.sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand, 'ko') || a.name.localeCompare(b.name, 'ko'));

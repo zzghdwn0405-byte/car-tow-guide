@@ -530,6 +530,7 @@
     }
     if (state.tab === 'jump') {
       return `
+        ${b12Block(c)}
         <div class="sl"><b>12V 점프</b><span>${String(c.jump.length).padStart(2, '0')} STEP</span></div>
         <div class="steps">${steps(c.jump)}</div>
         ${srcLine(c, 'jump')}
@@ -559,6 +560,33 @@
       <div class="steps">${steps(c.tow)}</div>
       ${c.load && c.load.length ? '' : srcLine(c, 'tow')}
       <div class="tip"><span class="k">HOOK</span><p>구난고리는 <b>견인 전용</b>입니다. 차체를 들어올리거나 옆으로 당기는 용도로 쓰지 마세요. 커버는 탈거 방향을 확인하고, 재장착 시 딸깍 소리까지 눌러 끼웁니다.</p></div>`;
+  }
+
+  /* 12V 배터리 방전 대응 — 하이브리드 리셋 버튼 / 점프 단자 / 일반 배터리 */
+  const B12_LABEL = { reset: '리셋 버튼 있음', jump_only: '리셋 없음 · 점프 단자', normal: '일반 12V 배터리', unknown: '미확인' };
+
+  function b12Block(c) {
+    const b = c.b12v;
+    if (!b || !b.kind) {
+      return `
+        <div class="sl"><b>12V 방전 시</b><span>미확인</span></div>
+        <div class="unknownbox">${svg(ICON.info, 1.9)}<div><b>12V 리셋·점프 단자 미확인</b><span>이 차종의 12V 방전 대응은 아직 취급설명서로 확인하지 못했습니다. 하이브리드 중에는 리셋 버튼이 있는 차가 있으니 실차에서 먼저 확인하세요.</span></div></div>`;
+    }
+    const rows = [];
+    if (b.kind === 'reset' && b.reset_loc) {
+      rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}리셋 버튼</span><div><b>${esc(b.reset_loc)}</b>${b.reset_window ? `<p>누른 뒤 <b>${esc(b.reset_window)}</b> 안에 시동</p>` : ''}</div></div>`);
+    }
+    if (b.charge) rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.check, 1.8)}충전</span><div><b>${esc(b.charge)}</b></div></div>`);
+    if (b.jump_pos) rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}점프 +</span><div><b>${esc(b.jump_pos)}</b></div></div>`);
+    if (b.jump_neg) rows.push(`<div class="b12row"><span class="b12k">${svg(ICON.bolt, 1.8)}점프 −</span><div><b>${esc(b.jump_neg)}</b></div></div>`);
+    return `
+        <div class="sl"><b>12V 방전 시</b><span class="b12badge ${esc(b.kind)}">${esc(B12_LABEL[b.kind] || b.kind)}</span></div>
+        <div class="b12card">
+          ${rows.join('')}
+          ${b.warn ? `<p class="b12warn">${svg(ICON.warn, 2.1)} ${esc(b.warn)}</p>` : ''}
+          ${b.field ? `<p class="b12field">${svg(ICON.pen, 1.9)} ${esc(b.field)}</p>` : ''}
+        </div>
+        ${srcLine(c, 'b12v')}`;
   }
 
   function steps(list) {

@@ -1,15 +1,31 @@
 {
-  "generatedAt": "2026-12-06T00:32:17.188Z",
+  "generatedAt": "2026-12-06T05:40:25.539Z",
   "source": "data.js",
   "rule": "공식 근거(취급설명서>ERG·정비지침서>공식 카탈로그)만 구동·공기압·점프·고리·비상키 확정. field/community는 문열기 노하우 전용.",
   "totals": {
-    "cars": 31,
-    "PASS": 0,
+    "cars": 40,
+    "PASS": 9,
     "HOLD": 31,
-    "FAIL": 0
+    "FAIL": 0,
+    "b12v": {
+      "reset": 7,
+      "missing": 31,
+      "jump_only": 1,
+      "normal": 1
+    }
   },
   "gate": {
-    "publishable": [],
+    "publishable": [
+      "sportagehev",
+      "santafehev",
+      "konasx2hev",
+      "tucsonhev",
+      "k8hev",
+      "sonatahev",
+      "k5hev",
+      "konahev",
+      "grandeurhev"
+    ],
     "legacyWithoutEvidence": [
       "ev3",
       "ev9",
@@ -44,6 +60,48 @@
     "blockedNew": []
   },
   "cars": [
+    {
+      "id": "sportagehev",
+      "name": "기아 스포티지 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
     {
       "id": "ev3",
       "name": "기아 EV3",
@@ -99,6 +157,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -167,6 +229,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -234,6 +300,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -295,6 +365,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -363,6 +437,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -430,6 +508,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -437,6 +519,90 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "santafehev",
+      "name": "현대 싼타페 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "jump_only",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "konasx2hev",
+      "name": "현대 코나 하이브리드 (2세대)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -491,6 +657,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -553,6 +723,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -621,6 +795,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -628,6 +806,48 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "tucsonhev",
+      "name": "현대 투싼 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -688,6 +908,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -743,6 +967,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -811,6 +1039,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -818,6 +1050,48 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "k8hev",
+      "name": "기아 K8 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -878,6 +1152,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -934,6 +1212,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -997,6 +1279,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1058,6 +1344,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -1126,6 +1416,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1192,6 +1486,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -1260,6 +1558,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1321,6 +1623,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -1384,6 +1690,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1446,6 +1756,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1453,6 +1767,48 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "sonatahev",
+      "name": "현대 쏘나타 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -1512,6 +1868,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -1580,6 +1940,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1635,6 +1999,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -1703,6 +2071,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1769,6 +2141,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
@@ -1837,6 +2213,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1844,6 +2224,48 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "k5hev",
+      "name": "기아 K5 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -1899,6 +2321,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1906,6 +2332,48 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "konahev",
+      "name": "현대 코나 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -1961,6 +2429,10 @@
           "state": "unverified",
           "official": 0
         },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
         "hook": {
           "state": "unverified",
           "official": 0
@@ -1968,6 +2440,48 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "grandeurhev",
+      "name": "현대 그랜저 IG 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "normal",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -2017,6 +2531,10 @@
         "jump": {
           "state": "unverified",
           "official": 0
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "unverified",
