@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카투가이드 — 화면 크기 확인</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px;background:#1B1F26;color:#C9D3E0;
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
+  h1{font-size:15px;margin:0 0 10px;color:#EAF0F8;letter-spacing:-.01em}
+  .box{display:inline-block;border:1px solid #333B47;border-radius:10px;overflow:hidden;background:#000}
+  iframe{border:0;display:block;background:#000}
+  .cap{font-size:11.5px;font-weight:700;color:#8492A6;padding:6px 2px 0}
+  code{color:#9CC4FF}
+</style></head>
+<body>
+<h1>카투가이드 — 화면 크기 확인 (쿼리로 크기·테마 지정)</h1>
+<div class="box"><iframe id="f" title="카투가이드 미리보기"></iframe></div>
+<div class="cap" id="cap"></div>
+<p class="cap">예: <code>?w=720&amp;h=400&amp;car=tucson&amp;theme=dark</code> · <code>?w=360&amp;h=780&amp;theme=light</code></p>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = Math.max(200, Math.min(2000, +q.get('w') || 720));
+  const h = Math.max(200, Math.min(2000, +q.get('h') || 400));
+  const theme = q.get('theme') === 'light' ? 'light' : 'dark';
+  // 앱과 같은 오리진이라 저장값을 그대로 쓸 수 있다 — 앱이 읽는 키에 테마만 미리 심는다.
+  try { localStorage.setItem('ctg.theme', theme); } catch (e) {}
+  const car = q.get('car') || '';
+  const view = q.get('view') || 'all';
+  const tab = q.get('tab') || '';
+  const f = document.getElementById('f');
+  f.width = w; f.height = h;
+  f.src = '../?view=' + encodeURIComponent(view)
+    + (car ? '&car=' + encodeURIComponent(car) : '')
+    + (tab ? '&tab=' + encodeURIComponent(tab) : '');
+  document.getElementById('cap').textContent = w + '×' + h + ' · ' + theme + ' · ' + (car || '첫 화면');
+</script>
+</body></html>
