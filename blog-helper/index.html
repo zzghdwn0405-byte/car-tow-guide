@@ -30,8 +30,9 @@ a.btn{display:flex;align-items:center;justify-content:center;min-height:76px;bor
   // 이 폴더에서 쓰던 예전 서비스워커·캐시 정리 (새 앱은 별도 접두어 bloghelper- 를 씁니다)
   try{
     if('serviceWorker' in navigator){
+      var dir=location.pathname.replace(/[^/]*$/,'');
       navigator.serviceWorker.getRegistrations().then(function(rs){
-        rs.forEach(function(r){ if(r.scope.indexOf(location.pathname)===0) r.unregister(); });
+        rs.forEach(function(r){ if(dir!=='/'&&r.scope.indexOf(dir)>=0) r.unregister(); });
       }).catch(function(){});
     }
     if(window.caches&&caches.keys){
