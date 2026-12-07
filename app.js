@@ -4,7 +4,7 @@
   'use strict';
 
   const CARS = window.CARS || [];
-  const APP_VERSION = 'v28';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
+  const APP_VERSION = 'v29';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
   const LS = { theme: 'ctg.theme', last: 'ctg.last', trims: 'ctg.trims', memo: 'ctg.memo.' };
   const BRAND_LABEL = { 'KG모빌리티': 'KG모빌리티(쌍용)' };
   const BRAND_ORDER = ['현대', '기아', '제네시스', 'KG모빌리티', '테슬라', 'BMW', '벤츠', '아우디', '폭스바겐', '볼보', '렉서스', '포르쉐', '지프'];
@@ -1568,6 +1568,15 @@
   })();
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    // 새 서비스워커가 일을 넘겨받으면(= 새 버전 설치 완료) 한 번 다시 불러와 새 코드로 바꾼다.
+    // 처음 설치될 때는 reload 하지 않는다(hadCtl).
+    const hadCtl = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadCtl || reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
     window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
   }
 })();

@@ -1,5 +1,5 @@
 /* 카투가이드 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'car-tow-guide-v28';
+const CACHE = 'car-tow-guide-v29';
 const ASSETS = [
   './',
   './index.html',
@@ -57,6 +57,13 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // 앱 코드·데이터(js/css/json)는 '네트워크 먼저' — 온라인이면 새로고침 한 번에 새 버전이 뜬다.
+  // 3.5초 안에 못 받거나 오프라인이면 저장해 둔 것으로 연다(지하주차장 같은 현장 대비).
+  if (/\.(?:js|css|json)$/.test(url.pathname)) {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
   event.respondWith(
     caches.match(req).then(hit => {
       const net = fetch(req).then(res => {
@@ -70,3 +77,21 @@ self.addEventListener('fetch', event => {
     })
   );
 });
+
+function networkFirst(req) {
+  return new Promise(resolve => {
+    let done = false;
+    const finish = r => { if (!done) { done = true; clearTimeout(timer); resolve(r); } };
+    const fromCache = () => caches.match(req);
+    const timer = setTimeout(() => { fromCache().then(hit => { if (hit) finish(hit); }); }, 3500);
+    fetch(req, { cache: 'no-cache' }).then(res => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+      }
+      finish(res);
+    }).catch(() => {
+      fromCache().then(hit => finish(hit || Response.error()));
+    });
+  });
+}
