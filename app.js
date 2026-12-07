@@ -1382,7 +1382,11 @@
   let sheetOpen = false, pendingSel = null, sheetEl = null, sheetFrom = null;
   function sheetHtml() {
     const c = car(), f = famById[c.id];
-    const rows = typeYears(f, c.type).map(y => {
+    const have = typeYears(f, c.type);                 // 내림차순 — 자료가 있는 연도
+    const all = [];
+    for (let y = have[0]; y >= have[have.length - 1]; y--) all.push(y);   // 사이가 비면 흐리게 보여 준다
+    const rows = all.map(y => {
+      if (!have.includes(y)) return `<button class="yrow off" disabled aria-disabled="true"><b>${y}년형</b><span>자료 없음</span></button>`;
       const cs = candidates(f, c.type, y);
       const pick1 = cs.find(x => x.id === c.id) || cs[0];
       const on = y === state.year && pick1.id === c.id;

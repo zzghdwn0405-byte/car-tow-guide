@@ -846,3 +846,7 @@ html.split .panehead .yrbtn{flex:0 1 auto;min-width:190px}
 @keyframes ysfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.yspanel,.ysback{animation:none}}
 @media (max-height:520px){.yspanel{max-height:92vh}.yshead{padding-top:8px}.yrow{min-height:44px}}
+
+.yrow.off{cursor:not-allowed;opacity:.42}
+.yrow.off b{font-weight:700;color:var(--text3)}
+.yrow.off:active{background:transparent}
