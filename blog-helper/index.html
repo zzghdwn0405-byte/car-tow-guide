@@ -60,11 +60,12 @@ nav{position:static;padding:10px 24px}nav .row{max-width:none;margin:0}
 .shint{margin:0 0 10px}
 }
 </style></head><body><main id="app"></main>
-<script src="draft.js?v=16"></script>
+<script src="draft.js?v=17"></script>
 <script>
 const DRAFT=(window.BLOG_DRAFT||'').trim();
-const DVER=(t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+'_'+h})(DRAFT);
-const PRE={1:'imgs/01.jpg?v=16',2:'imgs/02.jpg?v=16',3:'imgs/03.jpg?v=16',4:'imgs/04.jpg?v=16'};
+const REL='r17';
+const DVER=REL+':'+(t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+'_'+h})(DRAFT);
+const PRE={1:'imgs/01.jpg?v=17',2:'imgs/02.jpg?v=17',3:'imgs/03.jpg?v=17',4:'imgs/04.jpg?v=17'};
 const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
 태그: #연습 #해솔공원
 
@@ -124,12 +125,15 @@ let S={raw:'',mode:'seq',step:0,view:'setup',tab:1},P={},db=null,copied=false,ar
 const save=()=>{try{localStorage.setItem('bloghelp2',JSON.stringify(S))}catch(e){}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('bloghelp2'))||{})}catch(e){}
 if(!(S.tab>=1&&S.tab<=3))S.tab=1;
-if(DRAFT&&(!S.raw||S.dver!==DVER)){S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;S.tab=1}
-if(!S.raw&&DRAFT){S.raw=DRAFT;S.dver=DVER}
+let needClearPhotos=false;
+if(DRAFT&&(!S.raw||S.dver!==DVER)){needClearPhotos=true;S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;S.tab=1;note=''}
+if(!S.raw&&DRAFT){needClearPhotos=true;S.raw=DRAFT;S.dver=DVER}
 Object.entries(PRE).forEach(([n,u])=>{P[n]=u});
 function openDB(){return new Promise(res=>{try{const q=indexedDB.open('bloghelp',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
 function store(n,f){try{const o=db.transaction('p','readwrite').objectStore('p');n===null?o.clear():o.put(f,n)}catch(e){}}
 function loadPhotos(){return new Promise(res=>{try{const c=db.transaction('p').objectStore('p').openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return res();P[x.key]=URL.createObjectURL(x.value);x.continue()};c.onerror=()=>res()}catch(e){res()}})}
+function clearPhotos(){return new Promise(res=>{try{const t=db.transaction('p','readwrite');t.objectStore('p').clear();t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
+const resetP=()=>{Object.entries(PRE).forEach(([n,u])=>{P[n]=u})};
 function bulk(files){
   const want=parse(S.raw).blocks.filter(b=>b.k==='p').map(b=>b.n),got={},bad=[];
   for(const f of files){const m=f.name.match(/^0*(\d{1,2})(?=[_\-. ])/),n=m&&+m[1];if(n&&want.includes(n)&&!got[n])got[n]=f;else bad.push(f.name)}
@@ -143,7 +147,7 @@ const TABS=['원고 넣기','사진 맞추기','붙이는 방법'];
 function setup(d){
   const ph=d.blocks.filter(b=>b.k==='p'),has=!!S.raw.trim();
   const one=`<div class="sec ${S.tab===1?'on':''}" data-sec="1"><h1>1. 원고 넣기</h1>
-  ${DRAFT?`<p class="chip">📄 16번 글 원고·사진 4장이 미리 들어 있어요</p>`:''}
+  ${DRAFT?`<p class="chip">📄 원고·사진 ${ph.length}장이 미리 들어 있어요</p>`:''}
   <textarea id="raw" placeholder="원고 전체를 길게 눌러 붙여넣기">${esc(S.raw)}</textarea>
   <div class="row"><button class="go" data-a="read">원고 읽기</button></div>
   <div class="row"><button data-a="fresh">최신 원고 불러오기</button><button data-a="sample">연습해 보기</button></div>
@@ -229,7 +233,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.tab){S.tab=+b.dataset.tab;S.view='setup';render();window.scrollTo(0,0)}
   else if(b.dataset.go){move(+b.dataset.go)}
   else if(a==='read'){S.step=0;render()}
-  else if(a==='fresh'){if(!DRAFT){alertLine('불러올 원고가 없어요.');return}S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;render()}
+  else if(a==='fresh'){if(!DRAFT){alertLine('불러올 원고가 없어요.');return}S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;note='';store(null);resetP();render()}
   else if(a==='sample'){if(S.raw.trim()&&S.raw!==SAMPLE){alertLine('지금 원고가 있어요. 먼저 새 글을 눌러 주세요.');return}S.raw=SAMPLE;S.step=0;render()}
   else if(a==='reset'){if(!armed){armed=true;render();return}armed=false;S={raw:'',mode:S.mode,step:0,view:'setup',tab:1};P={};note='';store(null);render()}
   else if(a==='start'){S.view='run';move(S.step)}
@@ -239,5 +243,5 @@ document.addEventListener('click',e=>{
   else if(a==='copy')copy(steps(parse(S.raw),S.mode)[S.step].text);
 });
 render();
-openDB().then(x=>{db=x;return db&&loadPhotos()}).then(()=>{render();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})});
+openDB().then(x=>{db=x;if(!db)return;if(needClearPhotos){needClearPhotos=false;return clearPhotos().then(resetP)}return loadPhotos()}).then(()=>{render();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})});
 </script></body></html>
