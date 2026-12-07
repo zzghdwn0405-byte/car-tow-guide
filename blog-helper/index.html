@@ -20,6 +20,8 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}inp
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:10px 14px}nav .row{max-width:612px;margin:0 auto}
 .map{display:flex;gap:10px;align-items:center;text-align:left;justify-content:flex-start;margin:8px 0;font-weight:500}.map.ph{background:var(--photo);border-color:var(--pline);font-weight:800}.map.on{outline:4px solid var(--go)}
 .chip{display:inline-block;background:var(--photo);border:2px solid var(--pline);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;margin:4px 0}
+.cat{display:inline-block;background:var(--go);color:var(--goink);border-radius:999px;padding:6px 14px;font-weight:900;font-size:15px;line-height:1.3;margin:2px 0 10px}
+.chkcat{background:var(--photo);border:2px solid var(--pline);border-radius:12px;padding:8px 12px;font-weight:800;margin:8px 0}
 .side,.topbar{display:none}.pane{display:contents}
 @media (min-width:900px){
 body{overflow:hidden}
@@ -60,10 +62,10 @@ nav{position:static;padding:10px 24px}nav .row{max-width:none;margin:0}
 .shint{margin:0 0 10px}
 }
 </style></head><body><main id="app"></main>
-<script src="draft.js?v=17"></script>
+<script src="draft.js?v=18"></script>
 <script>
 const DRAFT=(window.BLOG_DRAFT||'').trim();
-const REL='r17';
+const REL='r18';
 const DVER=REL+':'+(t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+'_'+h})(DRAFT);
 const PRE={1:'imgs/01.jpg?v=17',2:'imgs/02.jpg?v=17',3:'imgs/03.jpg?v=17',4:'imgs/04.jpg?v=17'};
 const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
@@ -82,12 +84,13 @@ const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MARK=/^\s*(?:[\[【(]\s*(?:📷\s*)?|📷\s*\[?\s*)사진\s*(\d+)\s*(?:번)?\s*(?:자리|위치|넣기)?\s*(?:[:：\-–|]\s*(.*?))?\s*[\]】)]?\s*$/;
 function parse(raw){
-  const r={title:'',tags:'',blocks:[],warn:[]};let buf=[];
+  const r={title:'',tags:'',category:'',blocks:[],warn:[]};let buf=[];
   const flush=()=>{const t=buf.join('\n').replace(/\n{3,}/g,'\n\n').trim();if(t)r.blocks.push({k:'t',text:t});buf=[]};
   for(let line of raw.replace(/\r/g,'').split('\n')){
     line=line.replace(/\*\*|==|`/g,'');
     let m;
     if(!r.title&&(m=line.match(/^\s*(?:#+\s*)?제목\s*[:：]\s*(.+)$/))){r.title=m[1].trim();continue}
+    if(m=line.match(/^\s*카테고리\s*[:：]\s*(.+)$/)){r.category=m[1].trim();continue}
     if(m=line.match(/^\s*태그\s*[:：]\s*(.+)$/)){r.tags=m[1].trim();continue}
     if(m=line.match(MARK)){flush();r.blocks.push({k:'p',n:+m[1],desc:(m[2]||'').trim()});continue}
     if(/[\[【]\s*사진\s*\d/.test(line))r.warn.push('사진 표시가 글과 같은 줄에 있어요: '+line.trim().slice(0,30));
@@ -100,6 +103,7 @@ function parse(raw){
   else if(ns.some((n,i)=>n!==i+1))r.warn.push('사진 번호가 순서대로가 아니에요: '+ns.join(', '));
   return r;
 }
+const psig=d=>d.blocks.filter(b=>b.k==='p').map(b=>b.n+':'+b.desc).join('|');
 const sents=t=>t.split('\n').flatMap(l=>l.split(/(?<=[.!?…])\s+/)).map(x=>x.trim()).filter(Boolean);
 function steps(d,mode){
   const s=[];if(d.title)s.push({k:'copy',label:'제목',text:d.title,where:'제목 칸을 누르고 붙여넣기'});
@@ -125,14 +129,20 @@ let S={raw:'',mode:'seq',step:0,view:'setup',tab:1},P={},db=null,copied=false,ar
 const save=()=>{try{localStorage.setItem('bloghelp2',JSON.stringify(S))}catch(e){}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('bloghelp2'))||{})}catch(e){}
 if(!(S.tab>=1&&S.tab<=3))S.tab=1;
-let needClearPhotos=false;
-if(DRAFT&&(!S.raw||S.dver!==DVER)){needClearPhotos=true;S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;S.tab=1;note=''}
-if(!S.raw&&DRAFT){needClearPhotos=true;S.raw=DRAFT;S.dver=DVER}
+let needClearPhotos=false,sigKnown=false;
+if(DRAFT&&(!S.raw||S.dver!==DVER)){
+  const sig=psig(parse(DRAFT));
+  sigKnown=!!S.psig;
+  needClearPhotos=!(S.psig&&S.psig===sig);
+  S.psig=sig;S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;S.tab=1;note=''
+}
+if(!S.raw&&DRAFT){sigKnown=false;needClearPhotos=true;S.raw=DRAFT;S.dver=DVER;S.psig=psig(parse(DRAFT))}
 Object.entries(PRE).forEach(([n,u])=>{P[n]=u});
 function openDB(){return new Promise(res=>{try{const q=indexedDB.open('bloghelp',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
 function store(n,f){try{const o=db.transaction('p','readwrite').objectStore('p');n===null?o.clear():o.put(f,n)}catch(e){}}
 function loadPhotos(){return new Promise(res=>{try{const c=db.transaction('p').objectStore('p').openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return res();P[x.key]=URL.createObjectURL(x.value);x.continue()};c.onerror=()=>res()}catch(e){res()}})}
 function clearPhotos(){return new Promise(res=>{try{const t=db.transaction('p','readwrite');t.objectStore('p').clear();t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
+function hasStoredPhotos(){return new Promise(res=>{try{const c=db.transaction('p').objectStore('p').count();c.onsuccess=()=>res(c.result>0);c.onerror=()=>res(false)}catch(e){res(false)}})}
 const resetP=()=>{Object.entries(PRE).forEach(([n,u])=>{P[n]=u})};
 function bulk(files){
   const want=parse(S.raw).blocks.filter(b=>b.k==='p').map(b=>b.n),got={},bad=[];
@@ -146,6 +156,7 @@ const pick=(n,label)=>`<label class="btn">${label}<input type="file" accept="ima
 const TABS=['원고 넣기','사진 맞추기','붙이는 방법'];
 function setup(d){
   const ph=d.blocks.filter(b=>b.k==='p'),has=!!S.raw.trim();
+  const cat=d.category?`<p class="cat">📂 카테고리: ${esc(d.category)}</p>`:'';
   const one=`<div class="sec ${S.tab===1?'on':''}" data-sec="1"><h1>1. 원고 넣기</h1>
   ${DRAFT?`<p class="chip">📄 원고·사진 ${ph.length}장이 미리 들어 있어요</p>`:''}
   <textarea id="raw" placeholder="원고 전체를 길게 눌러 붙여넣기">${esc(S.raw)}</textarea>
@@ -160,7 +171,7 @@ function setup(d){
   <div class="row mob-only"><button data-mode="seq" class="${S.mode==='seq'?'go':''}">순서대로<br>(추천)</button><button data-mode="once" class="${S.mode==='once'?'go':''}">본문 한 번에</button></div>
   <p class="sub">${S.mode==='seq'?'글 → 사진 → 글 순서로 따라가요. 자리를 찾을 필요가 없어요.':'본문을 한 번에 붙인 뒤 📷📷 표시 줄을 지우고 사진을 넣어요.'}</p>
   <div class="row"><button class="go" data-a="start">발행 시작 ▶</button></div></div>`;
-  return has?one+two+three:one;
+  return has?cat+one+two+three:cat+one;
 }
 function stepLabel(y){return y.k==='photo'?`📷 사진 ${y.n}${y.desc?' · '+y.desc:''}`:`✍ ${y.label} · ${y.text.slice(0,16)}…`}
 function stepItem(y,i){
@@ -193,11 +204,12 @@ function topbar(x){
 function run(d){
   const s=steps(d,S.mode);S.step=Math.max(0,Math.min(S.step,s.length-1));const x=s[S.step];
   let h=`<div class="mob-only"><div class="bar"><i style="width:${(S.step+1)/s.length*100}%"></i></div><p class="sub">${S.step+1} / ${s.length} 단계</p></div>`;
+  if(S.step===0&&d.category)h+=`<p class="cat">📂 카테고리: ${esc(d.category)}</p>`;
   if(x.k==='copy')h+=`<div class="mob-only"><h1>✍ ${x.label} 붙이기</h1><p><b>${x.where}</b></p><button class="go" data-a="copy">${copied?'✔ 복사됨 · 블로그에 붙이세요':'📋 '+x.label+' 복사'}</button></div><div class="card txt" id="txt">${esc(x.text)}</div>`;
   if(x.k==='photo')h+=`<div class="card ph"><div class="num">📷 사진 ${x.n}</div><p><b>${esc(x.desc)}</b></p>${P[x.n]?`<img class="big" src="${P[x.n]}" alt="사진 ${x.n}">`:`<p class="warn">아직 사진을 안 골랐어요.</p>`}${pick(x.n,P[x.n]?'사진 바꾸기':'사진 고르기')}</div>
    <p>${x.once?`<b>📷📷 사진${x.n} 자리 📷📷</b> 줄을 찾아 지우고, 그 자리에 이 사진을 넣어요.`:'붙인 글 맨 끝에서 줄을 바꾼 뒤, 블로그의 사진 버튼으로 이 사진을 넣어요.'}</p>
    ${x.prev?`<p><b>⬇ 이 문장 다음</b>에 넣어요</p><div class="quote">${esc(x.prev)}</div>`:'<p><b>본문 맨 처음</b>에 넣어요.</p>'}${x.next?`<p class="sub">사진 뒤에 이어지는 문장</p><div class="quote sub">${esc(x.next)}</div>`:'<p class="sub">이 사진 뒤에는 본문이 없어요.</p>'}`;
-  if(x.k==='end')h+=`<div class="mob-only"><h1>🎉 다 넣었어요</h1></div><div class="card"><p>발행 전에 확인해요</p><p>□ 사진 순서와 위치</p>${S.mode==='once'?'<p>□ 📷📷 표시 줄이 남아 있지 않은지</p>':''}<p>□ 제목과 태그</p><p>□ 확인했으면 직접 <b>발행</b></p></div>`;
+  if(x.k==='end')h+=`<div class="mob-only"><h1>🎉 다 넣었어요</h1></div><div class="card"><p>발행 전에 확인해요</p><p>□ 사진 순서와 위치</p>${S.mode==='once'?'<p>□ 📷📷 표시 줄이 남아 있지 않은지</p>':''}<p>□ 제목과 태그</p>${d.category?`<p class="chkcat">📂 발행 화면에서 카테고리 '${esc(d.category)}'으로 바꿨는지 확인</p>`:''}<p>□ 확인했으면 직접 <b>발행</b></p></div>`;
   h+=`<div class="mob-only"><h1 style="margin-top:22px">전체 순서</h1>`+s.slice(0,-1).map((y,i)=>`<button class="map ${y.k==='photo'?'ph':''} ${i===S.step?'on':''}" data-go="${i}">${y.k==='photo'?`${P[y.n]?`<img class="mini" src="${P[y.n]}" alt="">`:''}<span>📷 사진 ${y.n} · ${esc(y.desc)}</span>`:`<span>✍ ${y.label} · ${esc(y.text.slice(0,24))}…</span>`}</button>`).join('')+`</div>`;
   return h;
 }
@@ -233,7 +245,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.tab){S.tab=+b.dataset.tab;S.view='setup';render();window.scrollTo(0,0)}
   else if(b.dataset.go){move(+b.dataset.go)}
   else if(a==='read'){S.step=0;render()}
-  else if(a==='fresh'){if(!DRAFT){alertLine('불러올 원고가 없어요.');return}S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;note='';store(null);resetP();render()}
+  else if(a==='fresh'){if(!DRAFT){alertLine('불러올 원고가 없어요.');return}S.raw=DRAFT;S.dver=DVER;S.psig=psig(parse(DRAFT));S.view='setup';S.step=0;note='';store(null);resetP();render()}
   else if(a==='sample'){if(S.raw.trim()&&S.raw!==SAMPLE){alertLine('지금 원고가 있어요. 먼저 새 글을 눌러 주세요.');return}S.raw=SAMPLE;S.step=0;render()}
   else if(a==='reset'){if(!armed){armed=true;render();return}armed=false;S={raw:'',mode:S.mode,step:0,view:'setup',tab:1};P={};note='';store(null);render()}
   else if(a==='start'){S.view='run';move(S.step)}
@@ -243,5 +255,5 @@ document.addEventListener('click',e=>{
   else if(a==='copy')copy(steps(parse(S.raw),S.mode)[S.step].text);
 });
 render();
-openDB().then(x=>{db=x;if(!db)return;if(needClearPhotos){needClearPhotos=false;return clearPhotos().then(resetP)}return loadPhotos()}).then(()=>{render();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})});
+openDB().then(x=>{db=x;if(!db)return;if(!needClearPhotos)return loadPhotos();if(!sigKnown)return hasStoredPhotos().then(k=>k?loadPhotos():(clearPhotos().then(resetP)));return clearPhotos().then(resetP)}).then(()=>{render();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})});
 </script></body></html>
