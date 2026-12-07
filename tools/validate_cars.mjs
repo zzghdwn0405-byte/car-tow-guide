@@ -211,6 +211,59 @@ const count = (arr, code) => arr.reduce((n, r) => n + r.checks.filter(c => c.cod
 const tally = { PASS: 0, HOLD: 0, FAIL: 0 };
 results.forEach(r => { tally[r.level]++; });
 
+/* ── 차종 묶음(CAR_FAMILIES) · 연식 범위 — 목록 묶기와 '연식 선택'이 믿는 전제 ──
+   · 묶음 id 는 실제 차종이어야 하고 한 묶음에만 들어간다(같은 브랜드끼리).
+   · 모든 차종은 연도를 펼칠 수 있어야 한다(years 의 4자리 연도, 없으면 code 의 연도, 마지막으로 모델 최신 연식). */
+function loadFamilies() {
+  const src = readFileSync(DATA, 'utf8');
+  const sandbox = { window: {}, console };
+  vm.createContext(sandbox);
+  vm.runInContext(src, sandbox, { filename: 'data.js' });
+  return sandbox.window.CAR_FAMILIES;
+}
+function checkFamilies(carList, fams) {
+  const issues = [];
+  const byId = new Map(carList.map(c => [c.id, c]));
+  if (fams === undefined) return issues;                       // 묶음 표가 없으면 차종마다 따로 보인다(허용)
+  if (!Array.isArray(fams)) return [{ code: 'family-shape', msg: 'CAR_FAMILIES 는 배열이어야 합니다' }];
+  const seen = new Map();
+  const names = new Set();
+  fams.forEach((f, i) => {
+    const tag = `묶음 ${f && f.name ? f.name : i + 1}`;
+    if (!f || !String(f.name || '').trim()) { issues.push({ code: 'family-name', msg: `${tag}: name 이 비었습니다` }); return; }
+    if (!Array.isArray(f.ids) || !f.ids.length) { issues.push({ code: 'family-ids', msg: `${tag}: ids 가 비었습니다` }); return; }
+    const brands = new Set();
+    f.ids.forEach(id => {
+      const c = byId.get(id);
+      if (!c) { issues.push({ code: 'family-unknown-id', msg: `${tag}: 없는 차종 id ${id}` }); return; }
+      if (seen.has(id)) issues.push({ code: 'family-dup-id', msg: `${tag}: ${id} 가 '${seen.get(id)}' 묶음에도 있습니다` });
+      seen.set(id, f.name);
+      brands.add(c.brand);
+    });
+    if (brands.size > 1) issues.push({ code: 'family-brand-mix', msg: `${tag}: 브랜드가 섞였습니다(${[...brands].join(', ')})` });
+    const key = `${[...brands][0]}|${f.name}`;
+    if (names.has(key)) issues.push({ code: 'family-dup-name', msg: `${tag}: 같은 브랜드에 같은 이름의 묶음이 있습니다` });
+    names.add(key);
+  });
+  // 묶음 이름이 묶이지 않은 다른 차종 이름과 겹치면 목록에 같은 이름이 둘 보인다
+  carList.forEach(c => {
+    if (!seen.has(c.id) && names.has(`${c.brand}|${c.name}`)) issues.push({ code: 'family-name-clash', msg: `${c.brand} ${c.name}: 묶음 이름과 같은 단독 차종이 있습니다` });
+  });
+  return issues;
+}
+function checkYears(carList) {
+  const issues = [];
+  carList.forEach(c => {
+    const ys = String(c.years || '');
+    const nums = ys.match(/\d{4}/g) || String(c.code || '').match(/(?:19|20)\d{2}/g) || [];
+    if (!nums.length && !(Number.isInteger(c.year) && c.year > 1990)) issues.push({ code: 'years-unparsable', msg: `${c.id}: 연도를 펼칠 수 없습니다(years='${ys}')` });
+    if (nums.length >= 2 && Number(nums[0]) > Number(nums[1])) issues.push({ code: 'years-order', msg: `${c.id}: years 범위가 거꾸로입니다('${ys}')` });
+  });
+  return issues;
+}
+const famIssues = [...checkFamilies(cars, loadFamilies()), ...checkYears(cars)];
+if (famIssues.length) tally.FAIL += famIssues.length;
+
 const report = {
   generatedAt: new Date().toISOString(),
   source: 'data.js',
@@ -253,6 +306,7 @@ results.forEach(r => r.checks.forEach(c => {
   if (c.level === 'HOLD') holdCodes[c.code] = (holdCodes[c.code] || 0) + 1;
 }));
 const dump = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' · ') || '없음';
+famIssues.forEach(i => { failCodes[i.code] = (failCodes[i.code] || 0) + 1; console.log(`X  ${i.msg}`); });
 console.log(`FAIL 사유: ${dump(failCodes)}`);
 console.log(`HOLD 사유: ${dump(holdCodes)}`);
 console.log(`구동 확정(공개 가능): ${results.filter(r => r.publishable).map(r => r.id).join(', ') || '없음'}`);

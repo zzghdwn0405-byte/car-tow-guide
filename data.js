@@ -3450,3 +3450,27 @@ const CTG_YEAR = {
 };
 window.CARS.forEach(c => { c.year = CTG_YEAR[c.id] || 2020; });
 window.CARS.sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand, 'ko') || a.name.localeCompare(b.name, 'ko'));
+
+/* 차종 묶음 — 세대·파워트레인만 다른 항목을 목록·검색에서 차종명 하나로 보여 주는 표.
+   CARS 항목(구동·견인·근거)은 그대로 두고 id 만 묶는다. 앱은 years 범위를 연도로 펼쳐
+   '연식 선택 → 그 연도를 담은 항목'을 연결한다. 여기에 없는 항목은 혼자 한 차종으로 보인다.
+   규칙: 같은 브랜드끼리만 · 한 id 는 한 묶음에만 — tools/validate_cars.mjs 가 검사한다. */
+window.CAR_FAMILIES = [
+  { name:'아반떼',     ids:['avante','avantehev','avanteAD','avanteMD'] },
+  { name:'쏘나타',     ids:['sonataedge','sonata2020','sonatahev','sonatalf'] },
+  { name:'그랜저',     ids:['grandeur','grandeurhev2','grandeurig','grandeurhev','grandeurhg'] },
+  { name:'싼타페',     ids:['santafe','santafehev'] },
+  { name:'투싼',       ids:['tucson','tucsonhev'] },
+  { name:'코나',       ids:['kona','konahev','konasx2hev','konaev'] },
+  { name:'팰리세이드', ids:['palisade','palisadehev'] },
+  { name:'스타리아',   ids:['staria','stariahev'] },
+  { name:'포터2',      ids:['porter2','porter'] },
+  { name:'스포티지',   ids:['sportage','sportagehev','sportageR'] },
+  { name:'쏘렌토',     ids:['sorento','sorentohev'] },
+  { name:'K5',         ids:['k5','k5hev','k5tf'] },
+  { name:'K8',         ids:['k8','k8hev'] },
+  { name:'레이',       ids:['rayice','ray'] },
+  { name:'봉고3',      ids:['bongo3','bongo'] },
+  { name:'G80',        ids:['g80','eg80'] },
+  { name:'GV70',       ids:['gv70','evgv70'] }
+];

@@ -546,7 +546,8 @@ button,input,textarea{font:inherit;color:inherit}
 
   /* 좌: 요약 / 우: 탭 내용 */
   .app>.detailnav{grid-column:1;grid-row:2;margin-top:0}
-  .app>.hero{grid-column:1;grid-row:3;padding-top:6px;display:flex;flex-direction:column}
+  .app>.fambar{grid-column:1;grid-row:3}
+  .app>.hero{grid-column:1;grid-row:4;padding-top:6px;display:flex;flex-direction:column}
   .app>.tabbody{grid-column:2;grid-row:2/span 6;min-width:0}
   .app>.tabbody>.sl:first-child{margin-top:8px}
 
@@ -629,7 +630,7 @@ html.split .sic{width:26px;height:26px;flex:none;display:grid;place-items:center
 html.split .sic svg{width:14px;height:14px}
 :root[data-theme="light"] html.split .sic{color:#374151}
 html.split .srow .sname{flex:1;min-width:0;font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.split .srow .sname em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:.03em}
+html.split .srow .sname em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;font-weight:700;color:var(--text3);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis}
 
 /* 오른쪽: 차종명·구동 칩·견인 경고 고정 + 카드 전체 펼침 (자체 스크롤) */
 html.split .split-r{
@@ -751,6 +752,11 @@ html.split[data-theme="dark"] .qbtn.on{background:rgba(110,231,183,.10);border-c
      사진(hero)은 카드 맨 아래로 보내 첫 화면에 「견인」 카드부터 보이게 한다. */
   html.split .panehead{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:6px 0;border-bottom:1px solid var(--line2);overflow:hidden}
   html.split .panehead .ph-top{display:none}
+  html.split .panehead .fambar{margin:0;flex:none;flex-wrap:nowrap;gap:5px}
+  html.split .panehead .yrbtn{min-height:34px;padding:3px 9px}
+  html.split .panehead .yrbtn .yl{display:none}
+  html.split .panehead .fseg button,html.split .panehead .fgen button{min-height:28px;padding:0 8px;font-size:11.5px}
+  html.split .panehead .fgen{flex-wrap:nowrap}
   html.split .panehead h1{margin:0;font-size:18px;line-height:1.15;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
   html.split .panehead h1.sm{font-size:16px}
   html.split .ph-chips{margin:0;flex:none;gap:5px}
@@ -784,3 +790,59 @@ html.split[data-theme="dark"] .qbtn.on{background:rgba(110,231,183,.10);border-c
   html.split .panebody .sources{order:6}
   html.split .panebody .foot{order:7}
 }
+
+
+/* ───────── 차종 묶음 · 연식 선택 ───────── */
+.ptag{display:inline-flex;align-items:center;flex:none;margin-left:2px;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.02em;
+  background:var(--accent-soft);color:var(--accent-lt);border:1px solid var(--line2);vertical-align:1px}
+.ptag.hev{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+.ptag.ev,.ptag.fc{background:var(--accent-soft);color:var(--accent-lt)}
+:root[data-theme="light"] .ptag.ev,:root[data-theme="light"] .ptag.fc{color:#1D4ED8;background:#EAF1FF;border-color:#CFDDFB}
+
+.fambar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px}
+.yrbtn{
+  flex:1 1 150px;display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 12px;border-radius:12px;
+  border:1.5px solid var(--accent);background:var(--surface);color:var(--text);cursor:pointer;text-align:left;font-family:inherit;
+}
+.yrbtn .yl{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0;white-space:nowrap}
+.yrbtn b{font-size:16px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.yrbtn .yg{font-size:11px;font-weight:800;color:var(--text2);background:var(--accent-soft);border-radius:5px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.yrbtn svg{width:17px;height:17px;margin-left:auto;flex:none;color:var(--text2)}
+.yrbtn:active{transform:scale(.99)}
+.yrbtn.static{border-color:var(--line);cursor:default}
+.yrbtn.static:active{transform:none}
+.fseg{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--seg);border:1px solid var(--line2)}
+.fseg button{min-height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--text2);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+.fseg button.on{background:var(--accent);color:#fff}
+.fgen{display:flex;flex:1 0 100%;flex-wrap:wrap;gap:6px;align-items:center}
+.fgen::before{content:'세대';font-size:11px;font-weight:700;color:var(--text3);margin-right:2px}
+.fgen button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.fgen button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+html.split .panehead .fambar{margin:0 0 8px}
+html.split .panehead .yrbtn{flex:0 1 auto;min-width:190px}
+
+.ysheet{position:fixed;inset:0;z-index:80;display:none}
+.ysheet.open{display:block}
+.ysback{position:absolute;inset:0;background:rgba(3,6,12,.55);animation:ysfade .18s ease-out}
+.yspanel{
+  position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:min(80vh,680px);display:flex;flex-direction:column;
+  background:var(--surface);color:var(--text);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;
+  box-shadow:0 -12px 40px rgba(0,0,0,.35);padding-bottom:env(safe-area-inset-bottom);animation:ysup .22s ease-out;
+}
+.yshead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 8px 8px 18px;flex:none}
+.yshead b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.yshead span{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--text2)}
+.ysx{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--text2);cursor:pointer}
+.ysx svg{width:20px;height:20px}
+.yslist{overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 14px;position:relative}
+.yrow{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 12px;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.yrow b{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.yrow span{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.yrow svg{width:18px;height:18px;flex:none;color:var(--ok)}
+.yrow.on{background:var(--accent-soft);border-radius:10px}
+.yrow.on b{color:var(--text)}
+.yrow:active{background:var(--accent-soft)}
+@keyframes ysup{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes ysfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.yspanel,.ysback{animation:none}}
+@media (max-height:520px){.yspanel{max-height:92vh}.yshead{padding-top:8px}.yrow{min-height:44px}}
