@@ -150,7 +150,7 @@ $("#reset").addEventListener("click", () => {
   form.querySelector('input[name="move"]')?.focus();
 });
 
-loadJSON("data/accident.json")
+loadJSON("data/rules.json")
   .then((json) => {
     data = json;
     render();
