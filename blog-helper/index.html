@@ -62,12 +62,12 @@ nav{position:static;padding:10px 24px}nav .row{max-width:none;margin:0}
 .shint{margin:0 0 10px}
 }
 </style></head><body><main id="app"></main>
-<script src="draft.js?v=19"></script>
+<script src="draft.js?v=17"></script>
 <script>
 const DRAFT=(window.BLOG_DRAFT||'').trim();
-const REL='r19';
+const REL='r17';
 const DVER=REL+':'+(t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+'_'+h})(DRAFT);
-const PRE={1:'imgs/01.jpg?v=19',2:'imgs/02.jpg?v=19',3:'imgs/03.jpg?v=19',4:'imgs/04.jpg?v=19'};
+const PRE={1:'imgs/01.jpg?v=17',2:'imgs/02.jpg?v=17',3:'imgs/03.jpg?v=17',4:'imgs/04.jpg?v=17'};
 const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
 태그: #연습 #해솔공원
 
@@ -162,7 +162,7 @@ function setup(d){
   const ph=d.blocks.filter(b=>b.k==='p'),has=!!S.raw.trim();
   const cat=catBadge(d);
   const one=`<div class="sec ${S.tab===1?'on':''}" data-sec="1"><h1>1. 원고 넣기</h1>
-  ${DRAFT?`<p class="chip">📄 원고·사진 ${ph.length}장이 미리 들어 있어요</p>`:''}
+  ${DRAFT?`<p class="chip">📄 17번째 글 원고·사진 ${ph.length}장이 미리 들어 있어요</p>`:''}
   <textarea id="raw" placeholder="원고 전체를 길게 눌러 붙여넣기">${esc(S.raw)}</textarea>
   <div class="row"><button class="go" data-a="read">원고 읽기</button></div>
   <div class="row"><button data-a="fresh">최신 원고 불러오기</button><button data-a="sample">연습해 보기</button></div>
