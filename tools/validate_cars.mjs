@@ -262,6 +262,13 @@ function checkYears(carList) {
   return issues;
 }
 const famIssues = [...checkFamilies(cars, loadFamilies()), ...checkYears(cars)];
+// app.js 의 APP_VERSION 과 sw.js 의 캐시 이름이 다르면 화면의 버전 표시가 거짓말이 된다
+{
+  const root = new URL('..', import.meta.url);
+  const av = (readFileSync(new URL('app.js', root), 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1];
+  const sv = (readFileSync(new URL('sw.js', root), 'utf8').match(/car-tow-guide-(v\d+)/) || [])[1];
+  if (!av || !sv || av !== sv) famIssues.push({ msg: `버전 불일치: app.js APP_VERSION=${av} / sw.js 캐시=${sv}` });
+}
 if (famIssues.length) tally.FAIL += famIssues.length;
 
 const report = {

@@ -4,6 +4,7 @@
   'use strict';
 
   const CARS = window.CARS || [];
+  const APP_VERSION = 'v28';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
   const LS = { theme: 'ctg.theme', last: 'ctg.last', trims: 'ctg.trims', memo: 'ctg.memo.' };
   const BRAND_LABEL = { 'KG모빌리티': 'KG모빌리티(쌍용)' };
   const BRAND_ORDER = ['현대', '기아', '제네시스', 'KG모빌리티', '테슬라', 'BMW', '벤츠', '아우디', '폭스바겐', '볼보', '렉서스', '포르쉐', '지프'];
@@ -373,6 +374,7 @@
   });
 
   /* ── render ── */
+  const stampFoot = () => app.querySelectorAll('.foot').forEach(f => { f.dataset.ver = '앱 ' + APP_VERSION; });
   function render() {
     if (split) { renderSplit(); return; }
     const searching = !!state.query.trim();
@@ -384,6 +386,7 @@
     else body = renderDetail();
 
     app.innerHTML = searchBar() + body;
+    stampFoot();
     document.getElementById('listBtn').classList.toggle('active', state.view !== 'home' || searching);
     const nb = document.getElementById('navBack');
     if (nb) nb.hidden = (state.view === 'home' && !searching);
@@ -777,6 +780,7 @@
         </nav>
       </section>`;
 
+    stampFoot();
     const nb = document.getElementById('navBack');
     if (nb) nb.hidden = true;
     const lb = document.getElementById('listBtn');
@@ -983,7 +987,7 @@
     const recent = CARS.find(c => c.id === saved.carId);
     return `
       <div class="homehead">
-        <div class="eyebrow"><span class="dot"></span>전 차종 ${FAMS.length}종</div>
+        <div class="eyebrow"><span class="dot"></span>전 차종 ${FAMS.length}종 · 앱 ${APP_VERSION}</div>
         <h2>제조사별 차종</h2>
         <p>신차 출고 때 받는 제조사 취급설명서에서 현장 필수 항목만 남겼습니다. 구동·견인·12V 점프·문열기·구난고리·공기압을 한 화면에서 봅니다.</p>
       </div>
@@ -1554,6 +1558,14 @@
   initNav();
   render();
   loadPhotos();
+
+  /* 버전 표시 — 로고 아래에 항상 보이고, 새 버전으로 바뀐 첫 실행에는 알림을 띄운다 */
+  (function showVersion() {
+    document.querySelectorAll('.top span').forEach(sp => { if (/CAR TOW GUIDE/.test(sp.textContent)) sp.textContent = 'CAR TOW GUIDE · ' + APP_VERSION; });
+    let prev = null;
+    try { prev = localStorage.getItem('ctg.ver'); localStorage.setItem('ctg.ver', APP_VERSION); } catch (e) {}
+    if (prev && prev !== APP_VERSION) toast('업데이트됨 · ' + prev + ' → ' + APP_VERSION);
+  })();
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
