@@ -452,6 +452,64 @@ window.CARS = [
   wedge:{laminated:true, note:'측면 접합유리 가능. 웨지 유리 직접 압박 금지.'},
   sources:['메르세데스-벤츠 GLE(V167) 취급설명서','메르세데스-벤츠 코리아 GLE 라인업']
 },
+/* ───────────────── 벤츠 CLS 450 ───────────────── */
+{
+  id:'cls450', brand:'벤츠', name:'CLS 450', code:'C257', years:'2019~', type:'내연', status:'공식',
+  note:'국내 판매 CLS 450은 4MATIC(상시 4륜). 4MATIC은 앞축·뒤축을 들어 올려 끄는 2륜 견인이 모두 불가 — 플랫베드(전체 적재) 우선. 근거는 메르세데스-벤츠 CLS(C257) 운전자 매뉴얼 MY2023 캐나다판(영문) — 국내판 설명서와는 아직 대조하지 못했습니다. 후륜 CLS 450(4MATIC 배지 없음)이면 견인 규정이 다르니 4MATIC 배지부터 확인하고, 모르면 플랫베드.',
+  drivetrains:['AWD'],
+  trims:[
+    {name:'CLS 450 4MATIC', d:'AWD', label:'상시4륜 AWD', sys:'가솔린 + 48V 마일드 하이브리드(EQ Boost), 4MATIC 상시4륜', tow:'플랫베드(전체 적재) 권장. 앞축·뒤축을 들어 올리는 견인 금지. 네 바퀴가 모두 지면에 닿은 견인은 50km·50km/h 이내, 배터리 연결·충전 상태에서만.'}
+  ],
+  psi:null,
+  psiNote:'수치는 설명서에 없음 — 연료 주입구 덮개 안쪽 표 또는 운전석 B필러 라벨 확인(타이어 규격·적재별로 다름)',
+  door:[
+    {t:'비상키를 SmartKey에서 분리', d:'SmartKey에서 비상키를 뽑습니다. 설명서의 절차는 운전석 문 기준입니다.'},
+    {t:'손잡이를 당겨 잡고 커버 분리', d:'비상키를 손잡이 커버의 열쇠 구멍(opening)에 끝까지 넣고, 손잡이를 당겨 잡은 채 커버를 차에서 최대한 곧게 당겨 빼냅니다. 그다음 손잡이를 놓습니다.'},
+    {t:'비상키 반시계 → 잠금해제', d:'잠금해제는 비상키를 반시계 방향 1번 위치로, 잠금은 시계 방향 1번 위치로 돌립니다. 끝나면 커버를 잠금장치에 단단히 맞물릴 때까지 눌러 끼웁니다.'},
+    {t:'도난 경보가 울립니다', d:'비상키로 운전석 문을 열면 도난 경보가 작동합니다.', warn:true}
+  ],
+  jump:[
+    {t:'시동 끄고 후드 열기 → (+) 커버', d:'차와 전기 부하를 모두 끄고, 전자식 주차 브레이크로 고정하고 변속기를 P에 둔 뒤 후드를 엽니다. 엔진룸 점프 연결점의 (+) 커버를 화살표 방향으로 밀어 엽니다. 충전·점프는 항상 이 엔진룸 연결점만 사용합니다.'},
+    {t:'(+) 먼저 → 도너 시동 → 접지점', d:'내 차 (+) 접점과 도너 배터리 (+)를 연결(항상 내 차부터). 도너 차 시동을 걸어 공회전. 도너 배터리 (-)와 내 차 접지점(ground point)을 연결(도너 쪽부터). 내 차 시동 후 몇 분 공회전.'},
+    {t:'분리는 접지점·(-) 먼저', d:'분리 전에 내 차의 뒷유리 열선·조명 같은 전기 부하를 켭니다. 케이블은 접지점과 도너 (-)를 먼저, 그다음 (+) 접점 순으로, 매번 내 차 쪽부터 뗍니다. 끝나면 (+) 커버를 닫습니다.', warn:true},
+    {t:'가솔린 엔진은 식은 뒤에만', d:'엔진과 배기계가 식었을 때만 점프합니다. 도너는 공칭 12V만, 두 차가 닿으면 안 됩니다.', warn:true}
+  ],
+  tow:[
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'벤츠는 고장 시 견인보다 운반(상차)을 권장합니다. 4MATIC은 앞축·뒤축 어느 쪽도 들어 올려 끌 수 없습니다.'},
+    {t:'4MATIC: 네 바퀴 접지 견인만, 50km·50km/h', tag:'견인', d:'배터리가 연결되어 충전된 상태에서 최대 50km, 50km/h 이내. 로프·막대는 견인고리에만 연결하고, 조향이 자유롭게 도는지 확인. 시동이 꺼지면 조향·제동에 훨씬 큰 힘이 듭니다.', warn:true},
+    {t:'방전·변속 N 불가·계기판 꺼짐이면 상차만', tag:'N', d:'배터리가 방전되면 시동이 안 걸리고, 전자식 주차 브레이크를 해제·체결할 수 없고, 자동변속기를 N·P로 옮길 수 없습니다. 변속기를 N으로 옮길 수 없거나 계기판에 아무것도 안 보이면 리프트 장비가 있는 견인차로 운반만 허용됩니다.', warn:true},
+    {t:'견인 전 준비', tag:'견인', d:'견인고리 장착 → 자동 잠금 기능·HOLD 기능·견인 경보·액티브 브레이크 어시스트 끄기 → 변속 N → 전자식 주차 브레이크 해제. 견인 중 운전석·조수석 문을 열면 변속기가 자동으로 P로 들어가므로 열지 마세요. 출발은 천천히 부드럽게.'},
+    {t:'상차: 바퀴 네 곳만 고정', tag:'견인', d:'상차 후 변속 P + 전자식 주차 브레이크로 구름 방지. 차체가 아니라 바퀴 네 곳만 고정(스트랩). 4MATIC은 앞축·뒤축이 같은 운반차에 올라가야 하고, 운반차 연결 지점 위에 차를 세우지 마세요. ADS PLUS(어댑티브 댐핑) 장착차는 운반 중 최고 60km/h.'},
+    {t:'자동변속기 차는 밀어서(견인) 시동 금지', tag:'N', d:'자동변속기 차량은 견인 시동(tow-start)을 할 수 없습니다. 변속기가 손상될 수 있습니다.', warn:true}
+  ],
+  hook:{store:'트렁크 바닥 아래(차량 버전에 따라 놓인 위치가 다름)', front:'설명서는 앞·뒤를 나누지 않고 범퍼 커버 탈거만 안내 — 커버의 표시(mark)를 안쪽으로 눌러 분리(버전에 따라 옆 걸림 클립도 눌러 풀기), 그 아래 덮개를 앞으로 당겨 빼낸 뒤 견인고리 장착. 커버 위치는 실차 확인.',
+        rear:'설명서는 앞·뒤를 나누지 않고 범퍼 커버 탈거만 안내 — 앞 범퍼와 같은 방법. 커버 위치는 실차 확인.',
+        thread:'시계방향(오른쪽)으로 끝까지 조임. 탈거 후에는 커버를 범퍼에 눌러 끼움. 견인·후크 걸기 외에, 구출(견인해 빼내기)에는 쓰지 말 것.'},
+  wedge:{note:'차종·연식·잠금 상태에 따라 다름. 웨지는 유리 모서리부터, 힘은 최소로.'},
+  sources:['메르세데스-벤츠 CLS(C257) 운전자 매뉴얼 MY2023 캐나다판(영문) — 4MATIC·견인·견인고리·점프·비상키 (쪽 = PDF 파일 쪽 / 인쇄 쪽)', '출처 PDF: https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', '국내 출시 4MATIC: 오토뷰 2019-08 「더 뉴 CLS 450 4MATIC AMG 라인」 기사'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'주행·주차 > 4MATIC 기능 (PDF p.157 · 인쇄 155)', quote:'4MATIC ensures that all four wheels are driven.', value:'AWD' }
+    ],
+    tow:[
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'비상 대처 > 견인 허용 방법 표 4MATIC — 표를 옮겨 적음 (PDF p.301 · 인쇄 299)', quote:'4MATIC vehicles. Both axles on the ground: Yes, for a maximum of 31 miles (50 km) at 31 mph (50 km/h). Front axle raised: No. Rear axle raised: No.', value:'견인' },
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'비상 대처 > 견인 허용 방법 (PDF p.300 · 인쇄 298)', quote:'Mercedes-Benz recommends transporting your vehicle in the case of a breakdown, rather than towing it away.', value:'견인' },
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'비상 대처 > 견인 시동 (PDF p.305 · 인쇄 303)', quote:'Vehicles with automatic transmissions must not be tow-started.', value:'견인' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'비상 대처 > 시동 보조·12V 배터리 충전 (PDF p.299 · 인쇄 297)', quote:'Slide cover 1 of POSITIVE contact 2 on the jump-starting connection point in the direction of the arrow.', value:'12V 점프' },
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'비상 대처 > 시동 보조 주의사항 (PDF p.297 · 인쇄 295)', quote:'always use the jump-start connection point in the engine compartment.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'열기·닫기 > 비상키로 운전석 문 잠금/해제 (PDF p.72 · 인쇄 70)', quote:'To unlock: turn the emergency key counterclockwise to position 1.', value:'비상키' },
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'열기·닫기 > 비상키로 운전석 문 잠금/해제 (PDF p.72 · 인쇄 70)', quote:'this triggers the burglar alarm system.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'비상 대처 > 견인고리 보관 위치 (PDF p.304 · 인쇄 302)', quote:'The towing eye is located under the trunk floor.', value:'구난고리' },
+      { type:'owner_manual', url:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/MY2023_CLS_257_584_81_04_ED_B_EN.pdf', loc:'비상 대처 > 견인고리 장착·탈거 (PDF p.304 · 인쇄 302)', quote:'Screw in the towing eye clockwise as far as it will go and tighten.', value:'구난고리' }
+    ]
+  }
+},
 /* ───────────────── 아우디 A6 ───────────────── */
 {
   id:'a6', brand:'아우디', name:'A6', code:'C9', years:'2026~', type:'내연', status:'공식',
@@ -3382,7 +3440,7 @@ window.CARS = [
 /* 최신 모델·연식순 정렬용 (모델 최신 연식) */
 const CTG_YEAR = {
   ioniq5:2024, ev6:2024, tesla:2025, porter:2024, bongo:2024, ray:2024, casper:2024, torres:2023,
-  eclass:2024, eqe:2024, bmw5:2024, bmwix:2022, bmwx5:2024, bmw3:2024, sclass:2026, glc:2023, gle:2024,
+  eclass:2024, cls450:2023, eqe:2024, bmw5:2024, bmwix:2022, bmwx5:2024, bmw3:2024, sclass:2026, glc:2023, gle:2024,
   a6:2026, q5:2025, q7:2024, tiguan:2024, xc60:2026, xc90:2025, es300h:2026, cayenne:2024, taycan:2024,
   wrangler:2024, grandcherokee:2024, gv80:2024, ev9:2026, ev3:2026,
   konahev:2023, sonatahev:2024, grandeurhev:2022, tucsonhev:2025, santafehev:2026,
