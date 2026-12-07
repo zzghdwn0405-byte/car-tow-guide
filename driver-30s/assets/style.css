@@ -141,31 +141,61 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .nav-chips {
   display: flex;
-  gap: 5px;
+  gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
   margin-left: auto;
   max-width: 100%;
   padding: 2px 0;
-  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 14px), transparent 100%);
-  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 14px), transparent 100%);
 }
 .nav-chips::-webkit-scrollbar { display: none; }
 .nav-chips a {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--muted-strong);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 5px 9px;
+  min-height: 42px;
+  padding: 0 13px;
   white-space: nowrap;
 }
 .nav-chips a[aria-current="page"] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+}
+
+/* 장갑 낀 손 기준 — 좁은 화면에서는 탭 네 개를 한 줄에 나란히, 높이 46px.
+   가로 스크롤·페이드 마스크를 두지 않아 칩이 잘려 보이지 않는다. */
+@media (max-width: 460px) {
+  :root { --header-h: 102px; }
+  .site-header .bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 8px 12px 10px;
+  }
+  .nav-chips {
+    order: 2;
+    width: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+    padding: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .nav-chips a {
+    min-height: 46px;
+    padding: 0 4px;
+    font-size: 13.5px;
+  }
 }
 
 /* ── 본문 틀 ──────────────────────────────────────── */
@@ -327,6 +357,32 @@ h3 {
   flex: none;
 }
 
+/* 사고 흐름 한 줄 미리보기 */
+.flowline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted-strong);
+  line-height: 1.5;
+}
+.flowline span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.flowline b {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 10.5px;
+  font-weight: 900;
+}
+.flowline i { color: var(--line-strong); font-style: normal; }
+
 /* ── 순서 목록 ───────────────────────────────────── */
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 10px; }
 .steps > li {
@@ -334,7 +390,7 @@ h3 {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 14px 14px 14px 52px;
+  padding: 13px 13px 12px 50px;
 }
 .steps > li::before {
   counter-increment: step;
@@ -362,6 +418,45 @@ h3 {
   border-top: 1px dashed var(--line);
   padding-top: 7px;
 }
+
+/* 근거는 기본으로 접어 두고, 궁금할 때만 편다 — 한 화면에 5단계가 보이도록 */
+.steps .why-toggle {
+  margin-top: 9px;
+  border-top: 1px dashed var(--line);
+  padding-top: 5px;
+}
+.steps .why-toggle summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+.steps .why-toggle summary::-webkit-details-marker { display: none; }
+.steps .why-toggle summary::marker { content: ""; }
+.steps .why-toggle summary::after { content: "▾"; font-size: 10px; }
+.steps .why-toggle[open] summary::after { content: "▴"; }
+.steps .why-toggle p {
+  margin: 3px 0 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* 사고 탭 맨 끝 — 대피가 끝난 뒤에만 보이는 기록 정리 안내 */
+.record-tip {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted-strong);
+  line-height: 1.7;
+}
+.record-tip b { color: var(--text); display: block; margin-bottom: 2px; font-size: 13.5px; }
 
 /* ── 버튼·입력 ───────────────────────────────────── */
 .btn {
@@ -732,6 +827,52 @@ tr:last-child td { border-bottom: 0; }
   padding: 7px 13px;
   font-size: 13px;
 }
+
+/* ── 하단 고정 전화바 (사고 탭) ────────────────── */
+.with-callbar { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+
+.callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 6px;
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, .28);
+}
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .callbar { background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); }
+}
+.callbar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 54px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  text-decoration: none;
+}
+.callbar-btn .cb-num {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.callbar-btn .cb-who { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.2; }
+.callbar-btn.fire { background: var(--red-soft); border-color: color-mix(in srgb, var(--red) 55%, var(--line)); }
+.callbar-btn.fire .cb-num { color: var(--red); }
+.callbar-btn.ex .cb-num { font-size: 15.5px; }
+.callbar-btn:active { transform: scale(.985); }
+.with-callbar .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
 
 /* ── 바닥글 ──────────────────────────────────────── */
 .site-footer {

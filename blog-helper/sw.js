@@ -1,7 +1,8 @@
-const C='bloghelp-v19';
+const C='bloghelp-v20';
 const CORE=['./','index.html','draft.js','manifest.json','imgs/01.jpg','imgs/02.jpg','imgs/03.jpg','imgs/04.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+// 캐시 저장소는 이 주소 전체가 함께 쓴다. 내 접두어(bloghelp-)만 지운다.
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bloghelp-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.mode==='navigate'||u.pathname.endsWith('/index.html')){

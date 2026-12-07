@@ -72,12 +72,26 @@ function verdict() {
 function stepHtml(no, copy, extraBullets = [], extraWhy = "") {
   const bullets = [...(copy.bullets || []), ...extraBullets];
   const why = extraWhy ? `${copy.why || ""} ${extraWhy}`.trim() : copy.why || "";
-  return `<li>
+  return `<li id="step-${no}">
     <b>${escapeHtml(copy.title)}</b>
     <p>${escapeHtml(copy.body)}</p>
     ${bullets.length ? `<ul>${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}
-    ${why ? `<span class="why">${escapeHtml(why)}</span>` : ""}
+    ${why ? `<details class="why-toggle"><summary>왜 이렇게 하나요?</summary><p>${escapeHtml(why)}</p></details>` : ""}
   </li>`;
+}
+
+// 다섯 단계를 한 줄로 미리 보여 준다 — 지금 어느 단계를 보는지 잊지 않도록.
+function flowLine() {
+  const s2 = state.move === "no" ? "사람 먼저" : "갓길로";
+  const s3 = state.places.has("tunnel")
+    ? "비상벨"
+    : state.places.has("bridge")
+    ? "대피 먼저"
+    : state.places.has("highway")
+    ? "삼각대·표지"
+    : "대피";
+  const s4 = state.injury === "yes" ? "119 먼저" : "신고";
+  return ["비상등", s2, s3, s4, "사진·보험"];
 }
 
 function render() {
@@ -112,7 +126,8 @@ function render() {
       <span><span class="big">${escapeHtml(v.big)}</span><span class="sub">${escapeHtml(v.sub)}</span></span>
     </div>
     ${placeChips ? `<p class="note">선택한 상황: ${escapeHtml(placeChips)}</p>` : ""}
-    <ol class="steps" style="margin-top:14px">
+    <p class="flowline">${flowLine().map((f, i) => `<span><b>${i + 1}</b>${escapeHtml(f)}</span>`).join("<i aria-hidden='true'>›</i>")}</p>
+    <ol class="steps" style="margin-top:12px">
       ${stepHtml(1, s1, s1Bullets)}
       ${stepHtml(2, step2Copy())}
       ${stepHtml(3, s3, nightExtra, nightWhy)}
@@ -140,6 +155,8 @@ function render() {
     </div>
 
     <p class="note">고속도로에서 차를 옮기지 못하면 <a href="../tow/">무료 견인 대상인지</a>도 확인하세요.</p>
+
+    ${state.injury === "no" ? `<p class="record-tip" id="record"><b>대피가 끝난 뒤</b>사진 네 장(차 위치·파손 부위·상대 번호판·도로 표지판)과 신고한 내용을 한 장으로 정리해 두세요. 보험 접수와 견인비 다툼에서 가장 먼저 쓰는 자료입니다.</p>` : ""}
   `;
 }
 

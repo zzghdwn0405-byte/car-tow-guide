@@ -2,7 +2,7 @@
    갓길에서 전파가 약해도 열리도록 페이지·자료·아이콘을 미리 저장한다.
    내용을 고치면 VERSION을 올려야 폰에 새 화면이 내려간다. */
 
-const VERSION = "v5-20261207";
+const VERSION = "v6-20261207";
 const CACHE = `driver30s-${VERSION}`;
 const BASE = self.registration.scope;
 
