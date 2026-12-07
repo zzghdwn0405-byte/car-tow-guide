@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const F = window.TowFee;
-  const APP_VERSION = 'v1';   // sw.js 캐시 이름(tow-calc-vN)과 항상 같이 올린다
+  const APP_VERSION = 'v2';   // sw.js 캐시 이름(tow-calc-vN)과 항상 같이 올린다
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const won = F.won;
@@ -44,13 +44,13 @@
   }
   function toggleRow(k, label, sub, extraHtml) {
     return `<div class="tgrow" data-row="${k}">
-      <label class="tg"><input type="checkbox" data-t="${k}"><span class="tgt"><b>${label}</b><em>${sub}</em></span><span class="tgp" data-price="${k}"></span><span class="sw" aria-hidden="true"></span></label>
+      <label class="tg"><input type="checkbox" data-t="${k}"><span class="tgt"><b>${label}</b><em>${sub}</em></span><span class="tgp" data-price="${k}"></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.8 4.4 4.4L19 6.8"/></svg></span></label>
       ${extraHtml || ''}
     </div>`;
   }
   const stepperHtml = (id, step, unit, label) => `<div class="sub" data-sub="${id}" hidden>
       <span class="lbl">${label}</span>
-      <div class="stepper sm"><button type="button" class="stp" data-hstep="${id}:-1" aria-label="줄이기">−</button>
+      <div class="dist"><button type="button" class="stp" data-hstep="${id}:-1" aria-label="줄이기">−</button>
       <label class="num"><input id="${id}" type="text" inputmode="numeric" aria-label="${label}"><span>${unit}</span></label>
       <button type="button" class="stp" data-hstep="${id}:1" aria-label="늘리기">+</button></div>
       <p class="hint" data-hint="${id}"></p></div>`;
@@ -62,6 +62,7 @@
     $$('#surs [data-price]').forEach(p => {
       const id = p.dataset.price.slice(2);
       p.textContent = '+' + F.SURCHARGES.find(s => s.id === id).rate + '%';
+      p.classList.add('pct');
     });
   }
 
@@ -94,7 +95,6 @@
     $('#tierHint').hidden = S.passenger;
     $$('[data-tier]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.tier === S.tier)));
     ['secDist', 'secExtra', 'secSur'].forEach(id => { $('#' + id).hidden = !tow; });
-    $('#realNo').textContent = tow ? '6' : '3';
 
     // 거리
     $$('[data-km]').forEach(b => b.setAttribute('aria-pressed', String(parseFloat(S.km) === +b.dataset.km)));
@@ -140,12 +140,22 @@
 
     // 결과
     const r = F.calc(inputForCalc());
-    $('#total').textContent = won(r.total);
-    $('#barTotal').textContent = won(r.total);
-    const need = $('#need');
-    need.hidden = !r.need;
-    need.textContent = r.need ? `${r.need} — 거리를 넣으면 운임이 계산됩니다.` : '';
-    $('#lines').innerHTML = r.lines.map(l => `<div class="rl ${l.kind}"><div class="l"><b>${l.label}</b>${l.sub ? `<small>${l.sub}</small>` : ''}</div><span class="a">${won(l.amount)}</span></div>`).join('');
+    $('#total').textContent = r.total.toLocaleString('ko-KR');
+    const sub = $('#plateSub');
+    if (r.need) { sub.textContent = r.need; sub.className = 'warn'; }
+    else {
+      const T = F.TIERS[r.tier - 1];
+      const km = kmNum();
+      const parts = [T.name];
+      if (r.mode === 'return') parts.push('회차'); else if (km) parts.push(km + 'km');
+      if (r.rateSum) parts.push('할증 +' + r.rateSum + '%');
+      sub.textContent = r.total ? parts.join(', ') : '';
+      sub.className = '';
+    }
+    $('#lines').innerHTML = r.lines.length
+      ? r.lines.map(l => `<div class="rl ${l.kind}"><div class="rr"><b>${l.label}</b><i class="lead"></i><span class="a">${won(l.amount)}</span></div>${l.sub ? `<small>${l.sub}</small>` : ''}</div>`).join('')
+        + `<div class="rl tot"><div class="rr"><b>합계</b><i class="lead"></i><span class="a">${won(r.total)}</span></div></div>`
+      : '<p class="rempty">거리를 넣으면 내역이 여기에 쌓입니다.</p>';
     $('#notes').innerHTML = r.notes.map(n => `<p>${n}</p>`).join('');
     window.__calc = r;   // 테스트용
   }
@@ -197,14 +207,11 @@
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('tc.theme', next); } catch (e) {}
       const m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.content = next === 'dark' ? '#0A0E15' : '#F3F5F8';
+      if (m) m.content = next === 'dark' ? '#0D1012' : '#EEF0EA';
     });
     $('#copyBtn').addEventListener('click', copyText);
     $('#shareBtn').addEventListener('click', shareText);
-    $('#barBtn').addEventListener('click', () => $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(es => { $('#bar').classList.toggle('hide', es[0].isIntersecting); }, { threshold: 0.12 }).observe($('.rhead'));
-    }
+    window.addEventListener('scroll', () => { $('#plate').classList.toggle('small', window.scrollY > 90); }, { passive: true });
   }
   // 시간·일수 입력 중에는 입력칸 값을 덮어쓰지 않는다(지우고 다시 쓰는 중에 '4'로 돌아가는 걸 막음)
   function update2() {
@@ -253,7 +260,7 @@
   /* ── 시작 ── */
   buildTiers(); buildChips(); buildLists(); bind(); update();
   (function showVersion() {
-    $('#ver').textContent = '· ' + APP_VERSION;
+    $('#ver').textContent = APP_VERSION;
     let prev = null;
     try { prev = localStorage.getItem('tc.ver'); localStorage.setItem('tc.ver', APP_VERSION); } catch (e) {}
     if (prev && prev !== APP_VERSION) toast('업데이트됨 · ' + prev + ' → ' + APP_VERSION);

@@ -105,6 +105,7 @@
     const notes = [];
     const add = (key, label, sub, amount, kind) => lines.push({ key, label, sub: sub || '', amount, kind });
     let need = '';
+    let rateSum = 0;
 
     if (mode === 'return') {
       const ten = rowFor(10)[i];
@@ -155,7 +156,6 @@
            항목별 각각 가산(합산, 복리 아님). 위험물류 적재 할증과 12톤 이상 만재 할증은 중복 가산하지 않는다. */
         const sel = inp.surcharge || {};
         const hazard = SURCHARGES.some(s => s.hazard && sel[s.id]);
-        let rateSum = 0;
         SURCHARGES.forEach(s => {
           if (!sel[s.id]) return;
           if (s.noWithHazard && hazard) return;
@@ -174,7 +174,7 @@
     });
 
     const total = lines.reduce((s, l) => s + l.amount, 0);
-    return { tier, passenger, mode, lines, notes, need, total };
+    return { tier, passenger, mode, lines, notes, need, total, rateSum };
   }
 
   const api = { TIERS, FARE_ROWS, OVER_PER_10KM, EXTRA, FLARE, CRANE_BASE_HOURS, STORAGE_MAX, SURCHARGES, round100, distanceInfo, fareOf, calc, won };
