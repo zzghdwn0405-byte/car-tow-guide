@@ -1,209 +1,47 @@
 <!doctype html>
-<html lang="ko" data-root="./">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>현장 30초 — 사고 대처·계기판 경고등·견인비 무료 판정·유류비 계산</title>
-<meta name="description" content="차가 멈췄을 때, 계기판에 불이 들어왔을 때 폰으로 30초 안에 지금 할 일을 확인하는 무료 도구. 사고·고장 5단계, 경고등 32종, 고속도로 무료 견인 판정, 유류비 계산기를 설치 없이 씁니다.">
-<meta name="keywords" content="사고 대처, 2차사고, 계기판 경고등, 경고등 종류, 견인비, 무료 견인, 유류비 계산기">
-<link rel="canonical" href="https://zzghdwn0405-byte.github.io/car-tow-guide/driver-30s/">
-<meta name="theme-color" content="#0a0e13" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="현장 30초">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="현장 30초 — 사고 대처·경고등·견인비·유류비">
-<meta property="og:description" content="폰으로 30초 안에 지금 할 일을 확인하는 무료 도로 도구. 사고 5단계, 경고등 32종, 무료 견인 판정, 유류비 계산.">
-<meta property="og:url" content="https://zzghdwn0405-byte.github.io/car-tow-guide/driver-30s/">
-<meta property="og:image" content="https://zzghdwn0405-byte.github.io/car-tow-guide/driver-30s/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://zzghdwn0405-byte.github.io/car-tow-guide/driver-30s/#site",
-      "name": "현장 30초",
-      "url": "https://zzghdwn0405-byte.github.io/car-tow-guide/driver-30s/",
-      "inLanguage": "ko-KR",
-      "description": "사고·고장 대처, 계기판 경고등, 고속도로 무료 견인 판정, 유류비 계산을 무료로 쓰는 도로 도구."
-    },
-    {
-      "@type": "WebApplication",
-      "name": "현장 30초",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "url": "https://zzghdwn0405-byte.github.io/car-tow-guide/driver-30s/",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
-    }
-  ]
-}
+<title>현장 30초 — 주소가 바뀌었습니다</title>
+<link rel="canonical" href="https://zzghdwn0405-byte.github.io/driver-30s/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e13">
+<meta http-equiv="refresh" content="0; url=https://zzghdwn0405-byte.github.io/driver-30s/">
+<script>
+/* 「현장 30초」는 독립 주소로 옮겼습니다.
+   이 주소에 남아 있던 서비스워커(예전 오프라인 캐시)를 정리한 뒤 새 주소로 보냅니다. */
+(function () {
+  var target = "https://zzghdwn0405-byte.github.io/driver-30s/";
+  function go() { location.replace(target); }
+  try {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        var olds = regs.filter(function (r) { return r.scope.indexOf("/car-tow-guide/driver-30s/") !== -1; });
+        Promise.all(olds.map(function (r) { return r.unregister(); })).then(go, go);
+        setTimeout(go, 700);
+      }).catch(go);
+      setTimeout(go, 1200);
+    } else { go(); }
+  } catch (e) { go(); }
+})();
 </script>
+<style>
+  html,body{margin:0;height:100%;background:#0a0e13;color:#eef4f9;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  body{display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .box{max-width:420px}
+  .mark{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:#f6c445;color:#0a0e13;font-weight:800;font-size:24px;margin-bottom:18px}
+  h1{font-size:20px;line-height:1.45;margin:0 0 10px}
+  p{font-size:15px;line-height:1.6;color:#b9c6d3;margin:0 0 20px}
+  a{display:inline-block;padding:14px 22px;border-radius:12px;background:#f6c445;color:#0a0e13;font-weight:700;text-decoration:none}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="bar">
-    <a class="brand" href="./"><span class="mark">30</span>현장 30초</a>
-    <nav class="nav-chips" aria-label="주요 도구">
-      <a href="accident/" aria-label="사고·고장 5단계">사고</a>
-      <a href="warning/" aria-label="계기판 경고등 32종">경고등</a>
-      <a href="tow/" aria-label="견인비 무료 판정">견인</a>
-      <a href="fuel/" aria-label="유류비 계산기">유류비</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <p class="tag-line">무료 · 설치 없이 · 전파 약해도 열림</p>
-    <h1>차가 멈췄을 때,<br><span>30초 안에</span> 판단합니다</h1>
-    <p class="lede">갓길에서 읽는 글이 아니라, 그 순간 누르는 화면입니다. 세 가지만 고르면 지금 할 일이 순서대로 나옵니다.</p>
-  </section>
-
-  <section class="fuel-card" data-fuel-card data-state="loading" data-has-region="no" aria-labelledby="fuel-title">
-    <div class="fc-head">
-      <h2 id="fuel-title" class="fc-title">내 주변 기름값</h2>
-      <span class="fc-date" data-fuel-date>오피넷 기준</span>
-    </div>
-
-    <div class="fc-tabs" role="group" aria-label="기름 종류">
-      <button type="button" class="fc-tab" data-grade="gasoline" aria-pressed="true">휘발유</button>
-      <button type="button" class="fc-tab" data-grade="diesel" aria-pressed="false">경유</button>
-      <button type="button" class="fc-tab" data-grade="lpg" aria-pressed="false">LPG</button>
-    </div>
-
-    <div class="fc-main" aria-live="polite">
-      <div class="fc-area" data-fuel-area>전국 평균</div>
-      <div class="fc-price"><span data-fuel-price>—</span><small>원/L</small></div>
-      <p class="fc-rank" data-fuel-rank></p>
-      <div class="fc-range" data-fuel-range hidden>
-        <div class="fc-track"><span class="fc-pin" data-fuel-pin></span></div>
-        <div class="fc-ends"><span data-fuel-lo></span><span data-fuel-hi></span></div>
-      </div>
-    </div>
-
-    <div class="fc-actions" data-fuel-actions>
-      <button type="button" class="fc-locate" data-fuel-locate>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <span data-fuel-locate-text>내 위치로 보기</span>
-      </button>
-      <label class="fc-select">
-        <span class="sr-only">지역 직접 선택</span>
-        <select data-fuel-region>
-          <option value="">지역 직접 고르기</option>
-        </select>
-      </label>
-    </div>
-
-    <p class="fc-status" data-fuel-status role="status"></p>
-
-    <div class="fc-links">
-      <a class="fc-link" href="https://www.google.com/maps/search/%EC%A3%BC%EC%9C%A0%EC%86%8C" target="_blank" rel="noopener" data-fuel-map>근처 주유소 지도 ↗</a>
-      <a class="fc-link" href="https://www.opinet.co.kr/" target="_blank" rel="noopener">오피넷 최저가 ↗</a>
-      <a class="fc-link" href="./fuel/">유류비 계산 ›</a>
-    </div>
-
-    <p class="fc-note" data-fuel-note>한국석유공사 오피넷 기준 평균 가격입니다. 위치는 지역을 고르는 데만 쓰고 저장하지 않습니다.</p>
-  </section>
-
-  <section aria-labelledby="tools">
-    <h2 id="tools" class="sr-only">긴급 도구</h2>
-    <div class="card-list">
-      <a class="tool-card danger" href="accident/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8l17 31H7z"/><path d="M24 20v9"/><circle cx="24" cy="34" r="1.7" fill="currentColor" stroke="none"/></svg></span>
-        <span><b>사고·고장 5단계</b><small>차가 움직이나 / 다친 사람 / 터널·야간 — 고르면 행동 순서와 신고처</small></span>
-        <span class="chev" aria-hidden="true">›</span>
-      </a>
-      <a class="tool-card warn" href="warning/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 34a15 15 0 1 1 30 0"/><path d="M24 34l8-9"/><circle cx="24" cy="34" r="2.4"/></svg></span>
-        <span><b>계기판 경고등 32종</b><small>빨강·노랑·초록으로 나눠서, 지금 멈춰야 하는지 바로 확인</small></span>
-        <span class="chev" aria-hidden="true">›</span>
-      </a>
-      <a class="tool-card money" href="tow/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 33v-6l4-1.2 5.2-8h13l5.8 8 5 1.2v6"/><circle cx="15" cy="34.5" r="3.4"/><circle cx="33" cy="34.5" r="3.4"/></svg></span>
-        <span><b>견인비 무료 판정</b><small>차종·도로·보험으로 무료 견인 대상인지 확인 + 출발 전 질문 3개</small></span>
-        <span class="chev" aria-hidden="true">›</span>
-      </a>
-      <a class="tool-card travel" href="fuel/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="12" width="17" height="27" rx="2.5"/><path d="M16 18h7v6h-7z"/><path d="M28 22h4v9a3.2 3.2 0 0 0 3.2 3.2H38"/><path d="M35 22v-5h-4"/></svg></span>
-        <span><b>유류비 계산기</b><small>거리·연비·유가·왕복·동승자로 총액과 1인당 계산</small></span>
-        <span class="chev" aria-hidden="true">›</span>
-      </a>
-    </div>
-  </section>
-
-  <section aria-labelledby="rules">
-    <h2 id="rules">한눈에 보는 30초 행동 수칙</h2>
-    <ol class="steps">
-      <li>
-        <b>비상등을 켭니다</b>
-        <p>차가 멈추기 전부터. 고속도로라면 트렁크도 활짝 엽니다.</p>
-      </li>
-      <li>
-        <b>차를 우측 가장자리로</b>
-        <p>움직이지 않으면 차를 살리려 하지 말고 사람이 먼저 나갑니다.</p>
-      </li>
-      <li>
-        <b>오른쪽 문으로 내려 가드레일 밖으로</b>
-        <p>차 안과 갓길은 대피 장소가 아닙니다. 차에서 떨어져 서세요.</p>
-      </li>
-      <li>
-        <b>안전삼각대, 밤에는 적색 불빛까지</b>
-        <p>뒤차가 볼 수 있는 자리에. 설치가 위험하면 세우지 않는 편이 낫습니다.</p>
-      </li>
-      <li>
-        <b>가드레일 밖에서 전화합니다</b>
-        <p>119는 다친 사람, 112는 사고, 1588-2504는 고속도로 견인입니다.</p>
-      </li>
-    </ol>
-    <div class="callout safe">
-      <b>비트박스 — 네 글자만 기억하세요</b>
-      <p>한국도로공사가 쓰는 순서입니다. <strong>비</strong>상등 켜고 · <strong>트</strong>렁크 열고 · <strong>박</strong>(밖)으로 대피 · <strong>스</strong>마트폰으로 신고.</p>
-    </div>
-    <div class="tel-row">
-      <a class="tel primary" href="tel:119"><span><span class="who">소방 · 구급</span><span class="num">119</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="tel" href="tel:112"><span><span class="who">경찰 · 사고 신고</span><span class="num">112</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="tel" href="tel:15882504"><span><span class="who">한국도로공사 · 긴급견인</span><span class="num">1588-2504</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-    </div>
-    <div class="callout">
-      <b>위치를 말할 때</b>
-      <p>고속도로 갓길에는 기점표지판이 일정 간격(약 200m)으로 있습니다. “노선 이름 → 방향 → 표지판 숫자” 순서로 말하면 출동이 가장 빠릅니다.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="about">
-    <h2 id="about">이 사이트를 만든 이유</h2>
-    <p class="lede" style="margin-bottom:12px">사고 현장에서 사람들이 가장 자주 하는 실수는 차를 살리려다 차 옆에 서 있는 것입니다. 그래서 설명을 길게 쓰지 않고, 고르면 바로 순서가 나오는 화면으로 만들었습니다.</p>
-    <p class="lede">법령과 기관 안내를 기준으로 했고, 차종과 현장에 따라 달라질 수 있는 부분은 그렇게 표시했습니다. 설치 없이 무료로 쓰고, 전파가 약한 갓길에서도 열리도록 만들었습니다.</p>
-    <div class="install-tip">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 9v21"/><path d="M16 22l8 8 8-8"/><path d="M11 35v4h26v-4"/></svg>
-      <span>홈 화면에 추가해 두면 전파가 약한 갓길에서도 열립니다. Android는 브라우저 메뉴의 <b>앱 설치</b>, iPhone은 공유 버튼의 <b>홈 화면에 추가</b>를 누르세요.</span>
-    </div>
-  </section>
-
-  <p class="disclaimer">이 사이트의 내용은 법령과 공공기관 안내, 제조사 매뉴얼의 공통 설명을 정리한 것입니다. 실제 상황과 차종에 따라 다를 수 있으니, 급하면 119·112에 먼저 전화하세요. 자료 기준일 2026-12-07.</p>
-</main>
-
-<footer class="site-footer">
-  <div class="links">
-    <a href="accident/">사고·고장 5단계</a>
-    <a href="warning/">경고등 32종</a>
-    <a href="tow/">견인비 무료 판정</a>
-    <a href="fuel/">유류비 계산기</a>
-  </div>
-  <p>현장 30초 · 무료 도로 도구<br>법령·기관 안내 기준, 현장에 따라 다를 수 있습니다.</p>
-  <p>© <span id="year">2026</span> 현장 30초</p>
-</footer>
-
-<script type="module">
-  import { initCommon } from "./assets/app.js";
-  import "./assets/home-fuel.js";
-  initCommon();
-</script>
+<div class="box">
+  <div class="mark">30</div>
+  <h1>현장 30초는 새 주소로 옮겼습니다</h1>
+  <p>홈 — 내 주변 기름값 화면으로 바로 넘겨드립니다. 넘어가지 않으면 아래 버튼을 눌러 주세요.</p>
+  <a href="https://zzghdwn0405-byte.github.io/driver-30s/">새 주소로 이동</a>
+</div>
 </body>
 </html>
