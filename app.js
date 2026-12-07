@@ -14,9 +14,20 @@
   const FIELD_TYPES = ['field', 'community'];
   /* 4륜 고정 경고 — 트림의 구동 방식이 AWD·4WD 면 t.tow 유무와 상관없이 항상 노출 */
   const DRIVE_4 = ['AWD', '4WD'];
-  const is4wd = t => DRIVE_4.indexOf(String((t && t.d) || '')) >= 0;
+  const D4_RE = /AWD|4WD|4\s*륜/i;   // 노트·drivetrains 에 4륜 사양이 적힌 차종
+  /* 4륜 판정 — 트림 구동이 AWD·4WD(고정) 이거나, 차종에 AWD/4WD 사양이 있으면(c.drivetrains 또는 노트) 경고.
+     반환: 'fixed'(이 트림이 4륜) · 'variant'(이 트림은 2륜이지만 같은 차종에 4륜 사양 있음) · ''(해당 없음) */
+  const is4wd = (t, c) => {
+    if (DRIVE_4.indexOf(String((t && t.d) || '')) >= 0) return 'fixed';
+    if (!c) return '';
+    const dt = Array.isArray(c.drivetrains) ? c.drivetrains.map(String) : [];
+    if (dt.some(d => DRIVE_4.indexOf(d) >= 0) || D4_RE.test(String(c.note || ''))) return 'variant';
+    return '';
+  };
   const D4_LABEL = '4WD·AWD';
   const D4_TEXT = '※ 2륜 견인 금지 — 4륜 플랫베드(전체 적재)로만';
+  const D4V_LABEL = '4WD·AWD 사양 주의';
+  const D4V_TEXT = '※ AWD·4WD 트림이면 2륜 견인 금지 — 4륜 플랫베드(전체 적재)로만. 트림 배지·하부 구동축으로 확인';
   /* 근거 배지 — 제조사 근거 카드와 일반 요령·현장 확인을 화면에서 구분한다 */
   const BASIS_GENERAL = '<span class="basis general">일반 요령 · 차종 근거 없음</span>';
   const BASIS_FIELD = n => `<span class="basis field">현장 확인(홍주)${n ? ` ${n}건` : ''}</span>`;
@@ -355,14 +366,16 @@
       </div>
       <h1 class="${c.name.length > 9 ? 'sm' : ''}">${esc(c.name)}</h1>
       <div class="ph-chips"><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="ph-trim">${esc(t.name)}</span></div>
-      ${driveWarnHtml(t)}`;
+      ${driveWarnHtml(t, c)}`;
   }
 
   /* 구동 경고 묶음 — 4WD/AWD 고정 경고가 먼저, 그다음 트림의 견인 안내.
      좁은 높이(폰 가로)에서는 이 묶음을 한 줄로 접고 탭하면 펼친다(styles.css). */
-  function driveWarnHtml(t) {
+  function driveWarnHtml(t, c) {
     const rows = [];
-    if (is4wd(t)) rows.push(`<div class="warnbox d4">${svg(ICON.warn, 2.1)}<div><b>${D4_LABEL}</b><span>${D4_TEXT}</span></div></div>`);
+    const d4 = is4wd(t, c);
+    if (d4 === 'fixed') rows.push(`<div class="warnbox d4">${svg(ICON.warn, 2.1)}<div><b>${D4_LABEL}</b><span>${D4_TEXT}</span></div></div>`);
+    else if (d4 === 'variant') rows.push(`<div class="warnbox d4">${svg(ICON.warn, 2.1)}<div><b>${D4V_LABEL}</b><span>${D4V_TEXT}</span></div></div>`);
     if (t && t.tow) rows.push(`<div class="warnbox">${svg(ICON.warn, 2.1)}<div><b>견인 방법</b><span>${esc(t.tow)}</span></div></div>`);
     return rows.length ? `<div class="ph-warns">${rows.join('')}</div>` : '';
   }
@@ -380,7 +393,7 @@
           </div>
         </section>`;
     const b12 = `<section class="scard c-b12" data-sec="b12">
-          <div class="schead">${svg(ICON.bolt, 1.9)}<span>12V</span><em>${esc(B12_TAG[b12k] || '미확인')}</em></div>
+          <div class="schead">${svg(ICON.bolt, 1.9)}<span>12V</span><em>${esc((b12Of(c) || {}).tag || B12_TAG[b12k] || '미확인')}</em></div>
           <div class="scbody">
             ${b12Block(c, t)}
             <div class="sl"><b>12V 점프</b><span>${pad(c.jump.length)} STEP</span></div>
@@ -927,7 +940,7 @@
         <div class="drive">
           <div class="dhead"><span class="lb">구동</span><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="tag">${esc(t.d)}</span></div>
           <div class="sys">${esc(t.sys)}</div>
-          ${driveWarnHtml(t)}
+          ${driveWarnHtml(t, c)}
         </div>
 
         ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>${c.status === '공식' ? '근거 메모' : '확인 중인 사항'}</b><p>${esc(c.note)}</p></div></div>` : ''}
@@ -1010,7 +1023,7 @@
           <div class="spectop"><span class="bigdb" data-d="${esc(t.d)}">${svg(ICON.drive, 1.9)}${esc(t.label)}</span><span class="specname">${esc(t.name)}</span></div>
           <p>${esc(t.sys)}</p>
           <div class="kv"><span>허용 견인</span><b>${esc(t.tow || '차종 매뉴얼 확인')}</b></div>
-          ${is4wd(t) ? `<div class="d4note">${svg(ICON.warn, 2.1)} ${D4_TEXT}</div>` : ''}
+          ${is4wd(t, c) === 'fixed' ? `<div class="d4note">${svg(ICON.warn, 2.1)} ${D4_TEXT}</div>` : is4wd(t, c) === 'variant' ? `<div class="d4note">${svg(ICON.warn, 2.1)} ${D4V_TEXT}</div>` : ''}
         </div>
         ${srcLine(c, 'drive')}
         <div class="sl"><b>권장 공기압</b><span>${esc(t.label)} · 냉간 psi</span></div>
@@ -1125,13 +1138,13 @@
   function b12Tag(c) {
     const b = b12Of(c);
     if (!b || !B12_TAG[b.kind]) return '';
-    return `<span class="b12tag ${esc(b.kind)}">${b.kind === 'reset' ? svg(ICON.bolt, 2.6) : ''}${esc(B12_TAG[b.kind])}</span>`;
+    return `<span class="b12tag ${esc(b.kind)}">${b.kind === 'reset' ? svg(ICON.bolt, 2.6) : ''}${esc(b.tag || B12_TAG[b.kind])}</span>`;
   }
   const shortLoc = s => String(s || '').split('(')[0].split('—')[0].trim();
 
   function b12Hero(kind, b, o) {
     o = o || {};
-    const label = o.label || B12_LABEL[kind] || kind;
+    const label = o.label || (b && b.label) || B12_LABEL[kind] || kind;   // b.label·b.tag: 차종별 문구 덮어쓰기(예: 설명서에 리셋 안내 없음)
     let sub = o.sub || '';
     if (!o.sub) {
       if (kind === 'reset') sub = shortLoc(b && b.reset_loc) || '리셋 버튼 위치는 실차 확인';

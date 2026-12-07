@@ -95,10 +95,22 @@ function checkCar(c) {
   if (!(c.trims || []).length) add('FAIL', 'drive-code', '트림이 없습니다');
   if (drive.misusedField.length) add('FAIL', 'drive-field-evidence', `구동 근거에 현장 노하우(${drive.misusedField.map(e => e.type).join(',')}) 사용 — 공식 근거만 인정`);
   if (drive.broken.length) add('FAIL', 'drive-broken-evidence', `구동 근거 ${drive.broken.length}건이 형식 미비(type/url/loc/quote/value)`);
+  const driveVals = new Set((c.trims || []).map(t => String(t.d)));
+  // 트림별 구동이 다른 차종(예: 2WD FF + 4WD) — 근거값 집합이 트림 구동 집합과 정확히 같으면 '트림별 확정'으로 본다
+  if (drive.state === 'conflict' && drive.values.length === driveVals.size && drive.values.every(v => driveVals.has(v))) {
+    drive.state = 'confirmed';
+    drive.multi = true;
+  }
   if (drive.state === 'conflict') add('HOLD', 'drive-conflict', `구동 근거 값 충돌: ${drive.values.join(' vs ')}`);
   if (drive.state === 'unverified') add('HOLD', 'drive-no-evidence', '구동 공식 근거 없음 — 확인 필요');
-  const driveVals = new Set((c.trims || []).map(t => String(t.d)));
-  if (drive.state === 'confirmed' && [...driveVals].some(d => d !== drive.values[0])) {
+  // drivetrains(차종 전체 구동 사양) 필드 — 화이트리스트 + 트림 구동을 모두 포함해야 한다
+  if (c.drivetrains !== undefined) {
+    const dt = Array.isArray(c.drivetrains) ? c.drivetrains.map(String) : [];
+    if (!dt.length) add('FAIL', 'drivetrains-shape', 'drivetrains 는 구동 코드 배열이어야 합니다');
+    dt.filter(d => !DRIVE_OK.includes(d)).forEach(d => add('FAIL', 'drivetrains-code', `drivetrains 에 알 수 없는 구동 코드: ${d}`));
+    [...driveVals].filter(d => !dt.includes(d)).forEach(d => add('FAIL', 'drivetrains-missing', `트림 구동 ${d} 가 drivetrains 에 없음`));
+  }
+  if (drive.state === 'confirmed' && !drive.multi && [...driveVals].some(d => d !== drive.values[0])) {
     add('FAIL', 'drive-mismatch', `트림 구동 표기(${[...driveVals].join('/')})와 근거값(${drive.values[0]}) 불일치`);
   }
 
