@@ -2445,12 +2445,12 @@ window.CARS = [
   psi:null,
   psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
   door:[
-    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.'},
+    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.'},
     {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
     {t:'커버는 전용 홈 방향으로', d:'무리하게 힘을 주면 도장 흠집·커버 분실. 결빙은 손바닥으로 두드려 녹임.', warn:true}
   ],
   jump:[
-    {t:'점프 (+)·(-) 연결', d:'점프 케이블을 이용하여 모터룸 점프 스타트 단자에연결하십시오.'},
+    {t:'점프 (+)·(-) 연결', d:'점프 케이블을 이용하여 모터룸 점프 스타트 단자에 연결하십시오.'},
     {t:'(-)는 차체 접지', d:'방전 차량의 (-) 단자를 직접 연결하지 말고 도장·코팅 없는 차체 금속에 접지.'},
     {t:'하이브리드·전기로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
   ],
@@ -2468,16 +2468,16 @@ window.CARS = [
       { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2EV/2024/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-46)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다', value:'FF' }
     ],
     jump:[
-      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2EV/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-11)', quote:'점프 케이블을 이용하여 모터룸 점프 스타트 단자에연결하십시오.', value:'12V 점프' }
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2EV/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-11)', quote:'점프 케이블을 이용하여 모터룸 점프 스타트 단자에 연결하십시오.', value:'12V 점프' }
     ],
     door:[
-      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2EV/2024/ko_KR', loc:'편의 장치 > 비상 키 (5-11)', quote:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.', value:'비상키' }
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2EV/2024/ko_KR', loc:'편의 장치 > 비상 키 (5-11)', quote:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.', value:'비상키' }
     ],
     hook:[
       { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2EV/2024/ko_KR', loc:'비상시 응급조치 > 탈부착 견인 후크 (8-18)', quote:'범퍼의 홀 커버를 눌러 홀 커버를 분리하십시오.', value:'구난고리' }
     ],
     b12v:[
-      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2EV/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-11)', quote:'점프 케이블을 이용하여 모터룸 점프 스타트 단자에연결하십시오.', value:'jump_only' }
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/SX2EV/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-11)', quote:'점프 케이블을 이용하여 모터룸 점프 스타트 단자에 연결하십시오.', value:'jump_only' }
     ]
   }
 },
@@ -2534,12 +2534,12 @@ window.CARS = [
   psi:null,
   psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
   door:[
-    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.'},
+    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.'},
     {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
     {t:'커버는 전용 홈 방향으로', d:'무리하게 힘을 주면 도장 흠집·커버 분실. 결빙은 손바닥으로 두드려 녹임.', warn:true}
   ],
   jump:[
-    {t:'점프 (+)·(-) 연결', d:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에연결하십시오.'},
+    {t:'점프 (+)·(-) 연결', d:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에 연결하십시오.'},
     {t:'(-)는 차체 접지', d:'방전 차량의 (-) 단자를 직접 연결하지 말고 도장·코팅 없는 차체 금속에 접지.'},
     {t:'점프 후 바로 시동 끄지 말 것', d:'시동이 걸린 뒤 한동안 시동을 끄지 말고 배터리를 충전하십시오.', warn:true}
   ],
@@ -2557,10 +2557,10 @@ window.CARS = [
       { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8/2024/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-55)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다', value:'FF' }
     ],
     jump:[
-      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-11)', quote:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에연결하십시오.', value:'12V 점프' }
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-11)', quote:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에 연결하십시오.', value:'12V 점프' }
     ],
     door:[
-      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8/2024/ko_KR', loc:'편의 장치 > 비상 키 (5-10)', quote:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.', value:'비상키' }
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8/2024/ko_KR', loc:'편의 장치 > 비상 키 (5-10)', quote:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.', value:'비상키' }
     ],
     hook:[
       { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/DN8/2024/ko_KR', loc:'비상시 응급조치 > 탈부착 견인 후크 (8-18)', quote:'범퍼의 홀 커버를 눌러 홀 커버를 분리하십시오.', value:'구난고리' }
@@ -2620,12 +2620,12 @@ window.CARS = [
   psi:null,
   psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
   door:[
-    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.'},
+    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.'},
     {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
     {t:'커버는 전용 홈 방향으로', d:'무리하게 힘을 주면 도장 흠집·커버 분실. 결빙은 손바닥으로 두드려 녹임.', warn:true}
   ],
   jump:[
-    {t:'점프 (+)·(-) 연결', d:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에연결하십시오.'},
+    {t:'점프 (+)·(-) 연결', d:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에 연결하십시오.'},
     {t:'(-)는 차체 접지', d:'방전 차량의 (-) 단자를 직접 연결하지 말고 도장·코팅 없는 차체 금속에 접지.'},
     {t:'하이브리드·전기로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
   ],
@@ -2643,16 +2643,16 @@ window.CARS = [
       { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/US4HEV/2024/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-45)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다', value:'FF' }
     ],
     jump:[
-      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/US4HEV/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-13)', quote:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에연결하십시오.', value:'12V 점프' }
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/US4HEV/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-13)', quote:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에 연결하십시오.', value:'12V 점프' }
     ],
     door:[
-      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/US4HEV/2024/ko_KR', loc:'편의 장치 > 비상 키 (5-11)', quote:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.', value:'비상키' }
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/US4HEV/2024/ko_KR', loc:'편의 장치 > 비상 키 (5-11)', quote:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.', value:'비상키' }
     ],
     hook:[
       { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/US4HEV/2024/ko_KR', loc:'비상시 응급조치 > 탈부착 견인 후크 (8-21)', quote:'범퍼의 홀 커버를 눌러 홀 커버를 분리하십시오.', value:'구난고리' }
     ],
     b12v:[
-      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/US4HEV/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-13)', quote:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에연결하십시오.', value:'reset' }
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/US4HEV/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-13)', quote:'점프 케이블을 이용하여 엔진룸 점프 스타트 단자에 연결하십시오.', value:'reset' }
     ]
   }
 },
@@ -2666,19 +2666,19 @@ window.CARS = [
   psi:null,
   psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
   door:[
-    {t:'비상 키로 열기', d:'비상 키(폴딩 키)를 사용하여 도어를여닫으십시오.'},
+    {t:'비상 키로 열기', d:'비상 키(폴딩 키)를 사용하여 도어를 여닫으십시오.'},
     {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
     {t:'커버는 전용 홈 방향으로', d:'무리하게 힘을 주면 도장 흠집·커버 분실. 결빙은 손바닥으로 두드려 녹임.', warn:true}
   ],
   jump:[
-    {t:'점프 (+)·(-) 연결', d:'방전 배터리의 양극 (+) (1)과 보조 배터리의양극 (+) (2)을 점프 케이블로 연결하십시오.'},
+    {t:'점프 (+)·(-) 연결', d:'방전 배터리의 양극 (+) (1)과 보조 배터리의 양극 (+) (2)을 점프 케이블로 연결하십시오.'},
     {t:'(-)는 차체 접지', d:'방전 차량의 (-) 단자를 직접 연결하지 말고 도장·코팅 없는 차체 금속에 접지.'},
     {t:'점프 후 바로 시동 끄지 말 것', d:'시동이 걸린 뒤 한동안 시동을 끄지 말고 배터리를 충전하십시오.', warn:true}
   ],
   tow:[
     {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'4바퀴를 모두 실으면 구동방식과 무관하게 가장 안전합니다.'},
     {t:'2륜 견인이면 앞바퀴를 들어 올림', tag:'견인', d:'구동륜인 앞바퀴를 리프트에 올려 타이어 구속. 뒤바퀴에는 돌리를 받쳐 4륜을 띄웁니다.'},
-    {t:'앞바퀴를 지면에 두고 끌지 말 것', tag:'견인', d:'구동되는 바퀴인 앞바퀴를 들어올려 타이어 구속방식으로 견인할 수도 있습니다.', warn:true},
+    {t:'앞바퀴를 지면에 두고 끌지 말 것', tag:'견인', d:'구동되는 바퀴인 앞바퀴를 들어 올려 타이어 구속방식으로 견인할 수도 있습니다.', warn:true},
   ],
   hook:{store:'화물칸 공구 박스(견인 후크)', front:'범퍼의 홀 커버 위쪽을 눌러 분리하십시오.',
         rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
@@ -2686,13 +2686,13 @@ window.CARS = [
   sources:['기아 셀토스(SP2) 취급설명서 — 견인·비상키·점프·구난고리', '출처 PDF: https://ownersmanual.kia.com/full_pdf/SP2/2025/ko_KR'],
   evidence:{
     drive:[
-      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP2/2025/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-6)', quote:'구동되는 바퀴인 앞바퀴를 들어올려 타이어 구속방식으로 견인할 수도 있습니다.', value:'FF' }
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP2/2025/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-6)', quote:'구동되는 바퀴인 앞바퀴를 들어 올려 타이어 구속방식으로 견인할 수도 있습니다.', value:'FF' }
     ],
     jump:[
-      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP2/2025/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-6)', quote:'방전 배터리의 양극 (+) (1)과 보조 배터리의양극 (+) (2)을 점프 케이블로 연결하십시오.', value:'12V 점프' }
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP2/2025/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-6)', quote:'방전 배터리의 양극 (+) (1)과 보조 배터리의 양극 (+) (2)을 점프 케이블로 연결하십시오.', value:'12V 점프' }
     ],
     door:[
-      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP2/2025/ko_KR', loc:'편의 장치 > 비상 키 (3-8)', quote:'비상 키(폴딩 키)를 사용하여 도어를여닫으십시오.', value:'비상키' }
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP2/2025/ko_KR', loc:'편의 장치 > 비상 키 (3-8)', quote:'비상 키(폴딩 키)를 사용하여 도어를 여닫으십시오.', value:'비상키' }
     ],
     hook:[
       { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP2/2025/ko_KR', loc:'비상시 응급조치 > 탈부착 견인 후크 (6-18)', quote:'범퍼의 홀 커버 위쪽을 눌러 분리하십시오.', value:'구난고리' }
@@ -2752,7 +2752,7 @@ window.CARS = [
   psi:null,
   psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
   door:[
-    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.'},
+    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.'},
     {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
     {t:'커버는 전용 홈 방향으로', d:'무리하게 힘을 주면 도장 흠집·커버 분실. 결빙은 손바닥으로 두드려 녹임.', warn:true}
   ],
@@ -2772,13 +2772,13 @@ window.CARS = [
   sources:['제네시스 G80(RG3) 취급설명서 — 견인·비상키·점프·구난고리', '출처 PDF: https://ownersmanual.genesis.com/full_pdf/RG3/2026/ko_KR'],
   evidence:{
     drive:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3/2026/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-47)', quote:'이 차량은 뒷바퀴가 구동되는 후륜 구동차량입니다', value:'FR' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3/2026/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-47)', quote:'이 차량은 뒷바퀴가 구동되는 후륜 구동 차량입니다', value:'FR' }
     ],
     jump:[
       { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3/2026/ko_KR', loc:'비상시 응급조치 > 비상 시동 (8-5)', quote:'점프 케이블을 연결하십시오.', value:'12V 점프' }
     ],
     door:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3/2026/ko_KR', loc:'편의 장치 > 비상 키 (5-9)', quote:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.', value:'비상키' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3/2026/ko_KR', loc:'편의 장치 > 비상 키 (5-9)', quote:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.', value:'비상키' }
     ],
     hook:[
       { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3/2026/ko_KR', loc:'비상시 응급조치 > 탈부착 견인 후크 (8-19)', quote:'범퍼의 홀 커버를 눌러 홀 커버를 분리하십시오.', value:'구난고리' }
@@ -2795,7 +2795,7 @@ window.CARS = [
   psi:null,
   psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
   door:[
-    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.'},
+    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.'},
     {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
     {t:'커버는 전용 홈 방향으로', d:'무리하게 힘을 주면 도장 흠집·커버 분실. 결빙은 손바닥으로 두드려 녹임.', warn:true}
   ],
@@ -2815,13 +2815,13 @@ window.CARS = [
   sources:['제네시스 G90(RS4) 취급설명서 — 견인·비상키·점프·구난고리', '출처 PDF: https://ownersmanual.genesis.com/full_pdf/RS4/2024/ko_KR'],
   evidence:{
     drive:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RS4/2024/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-60)', quote:'이 차량은 뒷바퀴가 구동되는 후륜 구동차량입니다', value:'FR' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RS4/2024/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-60)', quote:'이 차량은 뒷바퀴가 구동되는 후륜 구동 차량입니다', value:'FR' }
     ],
     jump:[
       { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RS4/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (8-5)', quote:'점프 케이블을 연결하십시오.', value:'12V 점프' }
     ],
     door:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RS4/2024/ko_KR', loc:'편의 장치 > 비상 키 (5-10)', quote:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.', value:'비상키' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RS4/2024/ko_KR', loc:'편의 장치 > 비상 키 (5-10)', quote:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.', value:'비상키' }
     ],
     hook:[
       { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RS4/2024/ko_KR', loc:'비상시 응급조치 > 탈부착 견인 후크 (8-19)', quote:'범퍼의 홀 커버를 눌러 홀 커버를 분리하십시오.', value:'구난고리' }
@@ -2935,7 +2935,7 @@ window.CARS = [
     {t:'커버는 전용 홈 방향으로', d:'무리하게 힘을 주면 도장 흠집·커버 분실. 결빙은 손바닥으로 두드려 녹임.', warn:true}
   ],
   jump:[
-    {t:'점프 (+)·(-) 연결', d:'점프 케이블로 연결해야 하는경우, 음극(-) 단자끼리 직접 연결하지 말고 방전된 배터리와 멀리 떨어진 차체의견고한 금속부에 점프 케이블을 연결하십시오.'},
+    {t:'점프 (+)·(-) 연결', d:'점프 케이블로 연결해야 하는 경우, 음극(-) 단자끼리 직접 연결하지 말고 방전된 배터리와 멀리 떨어진 차체의 견고한 금속부에 점프 케이블을 연결하십시오.'},
     {t:'(-)는 차체 접지', d:'방전 차량의 (-) 단자를 직접 연결하지 말고 도장·코팅 없는 차체 금속에 접지.'},
     {t:'하이브리드·전기로 남의 차 점프 금지', d:'하이브리드 12V(리튬)가 손상될 수 있습니다. 남의 차를 살릴 때는 일반 차로 하십시오.', warn:true}
   ],
@@ -2950,10 +2950,10 @@ window.CARS = [
   sources:['제네시스 일렉트리파이드 G80(RG3EV) 취급설명서 — 견인·비상키·점프·구난고리', '출처 PDF: https://ownersmanual.genesis.com/full_pdf/RG3EV/2025/ko_KR'],
   evidence:{
     drive:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3EV/2025/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-47)', quote:'이 차량은 뒷바퀴가 구동되는 후륜 구동차량입니다', value:'FR' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3EV/2025/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-47)', quote:'이 차량은 뒷바퀴가 구동되는 후륜 구동 차량입니다', value:'FR' }
     ],
     jump:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3EV/2025/ko_KR', loc:'비상시 응급조치 > 비상 시동 (8-4)', quote:'점프 케이블로 연결해야 하는경우, 음극(-) 단자끼리 직접 연결하지 말고 방전된 배터리와 멀리 떨어진 차체의견고한 금속부에 점프 케이블을 연결하십시오.', value:'12V 점프' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3EV/2025/ko_KR', loc:'비상시 응급조치 > 비상 시동 (8-4)', quote:'점프 케이블로 연결해야 하는 경우, 음극(-) 단자끼리 직접 연결하지 말고 방전된 배터리와 멀리 떨어진 차체의 견고한 금속부에 점프 케이블을 연결하십시오.', value:'12V 점프' }
     ],
     door:[
       { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3EV/2025/ko_KR', loc:'편의 장치 > 비상 키 (5-10)', quote:'비상 키를 사용해 도어를 잠그거나 잠금을 해제하십시오.', value:'비상키' }
@@ -2962,7 +2962,7 @@ window.CARS = [
 
     ],
     b12v:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3EV/2025/ko_KR', loc:'비상시 응급조치 > 비상 시동 (8-4)', quote:'점프 케이블로 연결해야 하는경우, 음극(-) 단자끼리 직접 연결하지 말고 방전된 배터리와 멀리 떨어진 차체의견고한 금속부에 점프 케이블을 연결하십시오.', value:'jump_only' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/RG3EV/2025/ko_KR', loc:'비상시 응급조치 > 비상 시동 (8-4)', quote:'점프 케이블로 연결해야 하는 경우, 음극(-) 단자끼리 직접 연결하지 말고 방전된 배터리와 멀리 떨어진 차체의 견고한 금속부에 점프 케이블을 연결하십시오.', value:'jump_only' }
     ]
   }
 },
@@ -2976,7 +2976,7 @@ window.CARS = [
   psi:null,
   psiNote:'설명서 미기재 — B필러 라벨/실차 확인',
   door:[
-    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.'},
+    {t:'비상 키로 열기', d:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.'},
     {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
     {t:'커버는 전용 홈 방향으로', d:'무리하게 힘을 주면 도장 흠집·커버 분실. 결빙은 손바닥으로 두드려 녹임.', warn:true}
   ],
@@ -2996,13 +2996,13 @@ window.CARS = [
   sources:['제네시스 G70(IK) 취급설명서 — 견인·비상키·점프·구난고리', '출처 PDF: https://ownersmanual.genesis.com/full_pdf/IK/2024/ko_KR'],
   evidence:{
     drive:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/IK/2024/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-51)', quote:'본 차량은 뒷바퀴가 구동되는 후륜 구동차량입니다', value:'FR' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/IK/2024/ko_KR', loc:'타이어 및 휠 > 타이어 체인 (6-51)', quote:'본 차량은 뒷바퀴가 구동되는 후륜 구동 차량입니다', value:'FR' }
     ],
     jump:[
       { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/IK/2024/ko_KR', loc:'비상시 응급조치 > 비상 시동 (6-11)', quote:'점프케이블을 이용하여 엔진룸 점프 스타트 단자에 연결하십시오.', value:'12V 점프' }
     ],
     door:[
-      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/IK/2024/ko_KR', loc:'편의 장치 > 비상 키 (p.135)', quote:'비상 키를 사용하여 도어를잠금/잠금 해제하십시오.', value:'비상키' }
+      { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/IK/2024/ko_KR', loc:'편의 장치 > 비상 키 (p.135)', quote:'비상 키를 사용하여 도어를 잠금/잠금 해제하십시오.', value:'비상키' }
     ],
     hook:[
       { type:'owner_manual', url:'https://ownersmanual.genesis.com/full_pdf/IK/2024/ko_KR', loc:'비상시 응급조치 > 탈부착 견인 후크 (8-19)', quote:'범퍼의 홀 커버 아래쪽을 눌러 분리하십시오.', value:'구난고리' }
@@ -3203,7 +3203,7 @@ window.CARS = [
   tow:[
     {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'4바퀴를 모두 실으면 구동방식과 무관하게 가장 안전합니다.'},
     {t:'2륜 견인이면 앞바퀴를 들어 올림', tag:'견인', d:'구동륜인 앞바퀴를 리프트에 올려 타이어 구속. 뒤바퀴에는 돌리를 받쳐 4륜을 띄웁니다.'},
-    {t:'앞바퀴를 지면에 두고 끌지 말 것', tag:'견인', d:'구동되는 앞바퀴를 땅에 대고 차량 뒷부분을 들어올려 견인하면 변속기에 심각한 손상이 발생합니다.', warn:true},
+    {t:'앞바퀴를 지면에 두고 끌지 말 것', tag:'견인', d:'구동되는 앞바퀴를 땅에 대고 차량 뒷부분을 들어 올려 견인하면 변속기에 심각한 손상이 발생합니다.', warn:true},
   ],
   hook:{store:'트렁크 공구함(견인 후크)', front:'범퍼의 홀 커버 위쪽을 눌러 분리하십시오.',
         rear:'범퍼 홀 커버 탈거 → 오른쪽으로 끝까지 조임.', thread:'오른쪽(시계방향)으로 끝까지 조임.'},
