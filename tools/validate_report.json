@@ -1,28 +1,35 @@
 {
-  "generatedAt": "2026-12-06T09:55:04.900Z",
+  "generatedAt": "2026-12-07T06:21:54.182Z",
   "source": "data.js",
   "rule": "공식 근거(취급설명서>ERG·정비지침서>공식 카탈로그)만 구동·공기압·점프·고리·비상키 확정. field/community는 문열기 노하우 전용.",
   "totals": {
-    "cars": 66,
-    "PASS": 33,
-    "HOLD": 33,
+    "cars": 87,
+    "PASS": 49,
+    "HOLD": 38,
     "FAIL": 0,
     "b12v": {
-      "missing": 54,
-      "reset": 9,
-      "jump_only": 2,
-      "unknown": 1
+      "missing": 69,
+      "reset": 10,
+      "jump_only": 6,
+      "unknown": 2
     }
   },
   "gate": {
     "publishable": [
       "sportage",
       "sportagehev",
+      "g80",
+      "gv60",
+      "gv70",
       "santafe",
       "santafehev",
       "konasx2hev",
       "palisade",
+      "palisadehev",
+      "seltos",
       "sorentohev",
+      "eg80",
+      "evgv70",
       "grandeur",
       "grandeurhev2",
       "avante",
@@ -35,22 +42,36 @@
       "k5",
       "k8",
       "k8hev",
+      "g70",
+      "g90",
       "staria",
+      "stariahev",
+      "sonataedge",
       "sonatahev",
       "avantehev",
+      "avanten",
       "ioniq6",
       "kona",
+      "konaev",
       "porter2",
       "k5hev",
+      "venue",
       "sonata2020",
       "konahev",
       "grandeurhev",
+      "stinger",
       "k7premier",
+      "nexo",
+      "morning",
+      "k9",
+      "grandeurig",
       "sonatalf",
       "k3",
+      "avanteAD",
       "grandeurhg",
       "k5tf",
-      "avanteMD"
+      "avanteMD",
+      "sportageR"
     ],
     "legacyWithoutEvidence": [
       "ev3",
@@ -592,6 +613,138 @@
       }
     },
     {
+      "id": "g80",
+      "name": "제네시스 G80",
+      "status": "공식",
+      "drive": "FR",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "gv60",
+      "name": "제네시스 GV60",
+      "status": "공식",
+      "drive": "FR",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "jump_only",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "gv70",
+      "name": "제네시스 GV70",
+      "status": "공식",
+      "drive": "FR",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "santafe",
       "name": "현대 싼타페",
       "status": "공식",
@@ -720,6 +873,90 @@
     {
       "id": "palisade",
       "name": "현대 팰리세이드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "palisadehev",
+      "name": "현대 팰리세이드 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "unknown",
+          "state": "unverified"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "seltos",
+      "name": "기아 셀토스",
       "status": "공식",
       "drive": "FF",
       "level": "PASS",
@@ -929,6 +1166,102 @@
         "door": {
           "state": "unverified",
           "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "eg80",
+      "name": "제네시스 일렉트리파이드 G80",
+      "status": "공식",
+      "drive": "FR",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "jump_only",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "evgv70",
+      "name": "제네시스 일렉트리파이드 GV70",
+      "status": "공식",
+      "drive": "FR",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "hook-no-evidence",
+          "msg": "구난고리 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "jump_only",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "unverified",
+          "official": 0
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
           "field": 0
         }
       }
@@ -1981,6 +2314,90 @@
       }
     },
     {
+      "id": "g70",
+      "name": "제네시스 G70",
+      "status": "공식",
+      "drive": "FR",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "g90",
+      "name": "제네시스 G90",
+      "status": "공식",
+      "drive": "FR",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "gv80",
       "name": "제네시스 GV80",
       "status": "공식",
@@ -2434,6 +2851,90 @@
       }
     },
     {
+      "id": "stariahev",
+      "name": "현대 스타리아 하이브리드",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "reset",
+          "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "sonataedge",
+      "name": "현대 쏘나타 디 엣지",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "sonatahev",
       "name": "현대 쏘나타 하이브리드",
       "status": "공식",
@@ -2505,6 +3006,48 @@
         "b12v": {
           "kind": "reset",
           "state": "confirmed"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "avanten",
+      "name": "현대 아반떼 N",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
         },
         "hook": {
           "state": "confirmed",
@@ -2731,6 +3274,48 @@
         "b12v": {
           "kind": "",
           "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "konaev",
+      "name": "현대 코나 일렉트릭",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "jump_only",
+          "state": "confirmed"
         },
         "hook": {
           "state": "confirmed",
@@ -3173,6 +3758,48 @@
       }
     },
     {
+      "id": "venue",
+      "name": "현대 베뉴",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "sonata2020",
       "name": "현대 쏘나타 (DN8)",
       "status": "공식",
@@ -3426,8 +4053,230 @@
       }
     },
     {
+      "id": "stinger",
+      "name": "기아 스팅어",
+      "status": "공식",
+      "drive": "FR",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
       "id": "k7premier",
       "name": "기아 K7 프리미어",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "nexo",
+      "name": "현대 넥쏘",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "morning",
+      "name": "기아 모닝",
+      "status": "공식",
+      "drive": "FF",
+      "level": "HOLD",
+      "checks": [
+        {
+          "level": "HOLD",
+          "code": "door-no-evidence",
+          "msg": "비상키/키홀 공식 근거 없음"
+        }
+      ],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "unverified",
+          "official": 0,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "k9",
+      "name": "기아 K9",
+      "status": "공식",
+      "drive": "FR",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FR"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "grandeurig",
+      "name": "현대 그랜저 IG",
       "status": "공식",
       "drive": "FF",
       "level": "PASS",
@@ -3512,6 +4361,48 @@
     {
       "id": "k3",
       "name": "기아 K3 (YD)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "avanteAD",
+      "name": "현대 아반떼 AD",
       "status": "공식",
       "drive": "FF",
       "level": "PASS",
@@ -3638,6 +4529,48 @@
     {
       "id": "avanteMD",
       "name": "현대 아반떼 (MD)",
+      "status": "공식",
+      "drive": "FF",
+      "level": "PASS",
+      "checks": [],
+      "publishable": true,
+      "legacy": false,
+      "sections": {
+        "drive": {
+          "state": "confirmed",
+          "values": [
+            "FF"
+          ],
+          "official": 1,
+          "field": 0
+        },
+        "psi": {
+          "state": "unverified",
+          "values": [],
+          "official": 0
+        },
+        "jump": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "b12v": {
+          "kind": "",
+          "state": "none"
+        },
+        "hook": {
+          "state": "confirmed",
+          "official": 1
+        },
+        "door": {
+          "state": "confirmed",
+          "official": 1,
+          "field": 0
+        }
+      }
+    },
+    {
+      "id": "sportageR",
+      "name": "기아 스포티지 R",
       "status": "공식",
       "drive": "FF",
       "level": "PASS",
