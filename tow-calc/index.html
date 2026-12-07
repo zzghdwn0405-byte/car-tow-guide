@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="stylesheet" href="calc.css">
+<link rel="stylesheet" href="../whatsnew.css">
 <script>
   /* 첫 화면 깜빡임 방지 — 저장된 테마(없으면 시스템 설정)를 먼저 적용 */
   try {
@@ -23,7 +24,7 @@
 </head>
 <body>
 <header class="top">
-  <h1>견인비 계산기 <small id="ver"></small></h1>
+  <h1>견인비 계산기 <button type="button" class="verbtn" id="ver" data-wn-open aria-label="업데이트 내역 보기"></button></h1>
   <button class="tbtn" id="resetBtn" aria-label="처음부터 다시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4h4"/></svg><span>초기화</span></button>
   <button class="tbtn sq" id="themeBtn" aria-label="밝게·어둡게 전환">
     <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/></svg>
@@ -93,7 +94,8 @@
     <div class="rlines" id="lines"></div>
     <div class="rnotes" id="notes"></div>
     <div class="ract">
-      <button type="button" class="btn" id="copyBtn">내역 복사</button>
+      <button type="button" class="btn wide" id="docBtn">표준계산서 만들기<small>스캔본(이미지)·PDF 보내기 · 인쇄</small></button>
+      <button type="button" class="btn ghost" id="copyBtn">내역 복사</button>
       <button type="button" class="btn ghost" id="shareBtn">공유</button>
     </div>
     <details class="basis">
@@ -113,7 +115,10 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="../whatsnew.js"></script>
+<script src="changelog.js"></script>
 <script src="fee.js"></script>
 <script src="app.js"></script>
+<script src="print.js"></script>
 </body>
 </html>

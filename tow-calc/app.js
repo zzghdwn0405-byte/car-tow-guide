@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const F = window.TowFee;
-  const APP_VERSION = 'v2';   // sw.js 캐시 이름(tow-calc-vN)과 항상 같이 올린다
+  const APP_VERSION = 'v3';   // sw.js 캐시 이름(tow-calc-vN)과 항상 같이 올린다
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const won = F.won;
@@ -257,13 +257,13 @@
     clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1800);
   }
 
+  window.TowApp = { result: () => F.calc(inputForCalc()), state: S, km: kmNum, toast };
+
   /* ── 시작 ── */
   buildTiers(); buildChips(); buildLists(); bind(); update();
   (function showVersion() {
     $('#ver').textContent = APP_VERSION;
-    let prev = null;
-    try { prev = localStorage.getItem('tc.ver'); localStorage.setItem('tc.ver', APP_VERSION); } catch (e) {}
-    if (prev && prev !== APP_VERSION) toast('업데이트됨 · ' + prev + ' → ' + APP_VERSION);
+    if (window.WhatsNew && window.APP_CHANGELOG) WhatsNew.init({ list: window.APP_CHANGELOG, version: APP_VERSION, key: 'tc.ver' });
   })();
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

@@ -4,7 +4,7 @@
   'use strict';
 
   const CARS = window.CARS || [];
-  const APP_VERSION = 'v30';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
+  const APP_VERSION = 'v31';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
   const LS = { theme: 'ctg.theme', last: 'ctg.last', trims: 'ctg.trims', memo: 'ctg.memo.' };
   const BRAND_LABEL = { 'KG모빌리티': 'KG모빌리티(쌍용)' };
   const BRAND_ORDER = ['현대', '기아', '제네시스', 'KG모빌리티', '테슬라', 'BMW', '벤츠', '아우디', '폭스바겐', '볼보', '렉서스', '포르쉐', '지프'];
@@ -991,7 +991,7 @@
     const recent = CARS.find(c => c.id === saved.carId);
     return `
       <div class="homehead">
-        <div class="eyebrow"><span class="dot"></span>전 차종 ${FAMS.length}종 · 앱 ${APP_VERSION}</div>
+        <div class="eyebrow"><span class="dot"></span>전 차종 ${FAMS.length}종 · 앱 ${APP_VERSION}<button type="button" class="verbtn" data-wn-open>업데이트 내역</button></div>
         <h2>제조사별 차종</h2>
         <p>신차 출고 때 받는 제조사 취급설명서에서 현장 필수 항목만 남겼습니다. 구동·견인·12V 점프·문열기·구난고리·공기압을 한 화면에서 봅니다.</p>
       </div>
@@ -1567,9 +1567,7 @@
   /* 버전 표시 — 로고 아래에 항상 보이고, 새 버전으로 바뀐 첫 실행에는 알림을 띄운다 */
   (function showVersion() {
     document.querySelectorAll('.top span').forEach(sp => { if (/CAR TOW GUIDE/.test(sp.textContent)) sp.textContent = 'CAR TOW GUIDE · ' + APP_VERSION; });
-    let prev = null;
-    try { prev = localStorage.getItem('ctg.ver'); localStorage.setItem('ctg.ver', APP_VERSION); } catch (e) {}
-    if (prev && prev !== APP_VERSION) toast('업데이트됨 · ' + prev + ' → ' + APP_VERSION);
+    if (window.WhatsNew && window.APP_CHANGELOG) WhatsNew.init({ list: window.APP_CHANGELOG, version: APP_VERSION, key: 'ctg.ver' });
   })();
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

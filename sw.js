@@ -1,11 +1,14 @@
 /* 카투가이드 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'car-tow-guide-v30';
+const CACHE = 'car-tow-guide-v31';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './data.js',
+  './changelog.js',
+  './whatsnew.js',
+  './whatsnew.css',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
