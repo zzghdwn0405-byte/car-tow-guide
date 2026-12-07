@@ -76,6 +76,7 @@ body {
 }
 
 img, svg { max-width: 100%; }
+[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 
@@ -457,11 +458,42 @@ fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
   line-height: 1.35;
 }
 .choice input { flex: none; width: 19px; height: 19px; accent-color: var(--accent); margin: 0; }
+
+/* 체크박스·라디오를 직접 그린다 — 다크/라이트 모두 같은 모양으로 보이게 */
+.choice input[type="checkbox"],
+.choice input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.choice input[type="radio"] { border-radius: 50%; }
+.choice input[type="checkbox"]:checked,
+.choice input[type="radio"]:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.choice input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171204' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6'/%3E%3C/svg%3E");
+  background-size: 14px 14px;
+}
+.choice input[type="radio"]:checked {
+  background-image: radial-gradient(circle, var(--accent-ink) 0 4px, transparent 4.5px);
+}
 .choice:has(input:checked) {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, var(--bg-soft));
 }
-.choice small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.choice small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+.choice > span { min-width: 0; }
 
 input[type="range"] { width: 100%; accent-color: var(--accent); }
 
