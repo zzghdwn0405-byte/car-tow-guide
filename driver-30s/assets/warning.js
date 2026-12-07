@@ -75,6 +75,7 @@ function openSheet(id) {
     <p>${escapeHtml(it.meaning)}</p>
     <h3>지금 할 일</h3>
     <ul>${it.actions.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul>
+    ${it.highway ? `<div class="callout danger"><p>${escapeHtml(it.highway)}</p></div>` : ""}
     ${it.note ? `<div class="callout"><b>알아 둘 것</b><p>${escapeHtml(it.note)}</p></div>` : ""}
     <div class="kv">
       <div class="row"><span>색 구분</span><span>${COLOR_LABEL[it.color] || it.color} · ${escapeHtml(it.basis || "제작사 표시")}</span></div>

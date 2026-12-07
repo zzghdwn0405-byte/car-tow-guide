@@ -1,4 +1,4 @@
-// 계기판 그림문자 — 경고등 30종의 픽토그램과 화면용 아이콘.
+// 계기판 그림문자 — 경고등 32종의 픽토그램과 화면용 아이콘.
 // 모두 선(stroke=currentColor)으로 그려 색 필터를 그대로 따라간다.
 
 const P = {
@@ -30,6 +30,9 @@ const P = {
 
   eps: '<circle cx="24" cy="27" r="13"/><circle cx="24" cy="27" r="4.5"/><path d="M24 31.5V40"/><path d="M11.5 24h8"/><path d="M28.5 24h8"/><path d="M36.5 7v6"/><circle cx="36.5" cy="17" r="1.7" fill="currentColor" stroke="none"/>',
 
+  // 하이브리드·EV 시스템 — 차체 위 느낌표
+  hev: '<path d="M10 26l3.5-7h21l3.5 7v8H10z"/><circle cx="17" cy="35.5" r="3"/><circle cx="31" cy="35.5" r="3"/><path d="M24 21v5"/><circle cx="24" cy="29.5" r="1.6" fill="currentColor" stroke="none"/>',
+
   // ── 황색 계열 ─────────────────────────────────────────────
   engine:
     '<rect x="12" y="23" width="24" height="12" rx="2.5"/><path d="M18 23v-5h7v5"/><path d="M36 27h5v6h-5"/><path d="M12 30H7v5h5"/><path d="M20 29h8"/>',
@@ -55,6 +58,10 @@ const P = {
   glow: '<path d="M17 8h14v9H17z"/><path d="M21 17v7M27 17v7"/><path d="M16 36c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
 
   at: '<circle cx="21" cy="26" r="8"/><path d="M21 11.5v5M21 35.5v5M6.5 26h5M30.5 26h5M10.5 15.5l3.5 3.5M28 32l3.5 3.5M31.5 15.5L28 19M14 32l-3.5 3.5" stroke-width="3.6"/><circle cx="21" cy="26" r="3"/><path d="M38 8v7"/><circle cx="38" cy="19" r="1.8" fill="currentColor" stroke="none"/>',
+
+  // 디젤 연료필터 수분 — 필터와 물방울
+  water:
+    '<path d="M10 12h16v17a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M10 20h16"/><path d="M34 19c2 2.6 3 4 3 5.2a3 3 0 1 1-6 0c0-1.2 1-2.6 3-5.2z"/><path d="M34 32c2 2.6 3 4 3 5.2a3 3 0 1 1-6 0c0-1.2 1-2.6 3-5.2z"/>',
 
   washer:
     '<path d="M9 36a15 15 0 0 1 30 0"/><path d="M7 36h34"/><path d="M20 36l7-12"/><path d="M30 14v5M36 19v3M24 11v4"/>',

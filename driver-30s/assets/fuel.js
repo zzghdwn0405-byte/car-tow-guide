@@ -84,6 +84,7 @@ function compute() {
       </div>
     </div>
     <p class="note">${escapeHtml(currentGrade().name)} ${won(pp)}원/L · ${km}km ${trip === 2 ? "× 2" : ""} ÷ ${eff}km/L 기준. 통행료와 주차비는 포함되지 않습니다.</p>
+    <p class="tiny">※ 1원 단위 반올림(Math.round) 기준이며, 주유소별 실시간 유가에 따라 차이가 있을 수 있습니다.</p>
   `;
 }
 
