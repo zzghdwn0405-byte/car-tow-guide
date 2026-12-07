@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /car-tow-guide/driver-30s/
+
+Sitemap: https://zzghdwn0405-byte.github.io/car-tow-guide/driver-30s/sitemap.xml
