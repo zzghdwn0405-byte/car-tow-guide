@@ -62,12 +62,12 @@ nav{position:static;padding:10px 24px}nav .row{max-width:none;margin:0}
 .shint{margin:0 0 10px}
 }
 </style></head><body><main id="app"></main>
-<script src="draft.js?v=18"></script>
+<script src="draft.js?v=19"></script>
 <script>
 const DRAFT=(window.BLOG_DRAFT||'').trim();
-const REL='r18';
+const REL='r19';
 const DVER=REL+':'+(t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+'_'+h})(DRAFT);
-const PRE={1:'imgs/01.jpg?v=17',2:'imgs/02.jpg?v=17',3:'imgs/03.jpg?v=17',4:'imgs/04.jpg?v=17'};
+const PRE={1:'imgs/01.jpg?v=19',2:'imgs/02.jpg?v=19',3:'imgs/03.jpg?v=19',4:'imgs/04.jpg?v=19'};
 const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
 태그: #연습 #해솔공원
 
@@ -84,13 +84,14 @@ const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MARK=/^\s*(?:[\[【(]\s*(?:📷\s*)?|📷\s*\[?\s*)사진\s*(\d+)\s*(?:번)?\s*(?:자리|위치|넣기)?\s*(?:[:：\-–|]\s*(.*?))?\s*[\]】)]?\s*$/;
 function parse(raw){
-  const r={title:'',tags:'',category:'',blocks:[],warn:[]};let buf=[];
+  const r={title:'',tags:'',category:'',topic:'',blocks:[],warn:[]};let buf=[];
   const flush=()=>{const t=buf.join('\n').replace(/\n{3,}/g,'\n\n').trim();if(t)r.blocks.push({k:'t',text:t});buf=[]};
   for(let line of raw.replace(/\r/g,'').split('\n')){
     line=line.replace(/\*\*|==|`/g,'');
     let m;
     if(!r.title&&(m=line.match(/^\s*(?:#+\s*)?제목\s*[:：]\s*(.+)$/))){r.title=m[1].trim();continue}
     if(m=line.match(/^\s*카테고리\s*[:：]\s*(.+)$/)){r.category=m[1].trim();continue}
+    if(m=line.match(/^\s*주제\s*[:：]\s*(.+)$/)){r.topic=m[1].trim();continue}
     if(m=line.match(/^\s*태그\s*[:：]\s*(.+)$/)){r.tags=m[1].trim();continue}
     if(m=line.match(MARK)){flush();r.blocks.push({k:'p',n:+m[1],desc:(m[2]||'').trim()});continue}
     if(/[\[【]\s*사진\s*\d/.test(line))r.warn.push('사진 표시가 글과 같은 줄에 있어요: '+line.trim().slice(0,30));
@@ -103,6 +104,9 @@ function parse(raw){
   else if(ns.some((n,i)=>n!==i+1))r.warn.push('사진 번호가 순서대로가 아니에요: '+ns.join(', '));
   return r;
 }
+const catBadge=d=>{const p=[];if(d.category)p.push('카테고리: '+esc(d.category));if(d.topic)p.push('주제: '+esc(d.topic));return p.length?`<p class="cat">📂 ${p.join(' · ')}</p>`:''};
+const josaRo=w=>{const c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'으로':'로'};
+const catChk=d=>{const p=[],v=[];if(d.category){p.push(`카테고리 '${esc(d.category)}'`);v.push(d.category)}if(d.topic){p.push(`주제 '${esc(d.topic)}'`);v.push(d.topic)}return p.length?`<p class="chkcat">📂 발행 화면에서 ${p.join(' · ')}${josaRo(v[v.length-1])} 맞췄는지 확인</p>`:''};
 const psig=d=>d.blocks.filter(b=>b.k==='p').map(b=>b.n+':'+b.desc).join('|');
 const sents=t=>t.split('\n').flatMap(l=>l.split(/(?<=[.!?…])\s+/)).map(x=>x.trim()).filter(Boolean);
 function steps(d,mode){
@@ -156,7 +160,7 @@ const pick=(n,label)=>`<label class="btn">${label}<input type="file" accept="ima
 const TABS=['원고 넣기','사진 맞추기','붙이는 방법'];
 function setup(d){
   const ph=d.blocks.filter(b=>b.k==='p'),has=!!S.raw.trim();
-  const cat=d.category?`<p class="cat">📂 카테고리: ${esc(d.category)}</p>`:'';
+  const cat=catBadge(d);
   const one=`<div class="sec ${S.tab===1?'on':''}" data-sec="1"><h1>1. 원고 넣기</h1>
   ${DRAFT?`<p class="chip">📄 원고·사진 ${ph.length}장이 미리 들어 있어요</p>`:''}
   <textarea id="raw" placeholder="원고 전체를 길게 눌러 붙여넣기">${esc(S.raw)}</textarea>
@@ -204,12 +208,12 @@ function topbar(x){
 function run(d){
   const s=steps(d,S.mode);S.step=Math.max(0,Math.min(S.step,s.length-1));const x=s[S.step];
   let h=`<div class="mob-only"><div class="bar"><i style="width:${(S.step+1)/s.length*100}%"></i></div><p class="sub">${S.step+1} / ${s.length} 단계</p></div>`;
-  if(S.step===0&&d.category)h+=`<p class="cat">📂 카테고리: ${esc(d.category)}</p>`;
+  if(S.step===0)h+=catBadge(d);
   if(x.k==='copy')h+=`<div class="mob-only"><h1>✍ ${x.label} 붙이기</h1><p><b>${x.where}</b></p><button class="go" data-a="copy">${copied?'✔ 복사됨 · 블로그에 붙이세요':'📋 '+x.label+' 복사'}</button></div><div class="card txt" id="txt">${esc(x.text)}</div>`;
   if(x.k==='photo')h+=`<div class="card ph"><div class="num">📷 사진 ${x.n}</div><p><b>${esc(x.desc)}</b></p>${P[x.n]?`<img class="big" src="${P[x.n]}" alt="사진 ${x.n}">`:`<p class="warn">아직 사진을 안 골랐어요.</p>`}${pick(x.n,P[x.n]?'사진 바꾸기':'사진 고르기')}</div>
    <p>${x.once?`<b>📷📷 사진${x.n} 자리 📷📷</b> 줄을 찾아 지우고, 그 자리에 이 사진을 넣어요.`:'붙인 글 맨 끝에서 줄을 바꾼 뒤, 블로그의 사진 버튼으로 이 사진을 넣어요.'}</p>
    ${x.prev?`<p><b>⬇ 이 문장 다음</b>에 넣어요</p><div class="quote">${esc(x.prev)}</div>`:'<p><b>본문 맨 처음</b>에 넣어요.</p>'}${x.next?`<p class="sub">사진 뒤에 이어지는 문장</p><div class="quote sub">${esc(x.next)}</div>`:'<p class="sub">이 사진 뒤에는 본문이 없어요.</p>'}`;
-  if(x.k==='end')h+=`<div class="mob-only"><h1>🎉 다 넣었어요</h1></div><div class="card"><p>발행 전에 확인해요</p><p>□ 사진 순서와 위치</p>${S.mode==='once'?'<p>□ 📷📷 표시 줄이 남아 있지 않은지</p>':''}<p>□ 제목과 태그</p>${d.category?`<p class="chkcat">📂 발행 화면에서 카테고리 '${esc(d.category)}'으로 바꿨는지 확인</p>`:''}<p>□ 확인했으면 직접 <b>발행</b></p></div>`;
+  if(x.k==='end')h+=`<div class="mob-only"><h1>🎉 다 넣었어요</h1></div><div class="card"><p>발행 전에 확인해요</p><p>□ 사진 순서와 위치</p>${S.mode==='once'?'<p>□ 📷📷 표시 줄이 남아 있지 않은지</p>':''}<p>□ 제목과 태그</p>${catChk(d)}<p>□ 확인했으면 직접 <b>발행</b></p></div>`;
   h+=`<div class="mob-only"><h1 style="margin-top:22px">전체 순서</h1>`+s.slice(0,-1).map((y,i)=>`<button class="map ${y.k==='photo'?'ph':''} ${i===S.step?'on':''}" data-go="${i}">${y.k==='photo'?`${P[y.n]?`<img class="mini" src="${P[y.n]}" alt="">`:''}<span>📷 사진 ${y.n} · ${esc(y.desc)}</span>`:`<span>✍ ${y.label} · ${esc(y.text.slice(0,24))}…</span>`}</button>`).join('')+`</div>`;
   return h;
 }
