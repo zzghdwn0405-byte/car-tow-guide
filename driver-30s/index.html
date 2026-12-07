@@ -65,30 +65,51 @@
     <p class="lede">갓길에서 읽는 글이 아니라, 그 순간 누르는 화면입니다. 세 가지만 고르면 지금 할 일이 순서대로 나옵니다.</p>
   </section>
 
-  <a class="fuel-banner" href="./fuel/" data-fuel-banner data-state="loading" aria-label="오늘의 전국 평균 기름값 — 유류비 계산기 열기">
-    <span class="fb-head">
-      <span class="fb-title">오늘 전국 평균 기름값</span>
-      <span class="fb-date" data-fuel-date>오피넷 기준</span>
-    </span>
-    <span class="fb-grid">
-      <span class="fb-cell">
-        <span class="k">휘발유</span>
-        <span class="v"><span data-fuel-price="gasoline">—</span><small>원/L</small></span>
-      </span>
-      <span class="fb-cell">
-        <span class="k">경유</span>
-        <span class="v"><span data-fuel-price="diesel">—</span><small>원/L</small></span>
-      </span>
-      <span class="fb-cell">
-        <span class="k">LPG</span>
-        <span class="v"><span data-fuel-price="lpg">—</span><small>원/L</small></span>
-      </span>
-    </span>
-    <span class="fb-foot">
-      <span data-fuel-note>한국석유공사 오피넷 · 전국 주유소 평균</span>
-      <span class="fb-go">유류비 계산 <span aria-hidden="true">›</span></span>
-    </span>
-  </a>
+  <section class="fuel-card" data-fuel-card data-state="loading" data-has-region="no" aria-labelledby="fuel-title">
+    <div class="fc-head">
+      <h2 id="fuel-title" class="fc-title">내 주변 기름값</h2>
+      <span class="fc-date" data-fuel-date>오피넷 기준</span>
+    </div>
+
+    <div class="fc-tabs" role="group" aria-label="기름 종류">
+      <button type="button" class="fc-tab" data-grade="gasoline" aria-pressed="true">휘발유</button>
+      <button type="button" class="fc-tab" data-grade="diesel" aria-pressed="false">경유</button>
+      <button type="button" class="fc-tab" data-grade="lpg" aria-pressed="false">LPG</button>
+    </div>
+
+    <div class="fc-main" aria-live="polite">
+      <div class="fc-area" data-fuel-area>전국 평균</div>
+      <div class="fc-price"><span data-fuel-price>—</span><small>원/L</small></div>
+      <p class="fc-rank" data-fuel-rank></p>
+      <div class="fc-range" data-fuel-range hidden>
+        <div class="fc-track"><span class="fc-pin" data-fuel-pin></span></div>
+        <div class="fc-ends"><span data-fuel-lo></span><span data-fuel-hi></span></div>
+      </div>
+    </div>
+
+    <div class="fc-actions" data-fuel-actions>
+      <button type="button" class="fc-locate" data-fuel-locate>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span data-fuel-locate-text>내 위치로 보기</span>
+      </button>
+      <label class="fc-select">
+        <span class="sr-only">지역 직접 선택</span>
+        <select data-fuel-region>
+          <option value="">지역 직접 고르기</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="fc-status" data-fuel-status role="status"></p>
+
+    <div class="fc-links">
+      <a class="fc-link" href="https://www.google.com/maps/search/%EC%A3%BC%EC%9C%A0%EC%86%8C" target="_blank" rel="noopener" data-fuel-map>근처 주유소 지도 ↗</a>
+      <a class="fc-link" href="https://www.opinet.co.kr/" target="_blank" rel="noopener">오피넷 최저가 ↗</a>
+      <a class="fc-link" href="./fuel/">유류비 계산 ›</a>
+    </div>
+
+    <p class="fc-note" data-fuel-note>한국석유공사 오피넷 기준 평균 가격입니다. 위치는 지역을 고르는 데만 쓰고 저장하지 않습니다.</p>
+  </section>
 
   <section aria-labelledby="tools">
     <h2 id="tools" class="sr-only">긴급 도구</h2>

@@ -14,7 +14,17 @@ const result = $("#result");
 const tipsList = $("#tips-list");
 
 let data;
+let regions = null; // 홈에서 고른 지역의 평균가(없으면 전국 평균)
+let region = null;
 let gradeId = "gasoline";
+
+function savedRegionId() {
+  try {
+    return localStorage.getItem("fuel.region");
+  } catch {
+    return null;
+  }
+}
 
 function currentGrade() {
   return data.grades.find((g) => g.id === gradeId);
@@ -33,6 +43,12 @@ function renderGrades() {
 
 function setPriceFromGrade() {
   const g = currentGrade();
+  const local = region && Number.isFinite(region[g.id]) ? region[g.id] : null;
+  if (local !== null) {
+    price.value = Math.round(local);
+    priceNote.textContent = `${region.name} 평균 · ${g.name} ${local.toFixed(2)}원/L (${regions.source})`;
+    return;
+  }
   price.value = Math.round(g.price);
   priceNote.textContent = `${data.source} · ${g.name} ${g.price.toFixed(2)}원/L`;
 }
@@ -109,7 +125,16 @@ people.addEventListener("change", compute);
 roundtrip.addEventListener("change", compute);
 form.addEventListener("submit", (e) => e.preventDefault());
 
-loadJSON("data/fuel.json")
+loadJSON("data/fuel-regions.json")
+  .then((json) => {
+    const id = savedRegionId();
+    regions = json;
+    region = (json.regions || []).find((r) => r.id === id) || null;
+  })
+  .catch(() => {
+    /* 지역 자료가 없으면 전국 평균을 쓴다 */
+  })
+  .then(() => loadJSON("data/fuel.json"))
   .then((json) => {
     data = json;
     distance.value = String(json.defaults.distance);
