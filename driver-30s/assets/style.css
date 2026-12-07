@@ -303,6 +303,93 @@ h3 {
 }
 .tool-card .chev { color: var(--muted); font-size: 18px; }
 
+/* ── 오늘 기름값 배너 (홈) ──────────────────────── */
+.fuel-banner {
+  display: block;
+  margin: 6px 0 16px;
+  padding: 12px 14px 11px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.fuel-banner:active { transform: scale(.995); }
+@media (hover: hover) {
+  .fuel-banner:hover { border-color: var(--line-strong); border-left-color: var(--accent); }
+}
+.fuel-banner .fb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 17px;
+}
+.fuel-banner .fb-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-text);
+  letter-spacing: -0.01em;
+}
+.fuel-banner .fb-date {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fuel-banner[data-state="error"] .fb-date { color: var(--amber); }
+.fuel-banner .fb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.fuel-banner .fb-cell {
+  display: block;
+  padding: 7px 9px 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.fuel-banner .fb-cell .k {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.fuel-banner .fb-cell .v {
+  display: block;
+  margin-top: 1px;
+  font-size: 19.5px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fuel-banner .fb-cell .v small {
+  margin-left: 1px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.fuel-banner .fb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 17px;
+  margin-top: 9px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.fuel-banner .fb-go { font-weight: 800; color: var(--muted-strong); white-space: nowrap; }
+
 /* ── 패널·안내 상자 ──────────────────────────────── */
 .panel {
   background: var(--panel);
@@ -534,6 +621,9 @@ h3 {
   color: var(--muted); pointer-events: none; display: grid;
 }
 .search-wrap .magnify svg { width: 18px; height: 18px; }
+/* .field input[type="search"] 의 padding(12px 13px)이 위 규칙을 덮어써서
+   돋보기 아이콘과 '이' 글자가 겹쳤다. 더 구체적인 선택자로 왼쪽 여백을 확보한다. */
+.field .search-wrap input[type="search"] { padding-left: 44px; padding-right: 12px; }
 
 fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
 

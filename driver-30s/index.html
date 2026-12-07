@@ -65,6 +65,31 @@
     <p class="lede">갓길에서 읽는 글이 아니라, 그 순간 누르는 화면입니다. 세 가지만 고르면 지금 할 일이 순서대로 나옵니다.</p>
   </section>
 
+  <a class="fuel-banner" href="./fuel/" data-fuel-banner data-state="loading" aria-label="오늘의 전국 평균 기름값 — 유류비 계산기 열기">
+    <span class="fb-head">
+      <span class="fb-title">오늘 전국 평균 기름값</span>
+      <span class="fb-date" data-fuel-date>오피넷 기준</span>
+    </span>
+    <span class="fb-grid">
+      <span class="fb-cell">
+        <span class="k">휘발유</span>
+        <span class="v"><span data-fuel-price="gasoline">—</span><small>원/L</small></span>
+      </span>
+      <span class="fb-cell">
+        <span class="k">경유</span>
+        <span class="v"><span data-fuel-price="diesel">—</span><small>원/L</small></span>
+      </span>
+      <span class="fb-cell">
+        <span class="k">LPG</span>
+        <span class="v"><span data-fuel-price="lpg">—</span><small>원/L</small></span>
+      </span>
+    </span>
+    <span class="fb-foot">
+      <span data-fuel-note>한국석유공사 오피넷 · 전국 주유소 평균</span>
+      <span class="fb-go">유류비 계산 <span aria-hidden="true">›</span></span>
+    </span>
+  </a>
+
   <section aria-labelledby="tools">
     <h2 id="tools" class="sr-only">긴급 도구</h2>
     <div class="card-list">
@@ -156,6 +181,7 @@
 
 <script type="module">
   import { initCommon } from "./assets/app.js";
+  import "./assets/home-fuel.js";
   initCommon();
 </script>
 </body>
