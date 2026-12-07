@@ -852,3 +852,14 @@ html.split .panehead .yrbtn{flex:0 1 auto;min-width:190px}
 .yrow.off:active{background:transparent}
 
 .foot[data-ver]::after{content:attr(data-ver);display:block;margin-top:6px;font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.02em}
+
+.calclink{display:flex;align-items:center;gap:12px;min-height:56px;margin:10px 0 0;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none}
+.calclink>svg:first-child{width:24px;height:24px;flex:none;color:var(--accent-lt)}
+.calclink>svg:last-child{width:18px;height:18px;flex:none;color:var(--text3);margin-left:auto}
+.calclink span{display:flex;flex-direction:column;min-width:0}
+.calclink b{font-size:15px;font-weight:800;letter-spacing:-.03em}
+.calclink em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-theme="light"] .calclink>svg:first-child{color:#1D4ED8}
+.calclink:active{transform:scale(.99)}
+html.split .split-l .calclink{margin:8px 0 0;min-height:48px;padding:6px 12px}
+@media (min-width:700px) and (orientation:landscape){.app>.calclink{grid-column:1/-1}}

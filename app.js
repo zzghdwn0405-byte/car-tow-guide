@@ -4,7 +4,7 @@
   'use strict';
 
   const CARS = window.CARS || [];
-  const APP_VERSION = 'v29';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
+  const APP_VERSION = 'v30';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
   const LS = { theme: 'ctg.theme', last: 'ctg.last', trims: 'ctg.trims', memo: 'ctg.memo.' };
   const BRAND_LABEL = { 'KG모빌리티': 'KG모빌리티(쌍용)' };
   const BRAND_ORDER = ['현대', '기아', '제네시스', 'KG모빌리티', '테슬라', 'BMW', '벤츠', '아우디', '폭스바겐', '볼보', '렉서스', '포르쉐', '지프'];
@@ -766,6 +766,7 @@
     app.innerHTML = `
       <aside class="split-l">
         ${searchBar()}
+        ${calcLinkHtml()}
         <div class="lbrands" id="lbrands" role="tablist" aria-label="제조사">${brandChipsHtml()}</div>
         <div class="listhead" id="lhead">${listHeadHtml()}</div>
         <div class="carlist" id="carlist" role="listbox" aria-label="차종 목록">${carListHtml()}</div>
@@ -982,6 +983,9 @@
       <em>취급설명서로 확인된 값만 확정 표기</em>
     </div>`;
 
+  /* 견인비 계산기(별도 앱, tow-calc/)로 가는 링크 */
+  const calcLinkHtml = () => `<a class="calclink" href="tow-calc/">${svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 1.9)}<span><b>견인비 계산기</b><em>구난형 특수자동차 요금표 기준 · 별도 앱</em></span>${svg(ICON.arrow, 2)}</a>`;
+
   function renderHome() {
     const brands = allBrands();
     const recent = CARS.find(c => c.id === saved.carId);
@@ -999,6 +1003,7 @@
       <div class="allrow top">
         <button class="allbtn" data-all>${svg(ICON.search, 1.9)} 전체 차종 최신순으로 보기</button>
       </div>
+      ${calcLinkHtml()}
       <div class="brandgrid">
         ${brands.map(b => {
           const list = famsOf(b);

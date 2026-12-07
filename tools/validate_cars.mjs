@@ -269,6 +269,12 @@ const famIssues = [...checkFamilies(cars, loadFamilies()), ...checkYears(cars)];
   const sv = (readFileSync(new URL('sw.js', root), 'utf8').match(/car-tow-guide-(v\d+)/) || [])[1];
   if (!av || !sv || av !== sv) famIssues.push({ msg: `버전 불일치: app.js APP_VERSION=${av} / sw.js 캐시=${sv}` });
 }
+{
+  const root = new URL('..', import.meta.url);
+  const av = (readFileSync(new URL('tow-calc/app.js', root), 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1];
+  const sv = (readFileSync(new URL('tow-calc/sw.js', root), 'utf8').match(/tow-calc-(v\d+)/) || [])[1];
+  if (!av || !sv || av !== sv) famIssues.push({ msg: `버전 불일치(견인비 계산기): tow-calc/app.js APP_VERSION=${av} / tow-calc/sw.js 캐시=${sv}` });
+}
 if (famIssues.length) tally.FAIL += famIssues.length;
 
 const report = {

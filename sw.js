@@ -1,5 +1,5 @@
 /* 카투가이드 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'car-tow-guide-v29';
+const CACHE = 'car-tow-guide-v30';
 const ASSETS = [
   './',
   './index.html',
@@ -41,10 +41,10 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // 하위 앱(현장 30초 /driver-30s/, 블로그 도우미 /blog-helper/)은 각자의
+  // 하위 앱(현장 30초 /driver-30s/, 블로그 도우미 /blog-helper/, 견인비 계산기 /tow-calc/)은 각자의
   // 서비스워커가 맡는다. 여기서 가로채면 그 페이지가 이 앱의 오프라인
   // 홈('./index.html')으로 저장되어 두 앱의 화면이 섞인다.
-  if (/(^|\/)(driver-30s|blog-helper)\//.test(url.pathname)) return;
+  if (/(^|\/)(driver-30s|blog-helper|tow-calc)\//.test(url.pathname)) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
