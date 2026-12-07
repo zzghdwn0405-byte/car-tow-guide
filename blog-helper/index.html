@@ -1,263 +1,46 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>블로그 발행 도우미</title>
-<link rel="manifest" href="manifest.json">
+<title>블로그 발행 도우미 — 주소가 바뀌었습니다</title>
+<meta http-equiv="refresh" content="1; url=https://zzghdwn0405-byte.github.io/blog-helper/">
+<link rel="canonical" href="https://zzghdwn0405-byte.github.io/blog-helper/">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a8f47">
 <style>
-:root{--bg:#f4f6f4;--card:#fff;--ink:#17201a;--sub:#5d6b61;--line:#d9e0da;--go:#0a8f47;--goink:#fff;--photo:#fff3d6;--pline:#e0a100;--warn:#a33a12}
-@media (prefers-color-scheme:dark){:root{--bg:#101512;--card:#19201c;--ink:#eef3ef;--sub:#9fb0a4;--line:#2e3a32;--go:#2fc472;--goink:#06210f;--photo:#33290d;--pline:#e0a100;--warn:#ff9a73}}
+:root{--bg:#f4f6f4;--card:#fff;--ink:#17201a;--sub:#5d6b61;--line:#d9e0da;--go:#0a8f47;--goink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101512;--card:#19201c;--ink:#eef3ef;--sub:#9fb0a4;--line:#2e3a32;--go:#2fc472;--goink:#06210f}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:640px;margin:0 auto;padding:14px 14px 120px}h1{font-size:21px;margin:4px 0 10px}p{margin:6px 0}
-button,.btn{font:inherit;font-weight:700;min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
-.go{background:var(--go);border-color:var(--go);color:var(--goink);font-size:21px;min-height:76px}
-.row{display:flex;gap:10px;margin-top:10px}.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
-.card.ph{background:var(--photo);border-color:var(--pline)}.sub{color:var(--sub);font-size:15px}.warn{color:var(--warn);font-weight:700}
-textarea{width:100%;min-height:180px;font:inherit;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.txt{white-space:pre-wrap;max-height:40vh;overflow:auto}img.big{width:100%;max-height:46vh;object-fit:contain;border-radius:10px;background:#0002}
-img.mini{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}input[type=file]{display:none}
-.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--go)}
-.num{font-size:34px;font-weight:900}.quote{border-left:5px solid var(--pline);padding:4px 10px;margin:8px 0;font-weight:700}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:10px 14px}nav .row{max-width:612px;margin:0 auto}
-.map{display:flex;gap:10px;align-items:center;text-align:left;justify-content:flex-start;margin:8px 0;font-weight:500}.map.ph{background:var(--photo);border-color:var(--pline);font-weight:800}.map.on{outline:4px solid var(--go)}
-.chip{display:inline-block;background:var(--photo);border:2px solid var(--pline);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;margin:4px 0}
-.cat{display:inline-block;background:var(--go);color:var(--goink);border-radius:999px;padding:6px 14px;font-weight:900;font-size:15px;line-height:1.3;margin:2px 0 10px}
-.chkcat{background:var(--photo);border:2px solid var(--pline);border-radius:12px;padding:8px 12px;font-weight:800;margin:8px 0}
-.side,.topbar{display:none}.pane{display:contents}
-@media (min-width:900px){
-body{overflow:hidden}
-main#app{max-width:none;margin:0;padding:0;display:flex;height:100vh;height:100dvh;overflow:hidden}
-.side{display:block;width:320px;flex:none;height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-right:2px solid var(--line);padding:16px 14px 28px}
-.pane{display:flex;flex-direction:column;flex:1;min-width:0;height:100%;overflow:hidden}
-.topbar{display:flex;align-items:center;gap:16px;flex:none;min-height:84px;padding:12px 24px;border-bottom:2px solid var(--line);background:var(--bg)}
-.tb-l{min-width:0;flex:1}
-.tb-l b{display:block;font-size:20px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-l .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbcopy{width:auto;flex:none;min-width:270px;max-width:44vw;min-height:58px;font-size:20px;padding:10px 22px;margin-left:auto}
-.pscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 24px 28px}
-.pwrap{max-width:840px}
-.mob-only{display:none!important}
-nav{position:static;padding:10px 24px}nav .row{max-width:none;margin:0}
-.sec{display:none}.sec.on{display:block}
-.sbrand{font-size:15px;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
-.slabel{font-size:13px;font-weight:800;color:var(--sub);margin:18px 0 7px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.snum{font-weight:900;color:var(--ink);font-size:14px}
-.mtog{display:flex;gap:8px}
-.mtog button{flex:1;min-height:48px;font-size:15px;border-radius:12px;padding:6px 8px;line-height:1.25;flex-direction:column;gap:0}
-.mtog small{font-size:11px;font-weight:600;opacity:.8}
-.mtog button.on{background:var(--go);border-color:var(--go);color:var(--goink)}
-.tabs{display:flex;flex-direction:column;gap:6px}
-.tab{justify-content:flex-start;min-height:46px;font-size:15px;border-radius:12px;padding:7px 12px;gap:10px;text-align:left}
-.tab i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex:none}
-.tab.on{border-color:var(--go);color:var(--go)}
-.tab.on i{background:var(--go);color:var(--goink)}
-.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:0 0 10px}
-.prog i{display:block;height:100%;background:var(--go)}
-.steps{display:flex;flex-direction:column;gap:6px}
-.st{justify-content:flex-start;text-align:left;min-height:44px;font-size:14px;font-weight:600;border-radius:12px;padding:6px 10px;gap:8px;color:var(--ink)}
-.st .ic{width:18px;flex:none;text-align:center;color:var(--sub);font-weight:900;font-size:13px}
-.st .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.st .mini2{width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none;margin-left:auto}
-.st.done{color:var(--sub);font-weight:500}.st.done .ic{color:var(--go)}
-.st.on{border-color:var(--go);font-weight:800;box-shadow:inset 0 0 0 1px var(--go)}.st.on .ic{color:var(--go)}
-.shint{margin:0 0 10px}
-}
-</style></head><body><main id="app"></main>
-<script src="draft.js?v=17"></script>
+main{max-width:520px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:20px;margin:0 0 6px}p{margin:8px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.sub{color:var(--sub);font-size:15px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:76px;border-radius:14px;background:var(--go);color:var(--goink);font-size:20px;font-weight:800;text-decoration:none;margin-top:14px}
+.url{display:block;font-size:14px;color:var(--sub);margin-top:10px;word-break:break-all}
+</style></head><body><main>
+<h1>블로그 발행 도우미</h1>
+<p class="sub">이 앱은 주소가 바뀌었습니다. 새 주소로 넘어갑니다.</p>
+<div class="card">
+  <p><b>새 주소</b></p>
+  <a class="btn" href="https://zzghdwn0405-byte.github.io/blog-helper/" id="go">블로그 발행 도우미 열기 ▶</a>
+  <p class="url">https://zzghdwn0405-byte.github.io/blog-helper/</p>
+  <p class="sub">자동으로 넘어가지 않으면 위 버튼을 누르세요. 홈 화면에 예전 아이콘을 추가해 두셨다면, 새 주소로 다시 열어 <b>홈 화면에 추가</b>하시면 됩니다.</p>
+</div>
 <script>
-const DRAFT=(window.BLOG_DRAFT||'').trim();
-const REL='r17';
-const DVER=REL+':'+(t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+'_'+h})(DRAFT);
-const PRE={1:'imgs/01.jpg?v=17',2:'imgs/02.jpg?v=17',3:'imgs/03.jpg?v=17',4:'imgs/04.jpg?v=17'};
-const SAMPLE=`제목: [연습용] 주말에 다녀온 가상의 해솔공원
-태그: #연습 #해솔공원
-
-연습용으로 지어낸 글이에요.
-첫 번째 문단을 붙이고 나면 사진 1을 넣어요.
-
-[사진1: 공원 입구]
-
-두 번째 문단이에요. 산책로가 길게 이어져 있었어요.
-
-[사진2: 산책로]
-
-마지막 문단이에요. 다음에 또 올게요.`;
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MARK=/^\s*(?:[\[【(]\s*(?:📷\s*)?|📷\s*\[?\s*)사진\s*(\d+)\s*(?:번)?\s*(?:자리|위치|넣기)?\s*(?:[:：\-–|]\s*(.*?))?\s*[\]】)]?\s*$/;
-function parse(raw){
-  const r={title:'',tags:'',category:'',topic:'',blocks:[],warn:[]};let buf=[];
-  const flush=()=>{const t=buf.join('\n').replace(/\n{3,}/g,'\n\n').trim();if(t)r.blocks.push({k:'t',text:t});buf=[]};
-  for(let line of raw.replace(/\r/g,'').split('\n')){
-    line=line.replace(/\*\*|==|`/g,'');
-    let m;
-    if(!r.title&&(m=line.match(/^\s*(?:#+\s*)?제목\s*[:：]\s*(.+)$/))){r.title=m[1].trim();continue}
-    if(m=line.match(/^\s*카테고리\s*[:：]\s*(.+)$/)){r.category=m[1].trim();continue}
-    if(m=line.match(/^\s*주제\s*[:：]\s*(.+)$/)){r.topic=m[1].trim();continue}
-    if(m=line.match(/^\s*태그\s*[:：]\s*(.+)$/)){r.tags=m[1].trim();continue}
-    if(m=line.match(MARK)){flush();r.blocks.push({k:'p',n:+m[1],desc:(m[2]||'').trim()});continue}
-    if(/[\[【]\s*사진\s*\d/.test(line))r.warn.push('사진 표시가 글과 같은 줄에 있어요: '+line.trim().slice(0,30));
-    buf.push(line.replace(/^\s*#{1,6}\s+/,''));
-  }
-  flush();
-  const ns=r.blocks.filter(b=>b.k==='p').map(b=>b.n);
-  if(!r.title)r.warn.push("'제목:' 줄이 없어요. 제목은 직접 넣어야 해요.");
-  if(!ns.length)r.warn.push('사진 표시를 찾지 못했어요. 예: [사진1: 매장 입구] 를 한 줄에 따로 써요.');
-  else if(ns.some((n,i)=>n!==i+1))r.warn.push('사진 번호가 순서대로가 아니에요: '+ns.join(', '));
-  return r;
-}
-const catBadge=d=>{const p=[];if(d.category)p.push('카테고리: '+esc(d.category));if(d.topic)p.push('주제: '+esc(d.topic));return p.length?`<p class="cat">📂 ${p.join(' · ')}</p>`:''};
-const josaRo=w=>{const c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'으로':'로'};
-const catChk=d=>{const p=[],v=[];if(d.category){p.push(`카테고리 '${esc(d.category)}'`);v.push(d.category)}if(d.topic){p.push(`주제 '${esc(d.topic)}'`);v.push(d.topic)}return p.length?`<p class="chkcat">📂 발행 화면에서 ${p.join(' · ')}${josaRo(v[v.length-1])} 맞췄는지 확인</p>`:''};
-const psig=d=>d.blocks.filter(b=>b.k==='p').map(b=>b.n+':'+b.desc).join('|');
-const sents=t=>t.split('\n').flatMap(l=>l.split(/(?<=[.!?…])\s+/)).map(x=>x.trim()).filter(Boolean);
-function steps(d,mode){
-  const s=[];if(d.title)s.push({k:'copy',label:'제목',text:d.title,where:'제목 칸을 누르고 붙여넣기'});
-  const photos=d.blocks.map((b,i)=>({...b,i})).filter(b=>b.k==='p');
-  const before=i=>{for(let j=i-1;j>=0;j--)if(d.blocks[j].k==='t')return sents(d.blocks[j].text).pop();return ''};
-  const after=i=>{for(let j=i+1;j<d.blocks.length;j++)if(d.blocks[j].k==='t')return sents(d.blocks[j].text)[0];return ''};
-  if(mode==='once'){
-    const all=d.blocks.map(b=>b.k==='t'?b.text:`📷📷 사진${b.n} 자리 📷📷`).join('\n\n');
-    if(all)s.push({k:'copy',label:'본문 전체',text:all,where:'본문 칸에 한 번에 붙여넣기'});
-    photos.forEach(p=>s.push({k:'photo',n:p.n,desc:p.desc,prev:before(p.i),next:after(p.i),once:true}));
-  }else{
-    let c=0;const total=d.blocks.filter(b=>b.k==='t').length;
-    d.blocks.forEach((b,i)=>{
-      if(b.k==='t'){c++;const first=c===1;s.push({k:'copy',label:`본문 ${c}/${total}`,text:b.text,where:first?'본문 칸을 누르고 붙여넣기':'방금 넣은 사진 아래에 커서를 두고 붙여넣기'})}
-      else s.push({k:'photo',n:b.n,desc:b.desc,prev:before(i),next:after(i)});
-    });
-  }
-  if(d.tags)s.push({k:'copy',label:'태그',text:d.tags,where:'태그 칸(없으면 본문 맨 끝)에 붙여넣기'});
-  s.push({k:'end'});return s;
-}
-let note='';
-let S={raw:'',mode:'seq',step:0,view:'setup',tab:1},P={},db=null,copied=false,armed=false;
-const save=()=>{try{localStorage.setItem('bloghelp2',JSON.stringify(S))}catch(e){}};
-try{Object.assign(S,JSON.parse(localStorage.getItem('bloghelp2'))||{})}catch(e){}
-if(!(S.tab>=1&&S.tab<=3))S.tab=1;
-let needClearPhotos=false,sigKnown=false;
-if(DRAFT&&(!S.raw||S.dver!==DVER)){
-  const sig=psig(parse(DRAFT));
-  sigKnown=!!S.psig;
-  needClearPhotos=!(S.psig&&S.psig===sig);
-  S.psig=sig;S.raw=DRAFT;S.dver=DVER;S.view='setup';S.step=0;S.tab=1;note=''
-}
-if(!S.raw&&DRAFT){sigKnown=false;needClearPhotos=true;S.raw=DRAFT;S.dver=DVER;S.psig=psig(parse(DRAFT))}
-Object.entries(PRE).forEach(([n,u])=>{P[n]=u});
-function openDB(){return new Promise(res=>{try{const q=indexedDB.open('bloghelp',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
-function store(n,f){try{const o=db.transaction('p','readwrite').objectStore('p');n===null?o.clear():o.put(f,n)}catch(e){}}
-function loadPhotos(){return new Promise(res=>{try{const c=db.transaction('p').objectStore('p').openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return res();P[x.key]=URL.createObjectURL(x.value);x.continue()};c.onerror=()=>res()}catch(e){res()}})}
-function clearPhotos(){return new Promise(res=>{try{const t=db.transaction('p','readwrite');t.objectStore('p').clear();t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
-function hasStoredPhotos(){return new Promise(res=>{try{const c=db.transaction('p').objectStore('p').count();c.onsuccess=()=>res(c.result>0);c.onerror=()=>res(false)}catch(e){res(false)}})}
-const resetP=()=>{Object.entries(PRE).forEach(([n,u])=>{P[n]=u})};
-function bulk(files){
-  const want=parse(S.raw).blocks.filter(b=>b.k==='p').map(b=>b.n),got={},bad=[];
-  for(const f of files){const m=f.name.match(/^0*(\d{1,2})(?=[_\-. ])/),n=m&&+m[1];if(n&&want.includes(n)&&!got[n])got[n]=f;else bad.push(f.name)}
-  for(const n in got){P[n]=URL.createObjectURL(got[n]);store(+n,got[n])}
-  const miss=want.filter(n=>!P[n]);
-  note=`${Object.keys(got).length}장 넣었어요.`+(bad.length?` 번호로 못 맞춘 파일 ${bad.length}개.`:'')+(miss.length?` 빈 자리: ${miss.join(', ')}번`:' 아래에서 사진을 눈으로 확인해 주세요.');render();
-}
-function setPhoto(n,f){if(!f)return;P[n]=URL.createObjectURL(f);store(n,f);render()}
-const pick=(n,label)=>`<label class="btn">${label}<input type="file" accept="image/*" data-pick="${n}"></label>`;
-const TABS=['원고 넣기','사진 맞추기','붙이는 방법'];
-function setup(d){
-  const ph=d.blocks.filter(b=>b.k==='p'),has=!!S.raw.trim();
-  const cat=catBadge(d);
-  const one=`<div class="sec ${S.tab===1?'on':''}" data-sec="1"><h1>1. 원고 넣기</h1>
-  ${DRAFT?`<p class="chip">📄 17번째 글 원고·사진 ${ph.length}장이 미리 들어 있어요</p>`:''}
-  <textarea id="raw" placeholder="원고 전체를 길게 눌러 붙여넣기">${esc(S.raw)}</textarea>
-  <div class="row"><button class="go" data-a="read">원고 읽기</button></div>
-  <div class="row"><button data-a="fresh">최신 원고 불러오기</button><button data-a="sample">연습해 보기</button></div>
-  <div class="row"><button data-a="reset">${armed?'한 번 더 누르면 삭제':'새 글 (모두 지우기)'}</button></div>
-  ${has?`${d.warn.map(w=>`<p class="warn">⚠ ${esc(w)}</p>`).join('')}
-  <p class="sub">글자 수(공백 제외) ${d.blocks.filter(b=>b.k==='t').map(b=>b.text).join('').replace(/\s/g,'').length}자 · 사진 ${ph.length}장</p>`:''}</div>`;
-  const two=`<div class="sec ${S.tab===2?'on':''}" data-sec="2"><h1>2. 사진 맞추기</h1>${ph.length?`<label class="btn">📂 01~ 사진 한 번에 고르기<input type="file" accept="image/*" multiple data-bulk></label>`:''}${note?`<p class="warn">${esc(note)}</p>`:''}<p class="sub">이미 들어 있는 사진을 바꾸고 싶을 때만 고르세요. 그대로 쓰면 넘어가면 됩니다.</p>
-  ${ph.map(p=>`<div class="card ph"><div class="num">📷 ${p.n}</div><p><b>${esc(p.desc||'설명 없음')}</b></p>${P[p.n]?`<img class="big" src="${P[p.n]}" alt="사진 ${p.n}">`:'<p class="warn">아직 사진이 없어요.</p>'}${pick(p.n,P[p.n]?'사진 바꾸기':'이 자리 사진 고르기')}</div>`).join('')}</div>`;
-  const three=`<div class="sec ${S.tab===3?'on':''}" data-sec="3"><h1>3. 붙이는 방법</h1>
-  <div class="row mob-only"><button data-mode="seq" class="${S.mode==='seq'?'go':''}">순서대로<br>(추천)</button><button data-mode="once" class="${S.mode==='once'?'go':''}">본문 한 번에</button></div>
-  <p class="sub">${S.mode==='seq'?'글 → 사진 → 글 순서로 따라가요. 자리를 찾을 필요가 없어요.':'본문을 한 번에 붙인 뒤 📷📷 표시 줄을 지우고 사진을 넣어요.'}</p>
-  <div class="row"><button class="go" data-a="start">발행 시작 ▶</button></div></div>`;
-  return has?cat+one+two+three:cat+one;
-}
-function stepLabel(y){return y.k==='photo'?`📷 사진 ${y.n}${y.desc?' · '+y.desc:''}`:`✍ ${y.label} · ${y.text.slice(0,16)}…`}
-function stepItem(y,i){
-  const cls=i===S.step?'on':(i<S.step?'done':'');
-  const ic=i<S.step?'✓':(i===S.step?'▶':'');
-  return `<button class="st ${cls}" data-go="${i}" title="${esc(stepLabel(y))}"><span class="ic">${ic}</span><span class="tx">${esc(stepLabel(y))}</span>${y.k==='photo'&&P[y.n]?`<img class="mini2" src="${P[y.n]}" alt="">`:''}</button>`;
-}
-function side(d,on,s){
-  let h=`<p class="sbrand">블로그 발행 도우미</p>
-  <p class="slabel">붙이는 방식</p>
-  <div class="mtog"><button data-mode="seq" class="${S.mode==='seq'?'on':''}">순서대로<small>추천</small></button><button data-mode="once" class="${S.mode==='once'?'on':''}">본문 한 번에</button></div>
-  <p class="slabel">준비</p>
-  <div class="tabs">${TABS.map((t,i)=>{const n=i+1,a=(on?3:S.tab)===n;return `<button class="tab ${a?'on':''}" data-tab="${n}"><i>${n}</i>${t}</button>`}).join('')}</div>`;
-  if(on){
-    const len=s.length;
-    h+=`<p class="slabel">단계 <span class="snum">${S.step+1} / ${len}</span></p><div class="prog"><i style="width:${(S.step+1)/len*100}%"></i></div><div class="steps">${s.slice(0,-1).map((y,i)=>stepItem(y,i)).join('')}</div>`;
-  }else{
-    h+=`<p class="slabel">단계</p><p class="sub shint">발행을 시작하면 단계가 여기에 나와요.</p><button class="go" data-a="start">발행 시작 ▶</button>`;
-  }
-  return h;
-}
-function topbar(x){
-  let l;
-  if(x.k==='copy')l=`<b>✍ ${esc(x.label)} 붙이기</b><span class="sub">${esc(x.where)}</span>`;
-  else if(x.k==='photo')l=`<b>📷 사진 ${x.n}</b><span class="sub">${esc(x.desc||'설명 없음')}</span>`;
-  else l=`<b>🎉 다 넣었어요</b><span class="sub">제목·사진 순서·태그를 확인하고 직접 발행하세요</span>`;
-  const btn=x.k==='copy'?`<button class="go tbcopy" data-a="copy">${copied?'✔ 복사됨 · 붙이세요':'📋 '+esc(x.label)+' 복사'}</button>`:'';
-  return `<div class="tb-l">${l}</div>${btn}`;
-}
-function run(d){
-  const s=steps(d,S.mode);S.step=Math.max(0,Math.min(S.step,s.length-1));const x=s[S.step];
-  let h=`<div class="mob-only"><div class="bar"><i style="width:${(S.step+1)/s.length*100}%"></i></div><p class="sub">${S.step+1} / ${s.length} 단계</p></div>`;
-  if(S.step===0)h+=catBadge(d);
-  if(x.k==='copy')h+=`<div class="mob-only"><h1>✍ ${x.label} 붙이기</h1><p><b>${x.where}</b></p><button class="go" data-a="copy">${copied?'✔ 복사됨 · 블로그에 붙이세요':'📋 '+x.label+' 복사'}</button></div><div class="card txt" id="txt">${esc(x.text)}</div>`;
-  if(x.k==='photo')h+=`<div class="card ph"><div class="num">📷 사진 ${x.n}</div><p><b>${esc(x.desc)}</b></p>${P[x.n]?`<img class="big" src="${P[x.n]}" alt="사진 ${x.n}">`:`<p class="warn">아직 사진을 안 골랐어요.</p>`}${pick(x.n,P[x.n]?'사진 바꾸기':'사진 고르기')}</div>
-   <p>${x.once?`<b>📷📷 사진${x.n} 자리 📷📷</b> 줄을 찾아 지우고, 그 자리에 이 사진을 넣어요.`:'붙인 글 맨 끝에서 줄을 바꾼 뒤, 블로그의 사진 버튼으로 이 사진을 넣어요.'}</p>
-   ${x.prev?`<p><b>⬇ 이 문장 다음</b>에 넣어요</p><div class="quote">${esc(x.prev)}</div>`:'<p><b>본문 맨 처음</b>에 넣어요.</p>'}${x.next?`<p class="sub">사진 뒤에 이어지는 문장</p><div class="quote sub">${esc(x.next)}</div>`:'<p class="sub">이 사진 뒤에는 본문이 없어요.</p>'}`;
-  if(x.k==='end')h+=`<div class="mob-only"><h1>🎉 다 넣었어요</h1></div><div class="card"><p>발행 전에 확인해요</p><p>□ 사진 순서와 위치</p>${S.mode==='once'?'<p>□ 📷📷 표시 줄이 남아 있지 않은지</p>':''}<p>□ 제목과 태그</p>${catChk(d)}<p>□ 확인했으면 직접 <b>발행</b></p></div>`;
-  h+=`<div class="mob-only"><h1 style="margin-top:22px">전체 순서</h1>`+s.slice(0,-1).map((y,i)=>`<button class="map ${y.k==='photo'?'ph':''} ${i===S.step?'on':''}" data-go="${i}">${y.k==='photo'?`${P[y.n]?`<img class="mini" src="${P[y.n]}" alt="">`:''}<span>📷 사진 ${y.n} · ${esc(y.desc)}</span>`:`<span>✍ ${y.label} · ${esc(y.text.slice(0,24))}…</span>`}</button>`).join('')+`</div>`;
-  return h;
-}
-function navBar(len){
-  return `<div class="row" style="margin-top:0"><button data-a="prev" style="flex:1">${S.step?'◀ 이전':'◀ 준비'}</button><button class="${S.step<len-1?'go':''}" data-a="${S.step<len-1?'next':'setup'}" style="flex:2;min-height:64px">${S.step<len-1?'넣었어요, 다음 ▶':'준비 화면으로'}</button></div>`;
-}
-let lastOn=null;
-function render(){
-  const d=parse(S.raw),on=S.view==='run'&&d.blocks.length,s=on?steps(d,S.mode):null;
-  if(on)S.step=Math.max(0,Math.min(S.step,s.length-1));
-  const ps0=$('#pscroll'),st=ps0?ps0.scrollTop:0,same=on===lastOn;
-  $('#app').innerHTML=`<aside class="side">${side(d,on,s)}</aside><section class="pane">
-  ${on?`<div class="topbar">${topbar(s[S.step])}</div>`:''}
-  <div class="pscroll" id="pscroll"><div class="pwrap">${on?run(d):setup(d)}</div></div>
-  ${on?`<nav id="nav">${navBar(s.length)}</nav>`:''}</section>`;
-  const ps1=$('#pscroll');if(ps1&&same)ps1.scrollTop=st;
-  lastOn=on;
-  save();
-}
-function move(i){S.step=i;copied=false;render();const ps=$('#pscroll');if(ps)ps.scrollTop=0;window.scrollTo(0,0);const on=$('.st.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
-function copy(text){
-  const ok=()=>{copied=true;render()};
-  const old=()=>{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();let r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();if(r)ok();else{const g=getSelection(),q=document.createRange();q.selectNodeContents($('#txt'));g.removeAllRanges();g.addRange(q);document.querySelectorAll('[data-a=copy]').forEach(b=>b.textContent=b.classList.contains('tbcopy')?'자동 복사 안 됨 · 글을 선택했어요':'자동 복사가 안 돼요. 선택된 글을 복사하세요')}};
-  navigator.clipboard?navigator.clipboard.writeText(text).then(ok,old):old();
-}
-function alertLine(m){const p=document.createElement('p');p.className='warn';p.textContent=m;const r=document.querySelectorAll('#app .row')[1];if(r)r.after(p);setTimeout(()=>p.remove(),4000)}
-document.addEventListener('input',e=>{if(e.target.id==='raw'){S.raw=e.target.value;save()}});
-document.addEventListener('change',e=>{if(e.target.dataset.bulk!==undefined){bulk([...e.target.files]);return}const n=e.target.dataset.pick;if(n)setPhoto(+n,e.target.files[0])});
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
-  if(a!=='reset')armed=false;
-  if(b.dataset.mode){S.mode=b.dataset.mode;S.step=0;render()}
-  else if(b.dataset.tab){S.tab=+b.dataset.tab;S.view='setup';render();window.scrollTo(0,0)}
-  else if(b.dataset.go){move(+b.dataset.go)}
-  else if(a==='read'){S.step=0;render()}
-  else if(a==='fresh'){if(!DRAFT){alertLine('불러올 원고가 없어요.');return}S.raw=DRAFT;S.dver=DVER;S.psig=psig(parse(DRAFT));S.view='setup';S.step=0;note='';store(null);resetP();render()}
-  else if(a==='sample'){if(S.raw.trim()&&S.raw!==SAMPLE){alertLine('지금 원고가 있어요. 먼저 새 글을 눌러 주세요.');return}S.raw=SAMPLE;S.step=0;render()}
-  else if(a==='reset'){if(!armed){armed=true;render();return}armed=false;S={raw:'',mode:S.mode,step:0,view:'setup',tab:1};P={};note='';store(null);render()}
-  else if(a==='start'){S.view='run';move(S.step)}
-  else if(a==='prev'){if(S.step)move(S.step-1);else{S.view='setup';render()}}
-  else if(a==='next')move(S.step+1);
-  else if(a==='setup'){S.view='setup';render();window.scrollTo(0,0)}
-  else if(a==='copy')copy(steps(parse(S.raw),S.mode)[S.step].text);
-});
-render();
-openDB().then(x=>{db=x;if(!db)return;if(!needClearPhotos)return loadPhotos();if(!sigKnown)return hasStoredPhotos().then(k=>k?loadPhotos():(clearPhotos().then(resetP)));return clearPhotos().then(resetP)}).then(()=>{render();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})});
-</script></body></html>
+(function(){
+  var GO='https://zzghdwn0405-byte.github.io/blog-helper/';
+  // 이 폴더에서 쓰던 예전 서비스워커·캐시 정리 (새 앱은 별도 접두어 bloghelper- 를 씁니다)
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(rs){
+        rs.forEach(function(r){ if(r.scope.indexOf(location.pathname)===0) r.unregister(); });
+      }).catch(function(){});
+    }
+    if(window.caches&&caches.keys){
+      caches.keys().then(function(ks){
+        ks.filter(function(k){return k.indexOf('bloghelp-')===0;}).forEach(function(k){caches.delete(k);});
+      }).catch(function(){});
+    }
+  }catch(e){}
+  setTimeout(function(){ location.replace(GO); }, 800);
+})();
+</script>
+</body></html>
