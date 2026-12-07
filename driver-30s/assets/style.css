@@ -843,10 +843,6 @@ tr:last-child td { border-bottom: 0; }
   padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
   background: var(--bg);
   border-top: 1px solid var(--line-strong);
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, .28);
-}
-@supports (background: color-mix(in srgb, red 50%, blue)) {
-  .callbar { background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); }
 }
 .callbar-btn {
   display: flex;
