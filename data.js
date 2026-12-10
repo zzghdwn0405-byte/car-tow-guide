@@ -1341,7 +1341,7 @@ window.CARS = [
 },
 /* ───────────────── 현대 아반떼 하이브리드 (2021~) ───────────────── */
 {
-  id:'avantehev', brand:'현대', name:'아반떼 하이브리드', code:'CN7 HEV', years:'2021~', type:'하이브리드', status:'공식',
+  id:'avantehev', brand:'현대', name:'아반떼 하이브리드', code:'CN7 HEV', years:'2021~2026', type:'하이브리드', status:'공식',
   note:'리셋 버튼 대기 시간은 설명서 본문 30초·주의 15초로 적혀 있어 짧은 15초를 기준으로 안내합니다.',
   trims:[
     {name:'2WD', d:'FF', label:'전륜 FF', sys:'엔진(모터) → 앞바퀴 구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.', b12v:{ kind:'reset', reset_loc:'스티어링 휠 좌측', reset_how:'12 V BATT RESET 버튼을 누르고 15초 안에 시동을 걸어야 합니다(설명서 본문 30초/주의 15초 — 15초 기준).',
@@ -1703,7 +1703,7 @@ window.CARS = [
 },
 /* ───────────────── 현대 아반떼 (2020~) ───────────────── */
 {
-  id:'avante', brand:'현대', name:'아반떼', code:'CN7', years:'2020~', type:'내연', status:'공식',
+  id:'avante', brand:'현대', name:'아반떼', code:'CN7', years:'2020~2026', type:'내연', status:'공식',
   
   trims:[
     {name:'2WD', d:'FF', label:'전륜 FF', sys:'엔진(모터) → 앞바퀴 구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}
@@ -2099,7 +2099,7 @@ window.CARS = [
 },
 /* ───────────────── 기아 니로 (2022~) ───────────────── */
 {
-  id:'niro', brand:'기아', name:'니로', code:'SG2', years:'2022~', type:'하이브리드', status:'공식',
+  id:'niro', brand:'기아', name:'니로', code:'SG2', years:'2022~2026', type:'하이브리드', status:'공식',
   note:'설명서에 리셋 버튼 그림 위치 문구가 없어 실차 확인이 필요합니다.',
   trims:[
     {name:'2WD', d:'FF', label:'전륜 FF', sys:'엔진(모터) → 앞바퀴 구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}
@@ -2716,7 +2716,7 @@ window.CARS = [
 },
 /* ───────────────── 기아 셀토스 (2019~) ───────────────── */
 {
-  id:'seltos', brand:'기아', name:'셀토스', code:'SP2', years:'2019~', type:'내연', status:'확인 필요',
+  id:'seltos', brand:'기아', name:'셀토스', code:'SP2', years:'2019~2026', type:'내연', status:'확인 필요',
   note:'4WD 트림(사양 적용 시)은 4륜 플랫베드(전체 적재)로만 — 2륜 견인은 구동계 손상 위험. 설명서에 "이 차량은 전륜 구동" 같은 직접 문장은 없고, 차량 견인 절(6-17)의 "구동되는 바퀴인 앞바퀴를 들어올려" 문장으로만 2WD=전륜을 판단했기 때문에 확인 필요로 둡니다.',
   drivetrains:['FF','4WD'],
   trims:[
@@ -3435,6 +3435,250 @@ window.CARS = [
     ]
   }
 },
+/* ───────────────── 현대 아반떼 CN8 (2026~) ───────────────── */
+{
+  id:'avanteCN8', brand:'현대', name:'아반떼', code:'CN8', years:'2026~', type:'내연', status:'공식',
+  note:'뒤 견인 후크 위치와 후크를 돌리는 방향은 설명서 본문에 없어 실차 확인이 필요합니다.',
+  trims:[
+    {name:'2WD', d:'FF', label:'전륜 FF', sys:'엔진 → 앞바퀴 구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.'}
+  ],
+  psi:null,
+  psiNote:'설명서 값 미확인 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상 키로 열기', d:'손잡이를 당긴 상태에서 손잡이 아래 키 홀에 비상 키를 넣고 왼쪽으로 돌려 잠금을 해제합니다. 운전석 도어만 잠금·해제됩니다.'},
+    {t:'키 뺀 뒤 핸들 원위치', d:'비상 키를 뺀 뒤 도어 핸들을 원위치하십시오. 원위치하지 않으면 핸들을 당겨도 문이 열리지 않습니다.', warn:true},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'}
+  ],
+  jump:[
+    {t:'(+) 연결', d:'(+) 케이블 한쪽은 방전 차량의 충전 단자, 다른 쪽은 다른 차량·보조 배터리의 (+) 단자에 연결합니다.'},
+    {t:'(-) 연결', d:'(-) 케이블은 보조 배터리 (-)와 방전 차량의 (-) 충전 단자에 연결합니다. 방전된 배터리의 (-) 단자에 직접 연결하지 마십시오.', warn:true},
+    {t:'분리는 (-) 먼저', d:'시동이 걸리면 (-) 케이블을 먼저, 그다음 (+) 케이블을 분리합니다.'}
+  ],
+  tow:[
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'4바퀴를 모두 실으면 가장 안전합니다.'},
+    {t:'2륜 견인이면 앞바퀴를 들어 올림', tag:'견인', d:'구동바퀴인 앞바퀴를 들어 올립니다. 뒷바퀴를 지면에 굴릴 때는 전자식 주차 브레이크를 해제하십시오.'},
+    {t:'앞바퀴를 지면에 두고 끌지 말 것', tag:'견인', d:'구동되는 바퀴가 지면에 닿은 채 견인하면 구동계가 손상될 수 있습니다.', warn:true},
+    {t:'견인할 때 시동 끄기', tag:'견인', d:'차량 견인 시 반드시 시동을 끄십시오. 차가 기울면 측면 에어백이 터질 수 있습니다.', warn:true}
+  ],
+  hook:{store:'트렁크 안 별도 보관 케이스(견인 후크)',
+        front:'앞 범퍼의 홀 커버를 분리하고 견인 후크를 끝까지 돌려 단단히 결합된 것을 확인.',
+        rear:'설명서 본문에 설명 없음(그림만) — 실차 확인', thread:'돌리는 방향은 설명서 본문에 없음 — 끝까지 돌려 결합 확인.'},
+  wedge:{note:'차종·연식·잠금 상태에 따라 다름. 웨지는 유리 모서리부터, 힘은 최소로.'},
+  sources:['현대 아반떼(CN8) 취급설명서 2027 — 견인·비상키·점프·구난고리', '출처 PDF: https://ownersmanual.hyundai.com/full_pdf/CN8/2027/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8/2027/ko_KR', loc:'차량 견인 (p.391)', quote:'견인 시에는 차량의 구동바퀴인 전륜 바퀴를 들어 올려 견인하십시오.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8/2027/ko_KR', loc:'점프 시동 (p.385)', quote:'점프 케이블 양극(+) 집게의 한쪽을 방전된 차량의 충전 단자에 연결하고, 다른 한쪽을 다른 차량 또는 보조 배터리의 양극(+) 단자에 연결하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8/2027/ko_KR', loc:'도어 비상 키 (p.119)', quote:'손잡이를 당긴 상태에서 손잡이 아래에 위치한 키 홀에 비상 키를 넣고 왼쪽으로 돌려 잠금을 해제하십시오.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8/2027/ko_KR', loc:'탈부착 견인 후크 (p.394)', quote:'앞 범퍼의 견인 후크 홀 커버를 분리한 후 견인 후크를 설치하십시오.', value:'구난고리' }
+    ]
+  }
+},
+/* ───────────────── 현대 아반떼 하이브리드 CN8 (2026~) ───────────────── */
+{
+  id:'avantehevCN8', brand:'현대', name:'아반떼 하이브리드', code:'CN8 HEV', years:'2026~', type:'하이브리드', status:'공식',
+  note:'점프 충전 단자 위치, 뒤 견인 후크, 후크를 돌리는 방향은 설명서 본문에 없어 실차 확인이 필요합니다.',
+  trims:[
+    {name:'2WD', d:'FF', label:'전륜 FF', sys:'엔진(모터) → 앞바퀴 구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.', b12v:{ kind:'reset', reset_loc:'핸들 왼쪽', reset_how:'12V BATT RESET 버튼을 누르고 약 30초 이내에 시동을 겁니다. 문이 닫힌 채 방전되면 실외 트렁크 열림 버튼을 누르십시오.',
+        reset_window:'30초', jump_pos:'방전 차량의 (+) 충전 단자 — 위치는 실차 확인', jump_neg:'(-)는 방전 차량의 차체 금속에 접지',
+        charge:'주행 가능 표시등이 켜진 채 30분 정차·주행', hv_warn:'30초 안에 시동하지 않으면 자동 차단. 충전 전에 반복해서 누르면 과방전될 수 있습니다.' }}
+  ],
+  psi:null,
+  psiNote:'설명서 값 미확인 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상 키로 열기', d:'손잡이를 당긴 상태에서 손잡이 아래 키 홀에 비상 키를 넣고 왼쪽으로 돌려 잠금을 해제합니다. 운전석 도어만 잠금·해제됩니다.'},
+    {t:'키 뺀 뒤 핸들 원위치', d:'비상 키를 뺀 뒤 도어 핸들을 원위치하십시오. 원위치하지 않으면 핸들을 당겨도 문이 열리지 않습니다.', warn:true},
+    {t:'12V 방전이면 트렁크 버튼', d:'스마트 키로 문을 열 수 없으면 실외 트렁크 열림 버튼을 누르십시오.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'}
+  ],
+  jump:[
+    {t:'(+) 연결', d:'(+) 케이블 한쪽은 방전 차량의 충전 단자, 다른 쪽은 다른 차량·보조 배터리의 (+) 단자에 연결합니다.'},
+    {t:'(-)는 차체 접지', d:'방전 차량 쪽 (-)는 배터리에서 떨어진 차체의 견고한 금속에 접지합니다.', warn:true},
+    {t:'분리는 (-) 먼저', d:'시동이 걸리면 (-) 케이블을 먼저, 그다음 (+) 케이블을 분리합니다.'},
+    {t:'남의 차 점프는 일반 차로', d:'이 차로 다른 차를 살리는 것은 피하는 편이 안전합니다(설명서의 금지 문구는 확인하지 못했습니다).', warn:true}
+  ],
+  tow:[
+    {t:'플랫베드(전체 적재) 우선', tag:'견인', d:'4바퀴를 모두 실으면 가장 안전합니다.'},
+    {t:'2륜 견인이면 앞바퀴를 들어 올림', tag:'견인', d:'구동바퀴인 앞바퀴를 들어 올립니다. 뒷바퀴를 지면에 굴릴 때는 전자식 주차 브레이크를 해제하십시오.'},
+    {t:'앞바퀴를 지면에 두고 끌지 말 것', tag:'견인', d:'구동되는 바퀴가 지면에 닿은 채 견인하면 구동계가 손상될 수 있습니다.', warn:true},
+    {t:'견인할 때 시동 끄기', tag:'견인', d:'차량 견인 시 반드시 시동을 끄십시오. 차가 기울면 측면 에어백이 터질 수 있습니다.', warn:true}
+  ],
+  hook:{store:'트렁크 안 별도 보관 케이스(견인 후크)',
+        front:'앞 범퍼의 홀 커버를 분리하고 견인 후크를 끝까지 돌려 단단히 결합된 것을 확인.',
+        rear:'설명서 본문에 설명 없음(그림만) — 실차 확인', thread:'돌리는 방향은 설명서 본문에 없음 — 끝까지 돌려 결합 확인.'},
+  wedge:{note:'차종·연식·잠금 상태에 따라 다름. 웨지는 유리 모서리부터, 힘은 최소로.'},
+  sources:['현대 아반떼 하이브리드(CN8) 취급설명서 2027 — 견인·비상키·12V 리셋·점프·구난고리', '출처 PDF: https://ownersmanual.hyundai.com/full_pdf/CN8KH/2027/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8KH/2027/ko_KR', loc:'차량 견인 (p.416)', quote:'견인 시에는 차량의 구동바퀴인 전륜 바퀴를 들어 올려 견인하십시오.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8KH/2027/ko_KR', loc:'점프 시동 (p.410)', quote:'점프 케이블 양극(+) 집게의 한쪽을 방전된 차량의 충전 단자에 연결하고, 다른 한쪽을 다른 차량 또는 보조 배터리의 양극(+) 단자에 연결하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8KH/2027/ko_KR', loc:'도어 비상 키 (p.139)', quote:'손잡이를 당긴 상태에서 손잡이 아래에 위치한 키 홀에 비상 키를 넣고 왼쪽으로 돌려 잠금을 해제하십시오.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8KH/2027/ko_KR', loc:'탈부착 견인 후크 (p.418)', quote:'앞 범퍼의 견인 후크 홀 커버를 분리한 후 견인 후크를 설치하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.hyundai.com/full_pdf/CN8KH/2027/ko_KR', loc:'12V 리튬 배터리 방전 (p.408)', quote:'도어가 열려 있는 경우에는 핸들 왼쪽에 있는 12V BATT RESET 버튼을 누르십시오.', value:'reset' }
+    ]
+  }
+},
+/* ───────────────── 기아 셀토스 SP3 (2026~) ───────────────── */
+{
+  id:'seltosSP3', brand:'기아', name:'셀토스', code:'SP3', years:'2026~', type:'내연', status:'공식',
+  note:'4WD 트림은 4륜 상차 견인(플랫베드)으로만 옮기십시오. 점프 연결 순서·단자 위치는 설명서 그림이라 실차 확인이 필요합니다.',
+  drivetrains:['FF','4WD'],
+  trims:[
+    {name:'2WD', d:'FF', label:'전륜 FF', sys:'엔진 → 앞바퀴 구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 지그에 올리고 뒤바퀴는 돌리로 띄움.'},
+    {name:'4WD', d:'4WD', label:'4륜 4WD', sys:'엔진 → 앞바퀴 + 4륜(뒷바퀴 배분)', tow:'4륜을 모두 들어 올리는 상차 견인(플랫베드)만.'}
+  ],
+  psi:null,
+  psiNote:'설명서 값 미확인 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상 키로 열기', d:'차 밖에서 도어 손잡이를 눌러 비상 키로 잠금을 해제한 후 문을 여십시오.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'}
+  ],
+  jump:[
+    {t:'연결은 설명서 그림 번호순', d:'케이블은 그림의 숫자 순서대로 연결하고, 분리는 반대 순서로 합니다. 그림 순서와 단자 위치는 실차 확인.'},
+    {t:'(-)는 차체 접지', d:'(-) 케이블은 방전된 배터리에 직접 연결하지 말고 배터리에서 먼 차체의 견고한 금속에 접지합니다.', warn:true}
+  ],
+  tow:[
+    {t:'상차 견인(플랫베드) 우선', tag:'견인', d:'가장 좋은 방법은 견인 차량에 차를 실어 운반하는 상차 견인입니다.'},
+    {t:'2WD: 상차가 안 되면 지그+돌리', tag:'견인', d:'앞바퀴를 지그에 올리고 나머지 타이어는 돌리로 지면에서 띄웁니다.'},
+    {t:'4WD: 4륜 상차만', tag:'견인', d:'4륜 구동 차량은 보통의 견인 트럭으로 견인할 수 없습니다. 4륜을 모두 들어 올리십시오.', warn:true},
+    {t:'견인할 때 시동 끄기', tag:'견인', d:'차량 견인 시 반드시 시동을 끄고 견인하십시오(측면·커튼 에어백 전개 위험).', warn:true},
+    {t:'바퀴가 땅에 닿으면 N단 유지', tag:'N', d:'바퀴를 땅에 대고 견인할 때는 N단 유지 모드로 N(중립)을 유지하십시오. 주차 브레이크가 안 풀리면 상차 견인하십시오.'}
+  ],
+  hook:{store:'타이어 임시 수리 장치 가방 안(견인 후크)',
+        front:'범퍼 홀 커버의 화살표 표시를 눌러 분리 → 후크를 오른쪽으로 끝까지 돌려 체결.',
+        rear:'범퍼 홀 커버 분리 → 오른쪽으로 끝까지 돌려 체결(위치는 실차 확인).', thread:'오른쪽(시계방향)으로 끝까지 돌려 체결.'},
+  wedge:{note:'차종·연식·잠금 상태에 따라 다름. 웨지는 유리 모서리부터, 힘은 최소로.'},
+  sources:['기아 셀토스(SP3) 취급설명서 2026 — 견인·4WD·비상키·점프·구난고리', '출처 PDF: https://ownersmanual.kia.com/full_pdf/SP3/2026/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP3/2026/ko_KR', loc:'타이어 체인 (p.421)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다. 따라서 타이어 체인을 장착할 경우 반드시 앞바퀴에 장착하십시오.', value:'FF' },
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00948.html', loc:'차량 견인', quote:'4륜 구동 차량은 보통의 견인 트럭으로 견인할 수 없습니다.', value:'4WD' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00934.html', loc:'점프 시동', quote:'케이블은 그림에 표시된 숫자 순서대로 연결하고, 분리 시에는 반대 순서로 제거하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00933.html', loc:'배터리 방전 시 도어 열기', quote:'차 밖에서 도어 손잡이를 눌러 비상키로 도어의 잠금을 해제한 후 도어를 여십시오.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00951.html', loc:'탈부착 견인 후크', quote:'견인 후크를 홀에 넣어 오른쪽으로 끝까지 돌려 체결하십시오.', value:'구난고리' }
+    ],
+    tow:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00948.html', loc:'차량 견인', quote:'반드시 4륜을 들어 올리는 상차 견인 방식으로 견인하십시오.', value:'4WD 4륜 적재' }
+    ]
+  }
+},
+/* ───────────────── 기아 셀토스 하이브리드 SP3 (2026~) ───────────────── */
+{
+  id:'seltoshevSP3', brand:'기아', name:'셀토스 하이브리드', code:'SP3 HEV', years:'2026~', type:'하이브리드', status:'공식',
+  note:'국내 하이브리드는 2WD(전륜)만 판매합니다(보도 기준). 12V 리셋 버튼 위치와 점프 순서는 설명서 그림이라 실차 확인이 필요합니다.',
+  trims:[
+    {name:'2WD', d:'FF', label:'전륜 FF', sys:'엔진(모터) → 앞바퀴 구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.', b12v:{ kind:'reset', reset_loc:'설명서 그림에만 표시 — 실차 확인', reset_how:'12V BATT RESET 버튼을 누르고 약 15초 이내에 시동을 겁니다.',
+        reset_window:'15초', jump_pos:'설명서 그림 번호순 — 단자 위치 실차 확인', jump_neg:'(-)는 배터리에서 먼 차체 금속에 접지',
+        charge:'READY(주행 가능) 표시등이 켜진 채 30분 정차·주행', hv_warn:'약 15초 안에 시동하지 않으면 과방전을 막으려고 전원이 자동 차단됩니다.' }}
+  ],
+  psi:null,
+  psiNote:'설명서 값 미확인 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상 키로 열기', d:'차 밖에서 도어 손잡이를 눌러 비상 키로 잠금을 해제한 후 문을 여십시오.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'}
+  ],
+  jump:[
+    {t:'연결은 설명서 그림 번호순', d:'케이블은 그림의 숫자 순서대로 연결하고, 분리는 반대 순서로 합니다. 그림 순서와 단자 위치는 실차 확인.'},
+    {t:'(-)는 차체 접지', d:'(-) 케이블은 방전된 배터리에 직접 연결하지 말고 배터리에서 먼 차체의 견고한 금속에 접지합니다.', warn:true}
+  ],
+  tow:[
+    {t:'상차 견인(플랫베드) 우선', tag:'견인', d:'가장 좋은 방법은 견인 차량에 차를 실어 운반하는 상차 견인입니다.'},
+    {t:'상차가 안 되면 지그+돌리', tag:'견인', d:'앞바퀴를 지그에 올리고 나머지 타이어는 돌리로 지면에서 띄웁니다.'},
+    {t:'견인할 때 시동 끄기', tag:'견인', d:'차량 견인 시 반드시 시동을 끄고 견인하십시오(측면·커튼 에어백 전개 위험).', warn:true},
+    {t:'바퀴가 땅에 닿으면 N단 유지', tag:'N', d:'바퀴를 땅에 대고 견인할 때는 N단 유지 모드로 N(중립)을 유지하십시오. 주차 브레이크가 안 풀리면 상차 견인하십시오.'}
+  ],
+  hook:{store:'타이어 임시 수리 장치 가방 안(견인 후크)',
+        front:'범퍼 홀 커버의 화살표 표시를 눌러 분리 → 후크를 오른쪽으로 끝까지 돌려 체결.',
+        rear:'범퍼 홀 커버 분리 → 오른쪽으로 끝까지 돌려 체결(위치는 실차 확인).', thread:'오른쪽(시계방향)으로 끝까지 돌려 체결.'},
+  wedge:{note:'차종·연식·잠금 상태에 따라 다름. 웨지는 유리 모서리부터, 힘은 최소로.'},
+  sources:['기아 셀토스(SP3) 취급설명서 2026 — 하이브리드 12V 리셋·견인·비상키·점프·구난고리', '출처 PDF: https://ownersmanual.kia.com/full_pdf/SP3/2026/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SP3/2026/ko_KR', loc:'타이어 체인 (p.421)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다. 따라서 타이어 체인을 장착할 경우 반드시 앞바퀴에 장착하십시오.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00934.html', loc:'점프 시동', quote:'케이블은 그림에 표시된 숫자 순서대로 연결하고, 분리 시에는 반대 순서로 제거하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00933.html', loc:'배터리 방전 시 도어 열기', quote:'차 밖에서 도어 손잡이를 눌러 비상키로 도어의 잠금을 해제한 후 도어를 여십시오.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00951.html', loc:'탈부착 견인 후크', quote:'견인 후크를 홀에 넣어 오른쪽으로 끝까지 돌려 체결하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00540.html', loc:'12V 배터리 리셋', quote:'12V BATT RESET 버튼을 누른 후 약 15초 이내에 시동을 걸지 않으면 12V 배터리 과방전을 차단하기 위해 자동으로 전원을 차단합니다.', value:'reset' }
+    ]
+  }
+},
+/* ───────────────── 기아 니로 SG2 PE (2026~) ───────────────── */
+{
+  id:'niroPE', brand:'기아', name:'니로', code:'SG2 PE', years:'2026~', type:'하이브리드', status:'공식',
+  note:'12V 리셋 버튼 위치와 점프 (+) 단자·연결 순서는 설명서 그림이라 실차 확인이 필요합니다.',
+  trims:[
+    {name:'2WD', d:'FF', label:'전륜 FF', sys:'엔진(모터) → 앞바퀴 구동', tow:'플랫베드(전체 적재) 우선. 2륜 견인이면 앞바퀴(구동륜)를 들어 올리고 뒤바퀴에 돌리를 받쳐 4륜을 띄움.', b12v:{ kind:'reset', reset_loc:'설명서 그림에만 표시 — 실차 확인', reset_how:'12V BATT RESET 버튼을 누르고 약 15초 이내에 시동을 겁니다.',
+        reset_window:'15초', jump_pos:'설명서 그림 — 단자 위치 실차 확인', jump_neg:'(-)는 배터리에서 먼 차체 금속에 접지',
+        charge:'READY(주행 가능) 표시등이 켜진 채 30분 정차·주행', hv_warn:'15초 안에 시동하지 않으면 자동 차단. 반복해서 누르면 과방전될 수 있습니다.' }}
+  ],
+  psi:null,
+  psiNote:'설명서 값 미확인 — B필러 라벨/실차 확인',
+  door:[
+    {t:'비상 키로 열기', d:'차 밖에서 도어 손잡이 커버를 떼고 비상 키로 잠금을 해제한 후 문을 여십시오.'},
+    {t:'실내 잠금해제 버튼', d:'전원이 살아 있을 때만 작동. 방전이면 12V 리셋·점프가 먼저.'},
+    {t:'커버 흠집 주의', d:'커버를 무리하게 떼면 도장 흠집·커버 분실이 생길 수 있습니다.', warn:true}
+  ],
+  jump:[
+    {t:'(+) 단자·순서는 실차 확인', d:'단자 위치와 연결 순서는 설명서 그림을 확인하십시오.'},
+    {t:'(-)는 차체 접지', d:'(-) 케이블은 방전된 배터리에 직접 연결하지 말고 배터리에서 먼 차체 금속에 접지합니다. 직접 연결하면 폭발 위험이 있습니다.', warn:true}
+  ],
+  tow:[
+    {t:'상차 견인(플랫베드) 우선', tag:'견인', d:'가장 좋은 방법은 견인 차량에 차를 실어 운반하는 상차 견인입니다.'},
+    {t:'2륜 견인이면 앞바퀴를 구속', tag:'견인', d:'구동되는 앞바퀴를 구속하고 주차 브레이크를 해제한 뒤 뒷바퀴를 땅에 대고 견인할 수 있습니다.'},
+    {t:'견인할 때 시동 끄기', tag:'견인', d:'차량 견인 시 반드시 시동을 끄고 견인하십시오(측면·커튼 에어백 전개 위험).', warn:true},
+    {t:'바퀴가 땅에 닿으면 N단 유지', tag:'N', d:'바퀴를 땅에 대고 견인할 때는 N단 유지 모드로 N(중립)을 유지하십시오. 주차 브레이크가 안 풀리면 상차 견인하십시오.'}
+  ],
+  hook:{store:'타이어 임시 수리 장치 가방 안(견인 후크)',
+        front:'범퍼 홀 커버의 화살표 표시를 눌러 분리 → 후크를 오른쪽으로 끝까지 돌려 체결.',
+        rear:'범퍼 홀 커버 분리 → 오른쪽으로 끝까지 돌려 체결(위치는 실차 확인).', thread:'오른쪽(시계방향)으로 끝까지 돌려 체결.'},
+  wedge:{note:'차종·연식·잠금 상태에 따라 다름. 웨지는 유리 모서리부터, 힘은 최소로.'},
+  sources:['기아 니로(SG2 PE) 취급설명서 2027 — 견인·비상키·12V 리셋·점프·구난고리', '출처 PDF: https://ownersmanual.kia.com/full_pdf/SG2/2027/ko_KR'],
+  evidence:{
+    drive:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_pdf/SG2/2027/ko_KR', loc:'타이어 체인 (p.338)', quote:'이 차량은 앞바퀴가 구동되는 전륜 구동 차량입니다. 따라서 타이어 체인을 장착할 경우 반드시 앞바퀴에 장착하십시오.', value:'FF' }
+    ],
+    jump:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SG2/2027/ko_KR/topics/t00856.html', loc:'점프 시동', quote:'음극(-) 케이블은 방전된 배터리에 직접 연결하지 말고 12V 배터리와 멀리 떨어진 차체부의 견고한 금속 부분에 접지하십시오.', value:'12V 점프' }
+    ],
+    door:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SG2/2027/ko_KR/topics/t00855.html', loc:'12V 배터리 방전 시 도어 열기', quote:'차 밖에서 도어 손잡이 커버(2)를 탈거하여 비상 키(1)로 도어의 잠금을 해제한 후 도어를 여십시오.', value:'비상키' }
+    ],
+    hook:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SG2/2027/ko_KR/topics/t00872.html', loc:'탈부착 견인 후크', quote:'견인 후크를 홀에 넣어 오른쪽으로 끝까지 돌려 체결하십시오.', value:'구난고리' }
+    ],
+    b12v:[
+      { type:'owner_manual', url:'https://ownersmanual.kia.com/full_webhelp/SG2/2027/ko_KR/topics/t00855.html', loc:'12V 배터리 방전 시 리셋', quote:'약 15초 이내에 차량 시동을 거십시오.', value:'reset' }
+    ]
+  }
+},
 ];
 
 /* 최신 모델·연식순 정렬용 (모델 최신 연식) */
@@ -3446,7 +3690,8 @@ const CTG_YEAR = {
   konahev:2023, sonatahev:2024, grandeurhev:2022, tucsonhev:2025, santafehev:2026,
   konasx2hev:2026, k5hev:2023, k8hev:2024, sportagehev:2026,
   avantehev:2024, grandeurhev2:2025, sorentohev:2025, sorento:2024, santafe:2026, tucson:2025, sportage:2026, grandeur:2025, avante:2025, k8:2024, k5:2024, palisade:2026, staria:2024, ioniq6:2024, porter2:2024, bongo3:2024, kona:2024, niro:2024, rayice:2024, sonatalf:2019, grandeurhg:2016, k5tf:2015, avanteMD:2015, k3:2018, k7premier:2021, sonata2020:2023,
-  konaev:2024, avanten:2024, sonataedge:2024, palisadehev:2026, stariahev:2024, seltos:2025, gv70:2026, g80:2026, g90:2024, gv60:2026, evgv70:2025, eg80:2025, g70:2024, grandeurig:2019, avanteAD:2017, k9:2019, morning:2019, venue:2023, nexo:2021, sportageR:2013, stinger:2021
+  konaev:2024, avanten:2024, sonataedge:2024, palisadehev:2026, stariahev:2024, seltos:2025, gv70:2026, g80:2026, g90:2024, gv60:2026, evgv70:2025, eg80:2025, g70:2024, grandeurig:2019, avanteAD:2017, k9:2019, morning:2019, venue:2023, nexo:2021, sportageR:2013, stinger:2021,
+  avanteCN8:2027, avantehevCN8:2027, niroPE:2027, seltosSP3:2026, seltoshevSP3:2026
 };
 window.CARS.forEach(c => { c.year = CTG_YEAR[c.id] || 2020; });
 window.CARS.sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand, 'ko') || a.name.localeCompare(b.name, 'ko'));
@@ -3456,7 +3701,9 @@ window.CARS.sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand, 'ko
    '연식 선택 → 그 연도를 담은 항목'을 연결한다. 여기에 없는 항목은 혼자 한 차종으로 보인다.
    규칙: 같은 브랜드끼리만 · 한 id 는 한 묶음에만 — tools/validate_cars.mjs 가 검사한다. */
 window.CAR_FAMILIES = [
-  { name:'아반떼',     ids:['avante','avantehev','avanteAD','avanteMD'] },
+  { name:'아반떼',     ids:['avante','avantehev','avanteCN8','avantehevCN8','avanteAD','avanteMD'] },
+  { name:'셀토스',     ids:['seltos','seltosSP3','seltoshevSP3'] },
+  { name:'니로',       ids:['niro','niroPE'] },
   { name:'쏘나타',     ids:['sonataedge','sonata2020','sonatahev','sonatalf'] },
   { name:'그랜저',     ids:['grandeur','grandeurhev2','grandeurig','grandeurhev','grandeurhg'] },
   { name:'싼타페',     ids:['santafe','santafehev'] },
