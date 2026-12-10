@@ -1,5 +1,5 @@
 /* 업데이트 안내 — 앱이 새 버전으로 바뀐 첫 실행에 '바뀐 내용'을 보여 주고, 버전을 누르면 지난 내역도 볼 수 있다.
-   카투가이드와 견인비 계산기가 같이 쓴다. 앱마다 changelog.js 에 내역(최신이 맨 위)을 적는다.
+   내역은 changelog.js 에 적는다(최신이 맨 위).
    WhatsNew.init({ list, version, key })  — key: 마지막으로 본 버전을 적어 둘 localStorage 이름 */
 (function () {
   'use strict';
@@ -39,11 +39,11 @@
     document.documentElement.classList.remove('wn-open');
     if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
   }
-  /* 지난번에 본 버전 이후의 내역만 모은다. 지난 버전이 목록에 없으면 최신 한 건만. */
+  /* 지난번에 본 버전보다 새로운 내역만 모은다. 공지 없이 올린 버전에서는 아무것도 띄우지 않는다. */
+  const num = v => parseInt(String(v).replace(/\D/g, ''), 10) || 0;
   function since(prev) {
-    const L = CFG.list;
-    const i = L.findIndex(e => e.v === prev);
-    return i > 0 ? L.slice(0, i) : (i === 0 ? [] : L.slice(0, 1));
+    const p = num(prev);
+    return p ? CFG.list.filter(e => num(e.v) > p) : [];
   }
   function init(cfg) {
     CFG = cfg;

@@ -4,7 +4,7 @@
   'use strict';
 
   const CARS = window.CARS || [];
-  const APP_VERSION = 'v33';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
+  const APP_VERSION = 'v34';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
   const LS = { theme: 'ctg.theme', last: 'ctg.last', trims: 'ctg.trims', memo: 'ctg.memo.' };
   const BRAND_LABEL = { 'KG모빌리티': 'KG모빌리티(쌍용)' };
   const BRAND_ORDER = ['현대', '기아', '제네시스', 'KG모빌리티', '테슬라', 'BMW', '벤츠', '아우디', '폭스바겐', '볼보', '렉서스', '포르쉐', '지프'];
@@ -508,7 +508,6 @@
   const IC_SHARE = '<path d="M12 15.5V4.2M8.2 8l3.8-3.8L15.8 8"/><path d="M6 12.5v6.3h12v-6.3"/>';
   const IC_LIST = '<path d="M5 7h14M5 12h14M5 17h14"/>';
   const IC_CAL = '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>';
-  const IC_CALC = '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>';
   const TYPE_ICON = { '내연': ICON.gauge, '하이브리드': ICON.drive, '전기': ICON.bolt, '수소': ICON.info };
 
   const themeBtnHtml = () => `<button type="button" class="tbtn ring" data-theme-toggle aria-label="${theme === 'dark' ? '화이트' : '다크'} 테마로 전환">${svg(theme === 'dark' ? IC_MOON : IC_SUN)}</button>`;
@@ -637,7 +636,6 @@
           ${carHeadHtml(c, t)}
           ${menuHtml(c, t, state.tab)}
           <button type="button" class="mrow" data-openlist>${svg(ICON.search)}<span><b>다른 차종 찾기</b><em>${FAMS.length}종</em></span></button>
-          ${calcLinkHtml()}
           <button type="button" class="verbtn" data-wn-open>앱 ${APP_VERSION} · 업데이트 내역</button>`}
       </aside>
       <section class="split-r" aria-label="차종 상세">
@@ -919,9 +917,6 @@
       <em>취급설명서로 확인된 값만 확정 표기</em>
     </div>`;
 
-  /* 견인비 계산기(별도 앱·별도 저장소 zzghdwn0405-byte/tow-calc)로 가는 링크 */
-  const calcLinkHtml = () => `<a class="mrow" href="https://zzghdwn0405-byte.github.io/tow-calc/" target="_blank" rel="noopener">${svg(IC_CALC)}<span><b>견인비 계산기</b><em>구난형 특수자동차 요금표 기준 · 별도 앱</em></span></a>`;
-
   const pageHeadHtml = (title, sub, back) => `<header class="vh pagehead">${back ? backBtnHtml() : ''}<div class="vh-id"><h1>${esc(title)}</h1><div class="vh-sub">${sub}</div></div>${toolsHtml(false)}</header>`;
 
   /* 첫 화면 큰 사진 — 최근 본 차종(사진이 있으면), 없으면 목록에서 가장 최신의 사진 있는 차 */
@@ -948,7 +943,6 @@
         ${brands.map(b => `<button type="button" class="mrow" data-brand="${esc(b)}">${svg(ICON.car)}<span><b>${esc(brandLabel(b))}</b><em>${famsOf(b).length}종</em></span></button>`).join('')}
       </div>
       <button type="button" class="mrow" data-all>${svg(IC_LIST)}<span><b>전체 최신순</b><em>${FAMS.length}종</em></span></button>
-      ${calcLinkHtml()}
       ${legend}
       <div class="foot">제조사 취급설명서·공식 제원에서 현장 필수 항목만 간소화했습니다. 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
   }

@@ -1,5 +1,5 @@
 /* 카투가이드 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'car-tow-guide-v33';
+const CACHE = 'car-tow-guide-v34';
 const ASSETS = [
   './',
   './index.html',
@@ -27,9 +27,7 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    // 캐시 저장소는 이 주소(origin) 전체가 함께 쓴다.
-    // 같은 주소의 다른 앱(driver30s-*, bloghelp-*) 캐시는 건드리지 않고
-    // 이 앱의 옛 버전만 지운다.
+    // 캐시 저장소는 이 주소(origin) 전체가 함께 쓰므로 이 앱의 옛 버전만 지운다.
     caches.keys()
       .then(keys => Promise.all(
         keys.filter(k => k.startsWith('car-tow-guide-') && k !== CACHE).map(k => caches.delete(k))
@@ -44,10 +42,13 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // 하위 앱(현장 30초 /driver-30s/, 블로그 도우미 /blog-helper/, 견인비 계산기 /tow-calc/)은 각자의
-  // 서비스워커가 맡는다. 여기서 가로채면 그 페이지가 이 앱의 오프라인
-  // 홈('./index.html')으로 저장되어 두 앱의 화면이 섞인다.
-  if (/(^|\/)(driver-30s|blog-helper|tow-calc)\//.test(url.pathname)) return;
+  // 이 앱의 파일만 다룬다. 그 밖의 주소는 가로채지 않는다
+  // (다른 화면이 이 앱의 오프라인 홈으로 저장되어 섞이지 않게).
+  const base = new URL('./', self.location).pathname;
+  if (!url.pathname.startsWith(base)) return;
+  const rel = url.pathname.slice(base.length);
+  const isPage = rel === '' || rel === 'index.html';
+  if (req.mode === 'navigate' ? !isPage : !(isPage || /^[^/]+\.(?:js|css|json)$/.test(rel) || /^(?:fonts|icons|imgs)\//.test(rel))) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
