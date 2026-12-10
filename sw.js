@@ -1,5 +1,5 @@
 /* 카투가이드 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'car-tow-guide-v32';
+const CACHE = 'car-tow-guide-v33';
 const ASSETS = [
   './',
   './index.html',
@@ -52,8 +52,11 @@ self.addEventListener('fetch', event => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put('./index.html', copy));
+        // 정상 응답만 저장한다 — 리다이렉트된 응답을 저장하면 오프라인에서 화면 열기가 실패한다
+        if (res && res.ok && !res.redirected) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put('./index.html', copy));
+        }
         return res;
       }).catch(() => caches.match('./index.html'))
     );
@@ -70,7 +73,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(req).then(hit => {
       const net = fetch(req).then(res => {
-        if (res && res.ok) {
+        if (res && res.ok && !res.redirected) {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(req, copy));
         }
@@ -88,7 +91,7 @@ function networkFirst(req) {
     const fromCache = () => caches.match(req);
     const timer = setTimeout(() => { fromCache().then(hit => { if (hit) finish(hit); }); }, 3500);
     fetch(req, { cache: 'no-cache' }).then(res => {
-      if (res && res.ok) {
+      if (res && res.ok && !res.redirected) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy));
       }

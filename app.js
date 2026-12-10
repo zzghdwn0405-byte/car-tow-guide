@@ -4,7 +4,7 @@
   'use strict';
 
   const CARS = window.CARS || [];
-  const APP_VERSION = 'v32';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
+  const APP_VERSION = 'v33';   // sw.js 의 캐시 이름(car-tow-guide-vNN)과 항상 같이 올린다 — tools/validate_cars.mjs 가 검사
   const LS = { theme: 'ctg.theme', last: 'ctg.last', trims: 'ctg.trims', memo: 'ctg.memo.' };
   const BRAND_LABEL = { 'KG모빌리티': 'KG모빌리티(쌍용)' };
   const BRAND_ORDER = ['현대', '기아', '제네시스', 'KG모빌리티', '테슬라', 'BMW', '벤츠', '아우디', '폭스바겐', '볼보', '렉서스', '포르쉐', '지프'];
@@ -218,8 +218,10 @@
     carId: CARS.some(c => c.id === qCar) ? qCar : (CARS.some(c => c.id === saved.carId) ? saved.carId : CARS[0].id),
     tab: TABS.some(t => t.k === (qs.get('tab') || saved.tab)) ? (qs.get('tab') || saved.tab) : 'spec',
     year: +(qs.get('year') || (!qCar && saved.year) || 0) || 0,
+    open: startView === 'detail' && (qs.get('open') === '1' || (!!qs.get('tab') && qs.get('tab') !== 'spec')),   // 좁은 화면: 상세 메뉴(false) / 항목 내용(true)
     query: ''
   };
+  let listOpen = !saved.carId && !qCar;   // 2분할 왼쪽: 메뉴 / 차종 목록
   if (qs.get('trim') != null && /^\d+$/.test(qs.get('trim'))) trimMap[state.carId] = +qs.get('trim');
 
   const car = () => CARS.find(c => c.id === state.carId) || CARS[0];
@@ -242,7 +244,7 @@
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
     const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.setAttribute('content', t === 'light' ? '#F5F6F9' : '#090C12');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#F4F5F7' : '#141517');
   }
   let theme = localStorage.getItem(LS.theme);
   if (theme !== 'light' && theme !== 'dark') theme = 'dark';
@@ -302,7 +304,7 @@
      go(): 새 화면을 history 에 쌓는다 (브랜드·차종·전체목록·홈 이동)
      swap(): 제자리에서 바꾼다 (탭·검색·트림)
      back(): 한 단계 뒤로. 기록이 없으면 홈으로(홈에서는 앱 종료 = 정상) */
-  const KEYS = ['view', 'backTo', 'brand', 'carId', 'year', 'tab', 'query'];
+  const KEYS = ['view', 'backTo', 'brand', 'carId', 'year', 'tab', 'open', 'query'];
   let depth = 0;
   const snap = () => ({ s: Object.fromEntries(KEYS.map(k => [k, state[k]])), depth, y: window.scrollY });
   const keep = () => { try { history.replaceState(snap(), ''); } catch (e) {} };
@@ -326,6 +328,7 @@
   function back() {
     if (state.query) { swap({ query: '' }); return; }
     if (depth > 0) { history.back(); return; }
+    if (state.view === 'detail' && state.open) { swap({ open: false }); return; }
     swap({ view: 'home', backTo: 'home', brand: null, query: '' });
   }
   function initNav() {
@@ -334,10 +337,13 @@
       // 딥링크로 바로 연 경우: 아래에 홈 기록을 깔아 두어 뒤로가기 시 홈으로 오게 한다
       const cur = snap();
       const detailUrl = location.pathname + location.search;
+      const wasOpen = state.open;
       try {
         history.replaceState({ s: { view: 'home', backTo: 'home', brand: null, carId: cur.s.carId, year: cur.s.year, tab: cur.s.tab, query: '' }, depth: 0, y: 0 }, '', location.pathname);
         depth = 1;
+        state.open = false;
         history.pushState(snap(), '', detailUrl);
+        if (wasOpen) { state.open = true; depth = 2; history.pushState(snap(), '', detailUrl); }
       } catch (e) {}
     } else {
       depth = 0;
@@ -385,11 +391,8 @@
     else if (state.view === 'all') body = renderAll();
     else body = renderDetail();
 
-    app.innerHTML = searchBar() + body;
+    app.innerHTML = body;
     stampFoot();
-    document.getElementById('listBtn').classList.toggle('active', state.view !== 'home' || searching);
-    const nb = document.getElementById('navBack');
-    if (nb) nb.hidden = (state.view === 'home' && !searching);
 
     const qi = $('#q');
     if (qi) {
@@ -409,34 +412,42 @@
       go({ brand: b.dataset.brand, view: 'brand', backTo: 'brand', query: '' });
     });
     app.querySelectorAll('[data-car]').forEach(b => b.onclick = () => {
-      const patch = { carId: b.dataset.car, year: +b.dataset.year || 0, tab: 'spec', view: 'detail', backTo: state.view === 'brand' ? 'brand' : (state.view === 'all' ? 'all' : 'home'), query: '' };
+      const patch = { carId: b.dataset.car, year: +b.dataset.year || 0, tab: 'spec', open: false, view: 'detail', backTo: state.view === 'brand' ? 'brand' : (state.view === 'all' ? 'all' : 'home'), query: '' };
       if (b.dataset.from !== 'brand' && state.view !== 'all') { if (state.view !== 'detail') patch.brand = null; }
       go(patch);
     });
-    app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => back());
-    app.querySelectorAll('[data-home]').forEach(b => b.onclick = () => go({ view: 'home', backTo: 'home', brand: null, query: '' }));
     app.querySelectorAll('[data-all]').forEach(b => b.onclick = () => go({ view: 'all', backTo: 'all', brand: null, query: '' }));
+    app.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => go({ tab: b.dataset.sec, open: true }));
+    bindDetail();
+  }
+
+  /* 상세 공통 동작 (좁은 화면·2분할) */
+  function bindDetail() {
     app.querySelectorAll('[data-trim]').forEach(b => b.onclick = () => {
       trimMap[state.carId] = +b.dataset.trim;
       localStorage.setItem(LS.trims, JSON.stringify(trimMap));
       swap({});
     });
-    app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => swap({ tab: b.dataset.tab }));
     bindFam(app);
-
+    const openMemo = () => {
+      const box = $('#memoBox');
+      if (!box) return;
+      box.classList.add('open');
+      const mt2 = $('#memoToggle');
+      if (mt2) mt2.setAttribute('aria-expanded', 'true');
+      box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      const ta2 = $('#memoText');
+      if (ta2) ta2.focus({ preventScroll: true });
+    };
+    app.querySelectorAll('[data-memo]').forEach(b => b.onclick = openMemo);
     const mt = $('#memoToggle');
     if (mt) mt.onclick = () => {
       const box = $('#memoBox');
       box.classList.toggle('open');
       mt.setAttribute('aria-expanded', box.classList.contains('open'));
-      if (box.classList.contains('open')) { const ta = $('#memoText'); if (ta) ta.focus(); }
+      if (box.classList.contains('open')) { const t2 = $('#memoText'); if (t2) t2.focus(); }
     };
-    const at = app.querySelector('.trim.on');
-    if (at && at.parentElement) {
-      const row = at.parentElement;
-      const ar = at.getBoundingClientRect(), rr = row.getBoundingClientRect();
-      row.scrollLeft = Math.max(0, row.scrollLeft + (ar.left - rr.left) - (rr.width - ar.width) / 2);
-    }
+    centerTrim();
     const ta = $('#memoText');
     if (ta) {
       ta.oninput = () => {
@@ -491,311 +502,181 @@
       + allBrands().map(b => `<button class="brand ${state.brand === b ? 'on' : ''}" data-lbrand="${esc(b)}" role="tab" aria-selected="${state.brand === b}"><span class="bd"></span>${esc(brandLabel(b))}</button>`).join('');
   }
 
-  function paneHeadHtml() {
-    const c = car(), t = trim(c);
-    return `
-      ${famBarHtml(c)}
-      <div class="ph-top">
-        <div class="eyebrow"><span class="dot"></span>${esc(c.brand)} · ${esc(c.type)} · ${state.year}년형</div>
-        ${STATUS(c)}
+  /* ── 상세 부품 ── */
+  const IC_MOON = '<path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/>';
+  const IC_SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>';
+  const IC_SHARE = '<path d="M12 15.5V4.2M8.2 8l3.8-3.8L15.8 8"/><path d="M6 12.5v6.3h12v-6.3"/>';
+  const IC_LIST = '<path d="M5 7h14M5 12h14M5 17h14"/>';
+  const IC_CAL = '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>';
+  const IC_CALC = '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>';
+  const TYPE_ICON = { '내연': ICON.gauge, '하이브리드': ICON.drive, '전기': ICON.bolt, '수소': ICON.info };
+
+  const themeBtnHtml = () => `<button type="button" class="tbtn ring" data-theme-toggle aria-label="${theme === 'dark' ? '화이트' : '다크'} 테마로 전환">${svg(theme === 'dark' ? IC_MOON : IC_SUN)}</button>`;
+  const toolsHtml = (full) => `<div class="vh-tools">${themeBtnHtml()}${full ? `<div class="vh-pill"><button type="button" class="tbtn" data-share aria-label="링크 공유">${svg(IC_SHARE)}</button><button type="button" class="tbtn" data-list aria-label="차종 목록">${svg(IC_LIST)}</button></div>` : ''}</div>`;
+  const backBtnHtml = () => `<button type="button" class="vh-back" data-back aria-label="뒤로">${svg(ICON.back, 2)}</button>`;
+
+  /* 구동륜 표시 — 위 두 칸이 앞바퀴, 아래 두 칸이 뒷바퀴 */
+  function wheelsHtml(d) {
+    d = String(d || '');
+    const f = ['FF', 'AWD', '4WD', 'PT'].includes(d), r = ['FR', 'RR', 'AWD', '4WD', 'PT'].includes(d);
+    return `<span class="wheels" aria-hidden="true"><i class="${f ? 'on' : ''}"></i><i class="${f ? 'on' : ''}"></i><i class="${r ? 'on' : ''}"></i><i class="${r ? 'on' : ''}"></i></span>`;
+  }
+
+  function carHeadHtml(c, t, o) {
+    o = o || {};
+    const ys = typeYears(famById[c.id], c.type);
+    const nm = `<span>${esc(c.name)}</span>`;
+    return `<header class="vh carhead">
+      ${o.back ? backBtnHtml() : ''}
+      <div class="vh-id">
+        <h1 class="${c.name.length > 9 ? 'sm' : ''}">${ys.length > 1 ? `<button type="button" data-yearsheet aria-haspopup="dialog" aria-label="${esc(c.name)} 연식 선택, 지금 ${state.year}년형">${nm}${svg(ICON.down, 2.2)}</button>` : nm}</h1>
+        <div class="vh-drive">${wheelsHtml(t.d)}<b>${esc(t.label)}</b><em>${esc(t.name)}</em></div>
+        <div class="vh-sub">${esc([brandLabel(c.brand), c.code].filter(Boolean).join(' '))} · ${state.year}년형 ${STATUS(c)}</div>
       </div>
-      <h1 class="${c.name.length > 9 ? 'sm' : ''}">${esc(c.name)}</h1>
-      <div class="ph-chips"><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="ph-trim">${esc(t.name)}</span></div>
-      ${driveWarnHtml(t, c)}`;
+      ${o.tools ? toolsHtml(true) : ''}
+    </header>`;
   }
 
-  /* 구동 경고 묶음 — 4WD/AWD 고정 경고가 먼저, 그다음 트림의 견인 안내.
-     좁은 높이(폰 가로)에서는 이 묶음을 한 줄로 접고 탭하면 펼친다(styles.css). */
-  function driveWarnHtml(t, c) {
-    const rows = [];
+  /* 무대 위 경고 — 4륜이면 2륜 견인 금지(is4wd 기준), 아니면 견인 방법의 첫 문장 */
+  function stageWarnHtml(c, t) {
     const d4 = is4wd(t, c);
-    if (d4 === 'fixed') rows.push(`<div class="warnbox d4">${svg(ICON.warn, 2.1)}<div><b>${D4_LABEL}</b><span>${D4_TEXT}</span></div></div>`);
-    else if (d4 === 'variant') rows.push(`<div class="warnbox d4">${svg(ICON.warn, 2.1)}<div><b>${D4V_LABEL}</b><span>${D4V_TEXT}</span></div></div>`);
-    if (t && t.tow) rows.push(`<div class="warnbox">${svg(ICON.warn, 2.1)}<div><b>견인 방법</b><span>${esc(t.tow)}</span></div></div>`);
-    return rows.length ? `<div class="ph-warns">${rows.join('')}</div>` : '';
+    if (d4) {
+      const title = d4 === 'fixed' ? '2륜 견인 금지' : 'AWD·4WD면 2륜 견인 금지';
+      const sub = d4 === 'fixed' ? '4륜 플랫베드(전체 적재)로만' : '4륜 플랫베드로만 · 트림 배지·하부 구동축 확인';
+      return `<div class="st-warn danger" role="alert">${svg(ICON.warn, 2)}<b>${title}</b><span>${sub}</span></div>`;
+    }
+    const first = String(t.tow || '').split(/\.\s/)[0].replace(/\.$/, '');
+    return `<div class="st-warn">${svg(ICON.tow, 1.8)}<b>${esc(first || '차종 매뉴얼 확인')}</b><span>견인 방법</span></div>`;
   }
 
-  function paneCardsHtml(c, t) {
-    const pad = n => String(n).padStart(2, '0');
-    const b12k = (b12Of(c) || {}).kind;
-    const tow = `<section class="scard c-tow" data-sec="tow">
-          <div class="schead">${svg(ICON.tow, 1.9)}<span>견인</span><em>${esc(t.label)}</em></div>
-          <div class="scbody">
-            ${c.load && c.load.length ? `<div class="sl"><b>적재·견인 방법</b><span>${c.load.length}가지 · 위에서부터</span></div><div class="steps">${steps(c.load)}</div>${srcLine(c, 'tow')}` : ''}
-            <div class="sl"><b>중립(N) · 견인 절차</b><span>${pad(c.tow.length)} STEP</span></div>
-            <div class="steps">${steps(c.tow)}</div>
-            ${c.load && c.load.length ? '' : srcLine(c, 'tow')}
-          </div>
-        </section>`;
-    const b12 = `<section class="scard c-b12" data-sec="b12">
-          <div class="schead">${svg(ICON.bolt, 1.9)}<span>12V</span><em>${esc((b12Of(c) || {}).tag || B12_TAG[b12k] || '미확인')}</em></div>
-          <div class="scbody">
-            ${b12Block(c, t)}
-            <div class="sl"><b>12V 점프</b><span>${pad(c.jump.length)} STEP</span></div>
-            <div class="steps">${steps(c.jump)}</div>
-            ${srcLine(c, 'jump')}
-            <div class="tip"><span class="k">SAFE</span><p>${BASIS_GENERAL} (+) 먼저, (-)는 마지막. 두 차량은 닿지 않게. 점프 후 바로 출발하지 말고 10~30분 충전하세요.</p></div>
-          </div>
-        </section>`;
-    const psi = `<section class="scard c-psi" data-sec="psi">
-          <div class="schead">${svg(ICON.gauge, 1.9)}<span>공기압</span><em>${esc(t.label)} · 냉간</em></div>
-          <div class="scbody">${psiBlockHtml(c, t)}${srcLine(c, 'psi')}</div>
-        </section>`;
-    const door = `<section class="scard c-door" data-sec="door">
-          <div class="schead">${svg(ICON.key, 1.9)}<span>문열기</span><em>공식 ${pad(c.door.length)} STEP</em></div>
-          <div class="scbody">
-            <div class="steps">${steps(c.door)}</div>
-            ${srcLine(c, 'door')}
-            <div class="sl fieldhead"><b>강제 문개방 노하우</b>${doorBasisTag(c)}</div>
-            ${fieldCardHtml(c)}
-          </div>
-        </section>`;
-    const hook = `<section class="scard c-hook" data-sec="hook">
-          <div class="schead">${svg(ICON.hook, 1.9)}<span>구난고리</span><em>HOOK</em></div>
-          <div class="scbody">${hookCardHtml(c)}${srcLine(c, 'hook')}</div>
-        </section>`;
-    /* 화면이 넓으면 두 칸으로 나뉜다(좌: 견인·공기압·구난고리 / 우: 12V·문열기).
-       좁을 때는 .scol 이 display:contents 라 order 순서(견인→12V→공기압→문열기→구난고리)로 한 줄에 쌓인다. */
-    return `<div class="splitcards">
-        <div class="scol">${tow}${psi}${hook}</div>
-        <div class="scol">${b12}${door}</div>
-      </div>`;
+  function stageHtml(c, t) {
+    return `<div class="stage">${stageWarnHtml(c, t)}<div id="cartop">${carTopHtml(c, t)}</div></div>`;
   }
 
-  /* ── 차종 사진(imgs/photos.json) — 있으면 실사 hero, 없으면 SVG 도식 ──
-     사진 파일은 다른 작업이 만들어 두는 압축본이라 그대로 쓴다(변환 금지).
-     `cut`(배경 제거본, imgs/cars_cut)이 있으면 어두운 그라데이션 위에 투명 컷아웃을 얹는다.
-     컷아웃은 1000×435 고정 캔버스(2.3:1)라 width/height 를 박아 CLS 0. */
-  const CUT_W = 1000, CUT_H = 435;
-  let PHOTOS = {};
-  try { PHOTOS = JSON.parse(localStorage.getItem('ctg.photos') || '{}') || {}; } catch (e) { PHOTOS = {}; }
-  function normPhotos(raw) {
-    const out = {};
-    const take = (id, v) => {
-      if (!id || !v || typeof v !== 'object') return;
-      const file = v.file || v.src || v.url;
-      if (!file) return;
-      out[id] = { file, cut: v.cut || '', source: v.source || '', author: v.author || '', license: v.license || '', page: v.page || '', model: v.model || '', w: v.w || v.width || 0, h: v.h || v.height || 0 };
+  /* 빠른 버튼 — 연식 · 파워트레인 · 메모. 세대 칩·트림 칩은 둘 이상일 때만 */
+  function quickHtml(c) {
+    const f = famById[c.id];
+    const ys = typeYears(f, c.type);
+    const yr = ys.length > 1
+      ? `<button type="button" class="qk" data-yearsheet aria-haspopup="dialog">${svg(IC_CAL)}<span>${state.year}년형</span></button>`
+      : `<span class="qk static">${svg(IC_CAL)}<span>${state.year}년형</span></span>`;
+    const types = f.types.length > 1
+      ? f.types.map(x => `<button type="button" class="qk ${x === c.type ? 'on' : ''}" data-ftype="${esc(x)}" aria-pressed="${x === c.type}">${svg(TYPE_ICON[x] || ICON.info)}<span>${esc(x)}</span></button>`).join('') : '';
+    const cands = candidates(f, c.type, state.year);
+    const gens = cands.length > 1
+      ? `<div class="fgen" role="tablist" aria-label="세대">${cands.map(x => `<button class="${x.id === c.id ? 'on' : ''}" data-fgen="${x.id}" role="tab" aria-selected="${x.id === c.id}">${esc(genLabel(x))}</button>`).join('')}</div>` : '';
+    return `<div class="quick">${yr}${types}<button type="button" class="qk" data-memo>${svg(ICON.pen)}<span>메모</span></button></div>
+      ${gens}${c.trims.length > 1 ? trimBlockHtml(c) : ''}`;
+  }
+
+  /* 네 가지 항목 메뉴 */
+  function menuHtml(c, t, current) {
+    const ps = psiSummary(c, t);
+    const b = (t && t.b12v) || c.b12v;
+    const subs = {
+      spec: `${t.label} · ${ps.unknown ? '공기압은 B필러 라벨' : ps.main}`,
+      door: (c.door || []).slice(0, 2).map(x => x.t).join(' · '),
+      jump: b && b.kind ? (b.label || B12_LABEL[b.kind] || '') : (c.jump && c.jump[0] ? c.jump[0].t : ''),
+      tow: c.hook && c.hook.store ? '후크 ' + c.hook.store : '보관 위치는 차종 매뉴얼 확인'
     };
-    if (Array.isArray(raw)) raw.forEach(v => take(v && (v.id || v.carId || v.car), v));
-    else if (raw && typeof raw === 'object') {
-      const src = raw.cars && typeof raw.cars === 'object' ? raw.cars : raw;
-      Object.keys(src).forEach(k => take(k, src[k]));
-    }
-    return out;
-  }
-  function photoOf(c) { return PHOTOS[c.id] || null; }
-  function photoSrc(p) {
-    const f = String(p.file || '');
-    return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars/' + f;
-  }
-  function cutSrc(p) {
-    const f = String(p.cut || '');
-    if (!f) return '';
-    return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars_cut/' + f;
-  }
-  /* 사진 캡션 — photos.json 의 model 에 연식(2025·2020 등)이 있으면 '사진: …' 줄을 함께 적는다.
-     연식이 없는 model 은 지금처럼 출처 한 줄만 — 캡션 높이가 고정이라 줄이 늘면 잘린다. */
-  function photoShot(p) {
-    const m = String((p && p.model) || '').trim();
-    if (!m || !/(19|20)\d{2}/.test(m)) return '';
-    return `<span class="ctshot">사진: ${esc(m)}</span>`;
-  }
-  function photoCredit(p, cut) {
-    const txt = '출처: ' + [p.source || '사진', p.author, p.license].filter(Boolean).join(' · ') + (cut ? ' · 배경 제거(변형)' : '');
-    const link = p.page
-      ? `<a class="ctsrc" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(txt)}</a>`
-      : `<span class="ctsrc">${esc(txt)}</span>`;
-    return photoShot(p) + link;
-  }
-  function carTopHtml(c, t) {
-    const p = photoOf(c);
-    if (p) {
-      const cut = cutSrc(p);
-      // 1순위 누끼(투명 WebP) → 실패하면 같은 차의 원본 사진(data-fallback) → 그것도 실패하면 도식
-      if (cut) {
-        return `<figure class="cartop hasphoto cut" id="cartop">
-          <div class="ctimg cut"><img class="ctcut" src="${esc(cut)}" data-car="${esc(c.id)}" data-fallback="${esc(photoSrc(p))}" alt="${esc(c.brand + ' ' + c.name)} 사진 — 배경 제거한 컷아웃" loading="lazy" decoding="async" width="${CUT_W}" height="${CUT_H}"></div>
-          <figcaption class="ctcap">${photoCredit(p, true)}</figcaption>
-        </figure>`;
-      }
-      return `<figure class="cartop hasphoto" id="cartop">
-        <div class="ctimg"><img src="${esc(photoSrc(p))}" data-car="${esc(c.id)}" alt="${esc(c.brand + ' ' + c.name)} 사진" loading="lazy" decoding="async" width="${p.w || 640}" height="${p.h || 360}"></div>
-        <figcaption class="ctcap">${photoCredit(p)}</figcaption>
-      </figure>`;
-    }
-    return carDiagramHtml(c, t);
+    const ic = { spec: ICON.drive, door: ICON.key, jump: ICON.bolt, tow: ICON.hook };
+    return `<nav class="menu" aria-label="정보 항목">${TABS.map(x => `<button type="button" class="mrow ${x.k === current ? 'on' : ''}" data-sec="${x.k}">${svg(ic[x.k])}<span><b>${x.label}</b><em>${esc(subs[x.k] || '')}</em></span></button>`).join('')}</nav>`;
   }
 
-  /* 도식 — 공통 실루엔 + 데이터 기반 하이라이트(구동륜·리프트 축·12V·구난고리) */
-  function carDiagramHtml(c, t) {
-    const d = String(t.d || '');
-    const drvF = d === 'FF' || d === 'AWD' || d === '4WD' || d === 'PT';
-    const drvR = d === 'FR' || d === 'RR' || d === 'AWD' || d === '4WD' || d === 'PT';
-    const lift = d === 'FF' ? 'f' : ((d === 'FR' || d === 'RR') ? 'r' : '');
-    const b = t.b12v || c.b12v || {};
-    const jp = String(b.jump_pos || '');
-    const jump = /엔진룸|본넷|후드|모터룸/.test(jp) ? 'f' : (/트렁크|적재함|화물|집칸/.test(jp) ? 'r' : '');
-    const cap = lift
-      ? `${t.label} · 2륜 견인 시 ${lift === 'f' ? '앞' : '뒤'}축을 들어 올림`
-      : (d === 'PT' ? '파트타임 4WD · 견인 방법은 아래 카드 문구 우선' : `${t.label} · 플랫베드(전체 적재) 우선`);
-    const wheels = (x, cls) => `<rect class="dg-w ${cls}" x="${x}" y="24" width="32" height="15" rx="7"/><rect class="dg-w ${cls}" x="${x}" y="109" width="32" height="15" rx="7"/>`;
-    const hot = (x, y, glyph) => `<g class="dg-hot" transform="translate(${x} ${y})"><circle class="dg-hotbg" r="9.5"/><g class="dg-ic" transform="translate(-7 -7) scale(.58)">${glyph}</g></g>`;
-    return `
-      <figure class="cartop dgm" id="cartop">
-        <div class="ctimg">
-          <svg viewBox="0 0 340 148" role="img" aria-label="${esc(c.name)} ${esc(t.label)} 도식 — 구동륜과 견인 시 들어 올릴 축">
-            <text class="dg-t" x="30" y="15">앞</text>
-            <text class="dg-t" x="310" y="15" text-anchor="end">뒤</text>
-            <rect class="dg-body" x="30" y="40" width="280" height="70" rx="22"/>
-            <path class="dg-line" d="M112 40 L98 110 M228 40 L242 110"/>
-            ${wheels(68, drvF ? 'on' : '')}
-            ${wheels(240, drvR ? 'on' : '')}
-            ${lift ? `<rect class="dg-lift" x="${lift === 'f' ? 62 : 234}" y="18" width="44" height="113" rx="16"/>` : ''}
-            ${jump ? hot(jump === 'f' ? 72 : 268, 75, ICON.bolt) : ''}
-            ${hot(25, 75, ICON.hook)}
-            ${hot(315, 75, ICON.hook)}
-          </svg>
-          <span class="ctbadge">도식 · 실제 위치와 다를 수 있음 — 실차 확인</span>
-        </div>
-        <figcaption class="ctcap">
-          <p class="dg-cap">${esc(cap)}</p>
-          <div class="dg-leg">
-            <span><i class="dgi on"></i>구동륜</span>
-            ${lift ? '<span><i class="dgi lift"></i>리프트 축</span>' : ''}
-            ${jump ? '<span><i class="dgi hot"></i>12V 점프</span>' : ''}
-            <span><i class="dgi hot"></i>구난고리</span>
-          </div>
-        </figcaption>
-      </figure>`;
-  }
+  const noteHtml = c => c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>${c.status === '공식' ? '근거 메모' : '확인 중인 사항'}</b><p>${esc(c.note)}</p></div></div>` : '';
+  const FOOT_CAR = '<div class="foot">현장 판단이 우선입니다. 구난고리·공기압은 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>';
+  const d4BoxHtml = (c, t) => {
+    const d4 = is4wd(t, c);
+    return d4 ? `<div class="warnbox d4">${svg(ICON.warn, 2.1)}<div><b>${d4 === 'fixed' ? D4_LABEL : D4V_LABEL}</b><span>${d4 === 'fixed' ? D4_TEXT : D4V_TEXT}</span></div></div>` : '';
+  };
 
-  /* 세로 화면 상세 상단 — 사진이 있을 때만(없으면 기존 화면 그대로) */
-  function narrowPhotoHtml(c) {
-    const p = photoOf(c);
-    if (!p) return '';
-    return `<figure class="carphoto" id="carphoto">
-      <img src="${esc(photoSrc(p))}" alt="${esc(c.brand + ' ' + c.name)} 사진" loading="lazy" decoding="async" width="${p.w || 640}" height="${p.h || 360}">
-      <figcaption>${photoCredit(p)}</figcaption>
-    </figure>`;
-  }
-  function refreshTop() {
-    // 좁은 화면은 여기서 끼워 넣지 않는다 — 아래 내용이 밀려 CLS 가 생긴다.
-    // 대신 매니페스토를 localStorage 에 저장해 두고, 다음 화면부터 첫 렌더에 바로 그린다.
-    // (캡션만은 사진 아래라 밀리지 않으므로 바로 고친다 — 새로 받은 model 의 연식이 보이게)
-    if (!split) {
-      const fig = document.getElementById('carphoto');
-      const cap = fig && fig.querySelector('figcaption');
-      const p = photoOf(car());
-      if (cap && p) cap.innerHTML = photoCredit(p);
-      return;
-    }
-    const f = document.getElementById('cartop');
-    if (!f) return;
-    const box = document.createElement('div');
-    box.innerHTML = carTopHtml(car(), trim(car()));
-    const next = box.firstElementChild;
-    if (next) f.replaceWith(next);
-  }
-  function loadPhotos() {
-    if (location.protocol.indexOf('http') !== 0) return;
-    fetch('imgs/photos.json', { cache: 'no-cache' })
-      .then(r => (r.ok ? r.json() : null))
-      .then(raw => {
-        if (!raw) return;
-        const next = normPhotos(raw);
-        if (JSON.stringify(next) === JSON.stringify(PHOTOS)) return;
-        PHOTOS = next;
-        try { localStorage.setItem('ctg.photos', JSON.stringify(next)); } catch (e) {}
-        refreshTop();
-      })
-      .catch(() => {});
-  }
-  /* 파일이 깨졌거나 빠졌으면 한 단계씩 내려간다: 누끼 → 원본 사진 → 도식.
-     기준은 '지금 고른 차'가 아니라 실패한 <img> 의 차종(data-car)이다. */
-  app.addEventListener('error', e => {
-    const img = e.target;
-    if (!img || img.tagName !== 'IMG') return;
-    const id = img.getAttribute('data-car') || (car() && car().id);
-    const c = CARS.find(x => x.id === id) || car();
-
-    const fallback = img.getAttribute('data-fallback');
-    if (fallback) {                       // 누끼 실패 → 같은 차의 원본 사진
-      img.removeAttribute('data-fallback');
-      img.classList.remove('ctcut');
-      const box = img.closest('.ctimg');
-      if (box) box.classList.remove('cut');
-      const fig = img.closest('.cartop');
-      if (fig) fig.classList.remove('cut');
-      img.src = fallback;
-      return;
-    }
-
-    if (id && PHOTOS[id]) {
-      delete PHOTOS[id];
-      try { localStorage.setItem('ctg.photos', JSON.stringify(PHOTOS)); } catch (err) {}
-    }
-    if (split && id === (car() && car().id)) {
-      const f = document.getElementById('cartop');
-      if (f && (f.classList.contains('hasphoto') || f.classList.contains('dgm'))) {
-        const box = document.createElement('div');
-        box.innerHTML = carDiagramHtml(c, trim(c));
-        const next = box.firstElementChild;
-        if (next) f.replaceWith(next);
-      }
-    } else if (!split) {
-      const f = document.getElementById('carphoto');
-      if (f) f.remove();
-    }
-  }, true);
-
-  function paneBodyHtml() {
+  function renderDetail() {
     const c = car(), t = trim(c);
+    if (state.open) {
+      const label = (TABS.find(x => x.k === state.tab) || TABS[0]).label;
+      return `
+        <header class="vh sechead">
+          ${backBtnHtml()}
+          <div class="vh-id"><h1>${label}</h1><div class="vh-sub">${esc(c.name)} · ${state.year}년형 · ${esc(t.label)}</div></div>
+          ${toolsHtml(false)}
+        </header>
+        ${state.tab === 'tow' ? d4BoxHtml(c, t) : ''}
+        <section class="tabbody">${renderTab(c, t)}</section>
+        ${FOOT_CAR}`;
+    }
     return `
-      ${trimBlockHtml(c)}
-      ${carTopHtml(c, t)}
-      ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>${c.status === '공식' ? '근거 메모' : '확인 중인 사항'}</b><p>${esc(c.note)}</p></div></div>` : ''}
-      ${paneCardsHtml(c, t)}
+      ${carHeadHtml(c, t, { back: true, tools: true })}
+      ${stageHtml(c, t)}
+      ${quickHtml(c)}
+      ${menuHtml(c, t, '')}
+      ${noteHtml(c)}
       ${memoHtml(c)}
       ${sourcesBlock(c)}
-      <div class="foot">현장 판단이 우선입니다. 구난고리·공기압은 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
+      ${FOOT_CAR}`;
+  }
+
+  /* ───── 2분할 화면 ───── */
+  function listPaneHtml() {
+    return `
+      <div class="lp-top"><button type="button" class="vh-back" data-closelist aria-label="메뉴로">${svg(ICON.back, 2)}</button>${searchBar()}</div>
+      <div class="lbrands" id="lbrands" role="tablist" aria-label="제조사">${brandChipsHtml()}</div>
+      <div class="listhead" id="lhead">${listHeadHtml()}</div>
+      <div class="carlist" id="carlist" role="listbox" aria-label="차종 목록">${carListHtml()}</div>`;
   }
 
   function renderSplit() {
-    const rail = [['tow', ICON.tow, '견인'], ['b12', ICON.bolt, '12V'], ['psi', ICON.gauge, '공기압'], ['door', ICON.key, '문열기'], ['hook', ICON.hook, '구난고리']];
+    const c = car(), t = trim(c);
+    const pbOld = document.getElementById('panebody');
+    const clOld = document.getElementById('carlist');
+    const keepY = pbOld && pbOld.dataset.car === c.id ? pbOld.scrollTop : 0;
+    const listY = clOld ? clOld.scrollTop : -1;
+    const label = (TABS.find(x => x.k === state.tab) || TABS[0]).label;
     app.innerHTML = `
       <aside class="split-l">
-        ${searchBar()}
-        ${calcLinkHtml()}
-        <div class="lbrands" id="lbrands" role="tablist" aria-label="제조사">${brandChipsHtml()}</div>
-        <div class="listhead" id="lhead">${listHeadHtml()}</div>
-        <div class="carlist" id="carlist" role="listbox" aria-label="차종 목록">${carListHtml()}</div>
+        ${listOpen ? listPaneHtml() : `
+          ${carHeadHtml(c, t)}
+          ${menuHtml(c, t, state.tab)}
+          <button type="button" class="mrow" data-openlist>${svg(ICON.search)}<span><b>다른 차종 찾기</b><em>${FAMS.length}종</em></span></button>
+          ${calcLinkHtml()}
+          <button type="button" class="verbtn" data-wn-open>앱 ${APP_VERSION} · 업데이트 내역</button>`}
       </aside>
       <section class="split-r" aria-label="차종 상세">
-        <div class="pane-main">
-          <div class="panehead" id="panehead">${paneHeadHtml()}</div>
-          <div class="panebody" id="panebody">${paneBodyHtml()}</div>
+        ${toolsHtml(true)}
+        <div class="panebody" id="panebody" data-car="${esc(c.id)}">
+          ${listOpen ? carHeadHtml(c, t) : ''}
+          ${stageHtml(c, t)}
+          ${quickHtml(c)}
+          <h2 class="sectitle" id="sectitle">${label}</h2>
+          ${state.tab === 'tow' ? d4BoxHtml(c, t) : ''}
+          <section class="tabbody">${renderTab(c, t)}</section>
+          ${noteHtml(c)}
+          ${memoHtml(c)}
+          ${sourcesBlock(c)}
+          ${FOOT_CAR}
         </div>
-        <nav class="quickrail" id="quickrail" aria-label="카드 바로가기">
-          ${rail.map(r => `<button class="qbtn" data-jump="${r[0]}" aria-label="${r[2]} 카드로 이동">${svg(r[1], 1.9)}<span>${r[2]}</span></button>`).join('')}
-        </nav>
       </section>`;
-
     stampFoot();
-    const nb = document.getElementById('navBack');
-    if (nb) nb.hidden = true;
-    const lb = document.getElementById('listBtn');
-    if (lb) lb.classList.toggle('active', !!(state.query || state.brand));
-    const top = document.querySelector('.top');
-    if (top) top.classList.remove('stuck');
-    bindList();
-    bindPane();
-    // 마지막에 본 차종이 목록 밖에 있으면 가운데로 — 오른쪽이 무엇을 보여 주는지 바로 보이게
+    if (listOpen) bindList();
+    bindDetail();
+    app.querySelectorAll('[data-openlist]').forEach(b => b.onclick = () => { listOpen = true; render(); });
+    app.querySelectorAll('[data-closelist]').forEach(b => b.onclick = () => { listOpen = false; state.query = ''; render(); });
+    app.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
+      swap({ tab: b.dataset.sec });
+      const h = document.getElementById('sectitle'), pb = document.getElementById('panebody');
+      if (h && pb) pb.scrollTo({ top: Math.max(0, h.offsetTop - 8), behavior: 'smooth' });
+    });
+    const pb = document.getElementById('panebody');
+    if (pb) pb.scrollTop = keepY;
     const cl = document.getElementById('carlist');
-    const cur = cl && cl.querySelector('.srow.on');
-    if (cur) {
-      const r = cur.getBoundingClientRect(), cr = cl.getBoundingClientRect();
-      if (r.bottom > cr.bottom || r.top < cr.top) cl.scrollTop += (r.top - cr.top) - (cr.height - r.height) / 2;
+    if (cl) {
+      if (listY >= 0) cl.scrollTop = listY;
+      else {   // 처음 열 때는 보고 있는 차종이 가운데 오게
+        const cur = cl.querySelector('.srow.on');
+        if (cur) {
+          const r = cur.getBoundingClientRect(), cr = cl.getBoundingClientRect();
+          if (r.bottom > cr.bottom || r.top < cr.top) cl.scrollTop += (r.top - cr.top) - (cr.height - r.height) / 2;
+        }
+      }
     }
   }
 
@@ -849,121 +730,176 @@
     cl.scrollTop = 0;
   }
 
-  function bindPane() {
-    app.querySelectorAll('#panebody [data-trim]').forEach(b => b.onclick = () => {
-      trimMap[state.carId] = +b.dataset.trim;
-      localStorage.setItem(LS.trims, JSON.stringify(trimMap));
-      keep(); saveLast();
-      refreshPane(true);
-    });
-    const mt = $('#memoToggle');
-    if (mt) mt.onclick = () => {
-      const box = $('#memoBox');
-      box.classList.toggle('open');
-      mt.setAttribute('aria-expanded', box.classList.contains('open'));
-      if (box.classList.contains('open')) { const t2 = $('#memoText'); if (t2) t2.focus(); }
+  /* ── 차종 사진(imgs/photos.json) — 있으면 실사 hero, 없으면 SVG 도식 ──
+     사진 파일은 다른 작업이 만들어 두는 압축본이라 그대로 쓴다(변환 금지).
+     `cut`(배경 제거본, imgs/cars_cut)이 있으면 어두운 그라데이션 위에 투명 컷아웃을 얹는다.
+     컷아웃은 1000×435 고정 캔버스(2.3:1)라 width/height 를 박아 CLS 0. */
+  const CUT_W = 1000, CUT_H = 435;
+  let PHOTOS = {};
+  try { PHOTOS = JSON.parse(localStorage.getItem('ctg.photos') || '{}') || {}; } catch (e) { PHOTOS = {}; }
+  function normPhotos(raw) {
+    const out = {};
+    const take = (id, v) => {
+      if (!id || !v || typeof v !== 'object') return;
+      const file = v.file || v.src || v.url;
+      if (!file) return;
+      out[id] = { file, cut: v.cut || '', source: v.source || '', author: v.author || '', license: v.license || '', page: v.page || '', model: v.model || '', w: v.w || v.width || 0, h: v.h || v.height || 0 };
     };
-    const ta = $('#memoText');
-    if (ta) ta.oninput = () => {
-      const v = ta.value;
-      if (v.trim()) localStorage.setItem(memoKey(car().id), v);
-      else localStorage.removeItem(memoKey(car().id));
-      const box = $('#memoBox');
-      if (box) box.classList.toggle('has', !!v.trim());
-      const st = $('#memoState');
-      if (st) st.textContent = '저장됨';
-    };
-    centerTrim();
-    bindRail();
-    bindFam(app);
-    app.querySelectorAll('#panehead .ph-warns').forEach(w => {
-      w.onclick = () => w.classList.toggle('opn');
-    });
-  }
-
-  /* 오른쪽 가장자리 퀵 액션 — 누르면 그 카드로 스크롤, 스크롤 스파이로 현재 카드 표시 */
-  function bindRail() {
-    const pb = document.getElementById('panebody');
-    const rail = document.getElementById('quickrail');
-    if (!pb || !rail) return;
-    const cards = Array.from(pb.querySelectorAll('.scard'));
-    let lastJump = '', jumping = false, jt = 0;
-    const mark = () => {
-      if (jumping || !rail.offsetParent) return;
-      let best = -Infinity;
-      let cands = [];
-      const top = pb.getBoundingClientRect().top;
-      cards.forEach(el => {
-        const y = el.getBoundingClientRect().top - top;
-        if (y > 14) return;
-        if (y > best) { best = y; cands = [el]; } else if (y === best) cands.push(el);
-      });
-      // 가로 2열이면 같은 높이의 카드가 둘이다 — 마지막에 누른 카드를 우선
-      const cur = cands.find(e => e.dataset.sec === lastJump) || cands[0] || cards[0] || null;
-      const sec = cur ? cur.dataset.sec : '';
-      rail.querySelectorAll('.qbtn').forEach(b => b.classList.toggle('on', b.dataset.jump === sec));
-    };
-    rail.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
-      const el = pb.querySelector('.scard[data-sec="' + b.dataset.jump + '"]');
-      if (!el) return;
-      const y = el.getBoundingClientRect().top - pb.getBoundingClientRect().top + pb.scrollTop - 8;
-      lastJump = b.dataset.jump;
-      jumping = true;
-      clearTimeout(jt);
-      jt = setTimeout(() => { jumping = false; }, 700);
-      try { pb.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { pb.scrollTop = Math.max(0, y); }
-      rail.querySelectorAll('.qbtn').forEach(x => x.classList.toggle('on', x === b));
-    });
-    let raf = 0;
-    pb.onscroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => { raf = 0; mark(); });
-    };
-    mark();
-  }
-
-  function centerTrim() {
-    const at = app.querySelector('#panebody .trim.on');
-    if (!at || !at.parentElement) return;
-    const row = at.parentElement;
-    const ar = at.getBoundingClientRect(), rr = row.getBoundingClientRect();
-    row.scrollLeft = Math.max(0, row.scrollLeft + (ar.left - rr.left) - (rr.width - ar.width) / 2);
-  }
-
-  function refreshPane(keepScroll) {
-    const ph = document.getElementById('panehead');
-    const pb = document.getElementById('panebody');
-    if (!ph || !pb) return;
-    const y = pb.scrollTop;
-    ph.innerHTML = paneHeadHtml();
-    pb.innerHTML = paneBodyHtml();
-    bindPane();
-    pb.scrollTop = keepScroll ? y : 0;
-  }
-
-  /* 목록에서 고르기 — 이미 보고 있는 차종이면 보던 세대·연식을 그대로 둔다(검색으로 콕 집은 경우만 이동) */
-  function pick(id, year, pin) {
-    const same = famById[id] === famById[state.carId];
-    if (!same || pin) {
-      if (state.carId !== id) state.tab = 'spec';
-      state.carId = id;
-      state.year = year || 0;
-      fixYear();
+    if (Array.isArray(raw)) raw.forEach(v => take(v && (v.id || v.carId || v.car), v));
+    else if (raw && typeof raw === 'object') {
+      const src = raw.cars && typeof raw.cars === 'object' ? raw.cars : raw;
+      Object.keys(src).forEach(k => take(k, src[k]));
     }
-    state.view = 'detail';
-    keep();
-    saveLast();
-    markRows();
-    refreshPane(same && !pin);
+    return out;
   }
-  function markRows() {
-    const cur = famById[state.carId];
-    app.querySelectorAll('#carlist .srow').forEach(r => {
-      const on = famById[r.dataset.pick] === cur;
-      r.classList.toggle('on', on);
-      r.setAttribute('aria-selected', String(on));
-    });
+  function photoOf(c) { return PHOTOS[c.id] || null; }
+  function photoSrc(p) {
+    const f = String(p.file || '');
+    return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars/' + f;
   }
+  function cutSrc(p) {
+    const f = String(p.cut || '');
+    if (!f) return '';
+    return /^(https?:)?\/\/|^\.?\/|^imgs\//.test(f) ? f : 'imgs/cars_cut/' + f;
+  }
+  /* 사진 캡션 — photos.json 의 model 에 연식(2025·2020 등)이 있으면 '사진: …' 줄을 함께 적는다.
+     연식이 없는 model 은 지금처럼 출처 한 줄만 — 캡션 높이가 고정이라 줄이 늘면 잘린다. */
+  function photoShot(p) {
+    const m = String((p && p.model) || '').trim();
+    if (!m || !/(19|20)\d{2}/.test(m)) return '';
+    return `<span class="ctshot">사진: ${esc(m)}</span>`;
+  }
+  function photoCredit(p, cut) {
+    const txt = '출처: ' + [p.source || '사진', p.author, p.license].filter(Boolean).join(' · ') + (cut ? ' · 배경 제거(변형)' : '');
+    const link = p.page
+      ? `<a class="ctsrc" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(txt)}</a>`
+      : `<span class="ctsrc">${esc(txt)}</span>`;
+    return photoShot(p) + link;
+  }
+  /* 사진 속 차의 앞이 어느 쪽인지 — 구난고리 표시가 뒤바뀌지 않게(컷아웃 파일 이름 기준) */
+  const FACE_RIGHT = ['avanteMD', 'bmwx5', 'bongo', 'bongo3', 'casper', 'cayenne', 'ev3', 'ev6', 'glc', 'grandeurhev', 'k7premier', 'konahev', 'q7', 'ray', 'sclass', 'sonatahev', 'sportage', 'sportagehev', 'staria', 'taycan', 'tesla', 'wrangler'];
+  const FACE_FRONT = ['es300h', 'torres', 'tucson', 'tucsonhev'];   // 거의 정면 — 지시선 없이 글자만
+  /* 사진 방향을 확인해 둔 컷아웃. 새로 추가한 사진은 확인 전까지 지시선 없이 글자만 */
+  const FACE_LEFT = ['a6', 'avante', 'avantehev', 'bmw3', 'bmw5', 'bmwix', 'cls450', 'eclass', 'eqe', 'ev9', 'gle', 'grandcherokee', 'grandeur', 'grandeurhev2', 'grandeurhg', 'gv80', 'ioniq5', 'ioniq6', 'k3', 'k5', 'k5hev', 'k5tf', 'k8', 'k8hev', 'kona', 'konasx2hev', 'niro', 'palisade', 'porter', 'porter2', 'q5', 'rayice', 'santafe', 'santafehev', 'sonata2020', 'sonatalf', 'sorento', 'sorentohev', 'tiguan', 'xc60', 'xc90'];
+  function faceOf(p) {
+    const k = String(p.cut || '').split('/').pop().replace(/\.\w+$/, '');
+    return FACE_RIGHT.includes(k) ? 'right' : (FACE_LEFT.includes(k) ? 'left' : 'front');
+  }
+  function calloutHtml(c, face) {
+    const h = c.hook || {};
+    const one = (end, label, text) => {
+      if (!text) return '';
+      const side = face === 'right' ? (end === 'front' ? 'r' : 'l') : (end === 'front' ? 'l' : 'r');
+      return `<button type="button" class="callout ${side}${face === 'front' ? ' nostem' : ''}" data-sec="tow" aria-label="${label}: ${esc(text)}"><em>${label}</em><b>${esc(text)}</b></button>`;
+    };
+    return one('front', '앞 구난고리', h.front) + one('rear', '뒤 구난고리', h.rear);
+  }
+  function carTopHtml(c, t) {
+    const p = photoOf(c);
+    if (p) {
+      const cut = cutSrc(p);
+      // 1순위 누끼(투명 WebP) → 실패하면 같은 차의 원본 사진(data-fallback) → 그것도 실패하면 도식
+      if (cut) {
+        return `<figure class="cartop cut">
+          <div class="st-car">${calloutHtml(c, faceOf(p))}
+            <img class="st-refl" src="${esc(cut)}" alt="" aria-hidden="true" width="${CUT_W}" height="${CUT_H}">
+            <img class="st-img" src="${esc(cut)}" data-img-car="${esc(c.id)}" data-fallback="${esc(photoSrc(p))}" alt="${esc(c.brand + ' ' + c.name)} 사진 — 배경 제거한 컷아웃" decoding="async" width="${CUT_W}" height="${CUT_H}">
+          </div>
+          <figcaption class="ctcap">${photoCredit(p, true)}</figcaption>
+        </figure>`;
+      }
+      return `<figure class="cartop">
+        <div class="st-car flat"><img class="st-img" src="${esc(photoSrc(p))}" data-img-car="${esc(c.id)}" alt="${esc(c.brand + ' ' + c.name)} 사진" decoding="async" width="${p.w || 640}" height="${p.h || 360}"></div>
+        <figcaption class="ctcap">${photoCredit(p)}</figcaption>
+      </figure>`;
+    }
+    return carDiagramHtml(c, t);
+  }
+
+  /* 도식 — 공통 실루엔 + 데이터 기반 하이라이트(구동륜·리프트 축·12V·구난고리) */
+  function carDiagramHtml(c, t) {
+    const d = String(t.d || '');
+    const drvF = d === 'FF' || d === 'AWD' || d === '4WD' || d === 'PT';
+    const drvR = d === 'FR' || d === 'RR' || d === 'AWD' || d === '4WD' || d === 'PT';
+    const lift = d === 'FF' ? 'f' : ((d === 'FR' || d === 'RR') ? 'r' : '');
+    const b = t.b12v || c.b12v || {};
+    const jp = String(b.jump_pos || '');
+    const jump = /엔진룸|본넷|후드|모터룸/.test(jp) ? 'f' : (/트렁크|적재함|화물|집칸/.test(jp) ? 'r' : '');
+    const cap = lift
+      ? `${t.label} · 2륜 견인 시 ${lift === 'f' ? '앞' : '뒤'}축을 들어 올림`
+      : (d === 'PT' ? '파트타임 4WD · 견인 방법은 아래 카드 문구 우선' : `${t.label} · 플랫베드(전체 적재) 우선`);
+    const wheels = (x, cls) => `<rect class="dg-w ${cls}" x="${x}" y="24" width="32" height="15" rx="7"/><rect class="dg-w ${cls}" x="${x}" y="109" width="32" height="15" rx="7"/>`;
+    const hot = (x, y, glyph) => `<g class="dg-hot" transform="translate(${x} ${y})"><circle class="dg-hotbg" r="9.5"/><g class="dg-ic" transform="translate(-7 -7) scale(.58)">${glyph}</g></g>`;
+    return `
+      <figure class="cartop dgm">
+        <div class="ctimg">
+          <svg viewBox="0 0 340 148" role="img" aria-label="${esc(c.name)} ${esc(t.label)} 도식 — 구동륜과 견인 시 들어 올릴 축">
+            <text class="dg-t" x="30" y="15">앞</text>
+            <text class="dg-t" x="310" y="15" text-anchor="end">뒤</text>
+            <rect class="dg-body" x="30" y="40" width="280" height="70" rx="22"/>
+            <path class="dg-line" d="M112 40 L98 110 M228 40 L242 110"/>
+            ${wheels(68, drvF ? 'on' : '')}
+            ${wheels(240, drvR ? 'on' : '')}
+            ${lift ? `<rect class="dg-lift" x="${lift === 'f' ? 62 : 234}" y="18" width="44" height="113" rx="16"/>` : ''}
+            ${jump ? hot(jump === 'f' ? 72 : 268, 75, ICON.bolt) : ''}
+            ${hot(25, 75, ICON.hook)}
+            ${hot(315, 75, ICON.hook)}
+          </svg>
+          <span class="ctbadge">도식 · 실제 위치와 다를 수 있음 — 실차 확인</span>
+        </div>
+        <figcaption class="ctcap">
+          <p class="dg-cap">${esc(cap)}</p>
+          <div class="dg-leg">
+            <span><i class="dgi on"></i>구동륜</span>
+            ${lift ? '<span><i class="dgi lift"></i>리프트 축</span>' : ''}
+            ${jump ? '<span><i class="dgi hot"></i>12V 점프</span>' : ''}
+            <span><i class="dgi hot"></i>구난고리</span>
+          </div>
+        </figcaption>
+      </figure>`;
+  }
+
+  function loadPhotos() {
+    if (location.protocol.indexOf('http') !== 0) return;
+    fetch('imgs/photos.json', { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(raw => {
+        if (!raw) return;
+        const next = normPhotos(raw);
+        if (JSON.stringify(next) === JSON.stringify(PHOTOS)) return;
+        PHOTOS = next;
+        try { localStorage.setItem('ctg.photos', JSON.stringify(next)); } catch (e) {}
+        if (!state.query) render();
+      })
+      .catch(() => {});
+  }
+  /* 파일이 깨졌거나 빠졌으면 한 단계씩 내려간다: 누끼 → 원본 사진 → 도식.
+     기준은 '지금 고른 차'가 아니라 실패한 <img> 의 차종(data-img-car)이다. */
+  app.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.getAttribute('data-img-car')) return;
+    const id = img.getAttribute('data-img-car');
+    const c = CARS.find(x => x.id === id) || car();
+
+    const fallback = img.getAttribute('data-fallback');
+    if (fallback) {                       // 누끼 실패 → 같은 차의 원본 사진
+      img.removeAttribute('data-fallback');
+      const box = img.closest('.st-car');
+      if (box) {
+        box.classList.add('flat');
+        box.querySelectorAll('.callout,.st-refl').forEach(x => x.remove());
+      }
+      img.src = fallback;
+      return;
+    }
+
+    if (id && PHOTOS[id]) {
+      delete PHOTOS[id];
+      try { localStorage.setItem('ctg.photos', JSON.stringify(PHOTOS)); } catch (err) {}
+    }
+    const f = document.getElementById('cartop');
+    if (f && id === car().id) f.innerHTML = carDiagramHtml(c, trim(c));
+  }, true);
 
   function searchBar() {
     return `
@@ -984,37 +920,35 @@
     </div>`;
 
   /* 견인비 계산기(별도 앱·별도 저장소 zzghdwn0405-byte/tow-calc)로 가는 링크 */
-  const calcLinkHtml = () => `<a class="calclink" href="https://zzghdwn0405-byte.github.io/tow-calc/" target="_blank" rel="noopener">${svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 1.9)}<span><b>견인비 계산기</b><em>구난형 특수자동차 요금표 기준 · 별도 앱</em></span>${svg(ICON.arrow, 2)}</a>`;
+  const calcLinkHtml = () => `<a class="mrow" href="https://zzghdwn0405-byte.github.io/tow-calc/" target="_blank" rel="noopener">${svg(IC_CALC)}<span><b>견인비 계산기</b><em>구난형 특수자동차 요금표 기준 · 별도 앱</em></span></a>`;
+
+  const pageHeadHtml = (title, sub, back) => `<header class="vh pagehead">${back ? backBtnHtml() : ''}<div class="vh-id"><h1>${esc(title)}</h1><div class="vh-sub">${sub}</div></div>${toolsHtml(false)}</header>`;
+
+  /* 첫 화면 큰 사진 — 최근 본 차종(사진이 있으면), 없으면 목록에서 가장 최신의 사진 있는 차 */
+  function homeHeroHtml() {
+    let c = CARS.find(x => x.id === saved.carId);
+    const recent = !!c;
+    if (!c) c = FAMS.map(f => carById(defaultSel(f).carId)).find(x => photoOf(x) && cutSrc(photoOf(x)));
+    if (!c) return '';
+    const p = photoOf(c), year = recent && saved.year ? saved.year : lastYear(c);
+    const img = p && cutSrc(p) ? `<img src="${esc(cutSrc(p))}" alt="" width="${CUT_W}" height="${CUT_H}">` : '';
+    return `<div class="hero-home">
+      <button type="button" data-car="${c.id}" data-year="${year}">${img}<span><em>${recent ? '최근 본 차종' : '최신 모델'}</em><b>${esc(c.name)} · ${year}년형</b></span></button>
+      ${img ? `<div class="ctcap">${photoCredit(p, true)}</div>` : ''}
+    </div>`;
+  }
 
   function renderHome() {
     const brands = allBrands();
-    const recent = CARS.find(c => c.id === saved.carId);
     return `
-      <div class="homehead">
-        <div class="eyebrow"><span class="dot"></span>전 차종 ${FAMS.length}종 · 앱 ${APP_VERSION}<button type="button" class="verbtn" data-wn-open>업데이트 내역</button></div>
-        <h2>제조사별 차종</h2>
-        <p>신차 출고 때 받는 제조사 취급설명서에서 현장 필수 항목만 남겼습니다. 구동·견인·12V 점프·문열기·구난고리·공기압을 한 화면에서 봅니다.</p>
+      ${pageHeadHtml('카투가이드', `${FAMS.length}종 · 취급설명서 기준<button type="button" class="verbtn" data-wn-open>앱 ${APP_VERSION} · 업데이트 내역</button>`)}
+      ${homeHeroHtml()}
+      ${searchBar()}
+      <div class="brandgrid2">
+        ${brands.map(b => `<button type="button" class="mrow" data-brand="${esc(b)}">${svg(ICON.car)}<span><b>${esc(brandLabel(b))}</b><em>${famsOf(b).length}종</em></span></button>`).join('')}
       </div>
-      ${recent ? `<button class="recent" data-car="${recent.id}" data-year="${saved.year || ''}">
-        <span class="ric">${svg(ICON.car, 1.8)}</span>
-        <span class="rtxt"><em>최근 본 차종</em><b>${esc(recent.name)} <i>${esc(brandLabel(recent.brand))}${saved.year ? ` · ${esc(saved.year)}년형` : ''}</i></b></span>
-        <span class="chev">${svg(ICON.arrow, 2)}</span>
-      </button>` : ''}
-      <div class="allrow top">
-        <button class="allbtn" data-all>${svg(ICON.search, 1.9)} 전체 차종 최신순으로 보기</button>
-      </div>
+      <button type="button" class="mrow" data-all>${svg(IC_LIST)}<span><b>전체 최신순</b><em>${FAMS.length}종</em></span></button>
       ${calcLinkHtml()}
-      <div class="brandgrid">
-        ${brands.map(b => {
-          const list = famsOf(b);
-          const names = list.slice(0, 3).map(f => f.name).join(' · ');
-          return `<button class="bcard" data-brand="${esc(b)}">
-            <div class="bctop"><span class="bcname">${esc(brandLabel(b))}</span><span class="bcount">${list.length}</span></div>
-            <div class="bcmodels">${esc(names)}${list.length > 3 ? ' 외' : ''}</div>
-            <div class="bcfoot"><span>최신 ${list[0] ? list[0].year : '—'}</span>${svg(ICON.arrow, 2)}</div>
-          </button>`;
-        }).join('')}
-      </div>
       ${legend}
       <div class="foot">제조사 취급설명서·공식 제원에서 현장 필수 항목만 간소화했습니다. 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
   }
@@ -1035,26 +969,20 @@
   function renderBrand() {
     const rows = famRows(state.brand);
     return `
-      <div class="brandhead">
-        <div class="eyebrow"><span class="dot"></span>제조사</div>
-        <h2>${esc(brandLabel(state.brand))}</h2>
-        <p>${rows.length}개 차종 · 최신 모델순</p>
-      </div>
-      <div class="rows brandrows">
+      ${pageHeadHtml(brandLabel(state.brand), `${rows.length}개 차종 · 최신 모델순`, true)}
+      ${searchBar()}
+      <div class="rows">
         ${rows.map(r => famRowHtml(r, 'brand')).join('')}
       </div>
-      <div class="foot">같은 차종은 하나로 묶었습니다. 차종을 열면 맨 위 [연식 선택]에서 연식·세대를 고릅니다.</div>`;
+      <div class="foot">같은 차종은 하나로 묶었습니다. 차종을 열고 위의 차 이름이나 연식 버튼에서 연식·세대를 고릅니다.</div>`;
   }
 
   function renderAll() {
     const rows = famRows(null);
     return `
-      <div class="brandhead">
-        <div class="eyebrow"><span class="dot"></span>전 차종</div>
-        <h2>최신 모델순</h2>
-        <p>${rows.length}개 차종 · 제조사 구분 없이</p>
-      </div>
-      <div class="rows brandrows">
+      ${pageHeadHtml('전체 최신순', `${rows.length}개 차종 · 제조사 구분 없이`, true)}
+      ${searchBar()}
+      <div class="rows">
         ${rows.map(r => famRowHtml(r, 'all')).join('')}
       </div>
       <div class="foot">최신 판매 연식 기준 정렬입니다. 검색창에서 차종명·코드·연식(예: 그랜저 2019)을 바로 찾을 수 있습니다.</div>`;
@@ -1063,54 +991,11 @@
   function renderSearch() {
     const rows = famRows(null);
     return `
-      <div class="listhead"><b>검색 결과</b><span>${rows.length}종 · 최신순</span></div>
+      ${pageHeadHtml('검색', `${rows.length}종 · 최신순`, true)}
+      ${searchBar()}
       <div class="rows">
         ${rows.length ? rows.map(r => famRowHtml(r, 'search')).join('') : `<div class="empty">검색 결과가 없습니다.<br>차종명·브랜드·코드(예: G60)·연식(예: 그랜저 2019)으로 다시 검색해 보세요.</div>`}
       </div>`;
-  }
-
-  function renderDetail() {
-    const c = car();
-    const t = trim(c);
-    const ps = psiSummary(c, t);
-    return `
-      <div class="detailnav">
-        <button class="backbtn" data-back>${svg(ICON.back, 2)} ${state.brand ? esc(brandLabel(state.brand)) : '목록'}</button>
-        <button class="homebtn" data-home>제조사</button>
-      </div>
-      ${famBarHtml(c)}
-      ${narrowPhotoHtml(c)}
-      <section class="hero">
-        <div class="eyebrow"><span class="dot"></span>${esc(c.brand)} · ${esc(c.type)} · ${state.year}년형</div>
-        <h1 class="${c.name.length > 9 ? 'sm' : ''}">${esc(c.name)}</h1>
-        <div class="meta"><span>${esc([c.code, c.years].filter(Boolean).join(' · '))}</span><span class="sep"></span>${STATUS(c)}</div>
-
-        ${trimBlockHtml(c)}
-
-        <div class="drive">
-          <div class="dhead"><span class="lb">구동</span><span class="db" data-d="${esc(t.d)}">${svg(ICON.drive, 1.8)}${esc(t.label)}</span><span class="tag">${esc(t.d)}</span></div>
-          <div class="sys">${esc(t.sys)}</div>
-          ${driveWarnHtml(t, c)}
-        </div>
-
-        ${c.note ? `<div class="notebox">${svg(ICON.info, 2)}<div><b>${c.status === '공식' ? '근거 메모' : '확인 중인 사항'}</b><p>${esc(c.note)}</p></div></div>` : ''}
-
-        <div class="psi ${ps.unknown ? 'unknown' : ''}">
-          <span class="pic">${svg(ICON.gauge, 1.8)}</span>
-          <span class="ptxt"><span class="pmain">${esc(ps.main)}</span><span class="psub">${esc(ps.sub)}</span></span>
-        </div>
-
-        <div class="tabs" role="tablist" aria-label="정보 탭">
-          ${TABS.map(x => `<button class="tab ${x.k === state.tab ? 'on' : ''}" data-tab="${x.k}" role="tab" aria-selected="${x.k === state.tab}">${x.label}</button>`).join('')}
-        </div>
-      </section>
-
-      <section class="tabbody">${renderTab(c, t)}</section>
-
-      ${memoHtml(c)}
-
-      ${sourcesBlock(c)}
-      <div class="foot">현장 판단이 우선입니다. 구난고리·공기압은 실제 차량의 B필러 라벨과 트렁크 공구함을 마지막에 확인하세요.</div>`;
   }
 
   function trimBlockHtml(c) {
@@ -1356,28 +1241,29 @@
   /* ───── 연식 선택 (네이버 자동차 방식) ─────
      맨 위 [연식] 버튼 → 아래에서 올라오는 시트에 '2026년형, 2025년형…'.
      파워트레인(내연/하이브리드/전기)은 막대의 탭, 같은 연도에 세대가 겹치면 세대 칩으로 고른다. */
-  function famBarHtml(c) {
-    const f = famById[c.id];
-    const ys = typeYears(f, c.type);
-    const multi = f.cars.length > 1;
-    const cands = candidates(f, c.type, state.year);
-    const gen = multi ? genLabel(c) : '';
-    const yr = ys.length > 1
-      ? `<button class="yrbtn" data-yearsheet aria-haspopup="dialog" aria-label="연식 선택, 지금 ${state.year}년형"><span class="yl">연식 선택</span><b>${state.year}년형</b>${gen ? `<span class="yg">${esc(gen)}</span>` : ''}${svg(ICON.down, 2.2)}</button>`
-      : `<span class="yrbtn static"><span class="yl">연식</span><b>${state.year}년형</b>${gen ? `<span class="yg">${esc(gen)}</span>` : ''}</span>`;
-    const seg = f.types.length > 1
-      ? `<div class="fseg" role="tablist" aria-label="파워트레인">${f.types.map(t => `<button class="${t === c.type ? 'on' : ''}" data-ftype="${esc(t)}" role="tab" aria-selected="${t === c.type}">${esc(t)}</button>`).join('')}</div>` : '';
-    const gens = cands.length > 1
-      ? `<div class="fgen" role="tablist" aria-label="세대">${cands.map(x => `<button class="${x.id === c.id ? 'on' : ''}" data-fgen="${x.id}" role="tab" aria-selected="${x.id === c.id}">${esc(genLabel(x))}</button>`).join('')}</div>` : '';
-    return `<div class="fambar">${yr}${seg}${gens}</div>`;
-  }
-
   function applySel(sel) {
     if (!sel) return;
-    if (split) {
-      state.carId = sel.carId; state.year = sel.year; state.view = 'detail';
-      fixYear(); keep(); saveLast(); markRows(); refreshPane(true);
-    } else swap({ carId: sel.carId, year: sel.year });
+    swap({ carId: sel.carId, year: sel.year });
+  }
+  /* 목록에서 고르기(2분할) — 이미 보고 있는 차종이면 보던 세대·연식을 그대로 둔다(검색으로 콕 집은 경우만 이동) */
+  function pick(id, year, pin) {
+    const same = famById[id] === famById[state.carId];
+    if (!same || pin) {
+      if (state.carId !== id) state.tab = 'spec';
+      state.carId = id;
+      state.year = year || 0;
+      fixYear();
+    }
+    listOpen = false;
+    state.query = '';
+    swap({ view: 'detail' });
+  }
+  function centerTrim() {
+    const at = app.querySelector('.trim.on');
+    if (!at || !at.parentElement) return;
+    const row = at.parentElement;
+    const ar = at.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    row.scrollLeft = Math.max(0, row.scrollLeft + (ar.left - rr.left) - (rr.width - ar.width) / 2);
   }
   function bindFam(root) {
     root.querySelectorAll('[data-yearsheet]').forEach(b => b.onclick = openSheet);
@@ -1465,6 +1351,7 @@
       u.searchParams.set('year', String(state.year));
       u.searchParams.set('trim', String(trimIndex(c)));
       u.searchParams.set('tab', state.tab);
+      if (state.open && !split) u.searchParams.set('open', '1');
     } else if (state.view === 'brand' && state.brand) {
       u.searchParams.set('view', 'brand');
       u.searchParams.set('brand', state.brand);
@@ -1476,29 +1363,16 @@
     }
   }
 
-  /* ── header ── */
-  document.getElementById('themeBtn').onclick = toggleTheme;
-  document.getElementById('navBack').onclick = back;
-  document.getElementById('listBtn').onclick = () => {
+  /* ── 화면 안 도구 버튼 ── */
+  function showList() {
     if (split) {
-      state.query = '';
-      state.brand = null;
-      const qi = $('#q');
-      if (qi) qi.value = '';
-      const sb = app.querySelector('.search');
-      if (sb) sb.classList.remove('hasq');
-      app.querySelectorAll('#lbrands [data-lbrand]').forEach(x => {
-        const on = !x.dataset.lbrand;
-        x.classList.toggle('on', on);
-        x.setAttribute('aria-selected', String(on));
-      });
-      refreshList();
+      state.query = ''; state.brand = null; listOpen = true;
+      render();
       return;
     }
-    if (state.view === 'home' && !state.query) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    go({ view: 'home', backTo: 'home', brand: null, query: '' });
-  };
-  document.getElementById('shareBtn').onclick = async () => {
+    go({ view: 'home', backTo: 'home', brand: null, open: false, query: '' });
+  }
+  async function share() {
     const c = car();
     const isDetail = split || state.view === 'detail';
     const u = new URL(location.href);
@@ -1521,12 +1395,14 @@
       try { await navigator.clipboard.writeText(url); toast('링크를 복사했습니다'); }
       catch (err) { toast('주소창의 링크를 복사해 주세요'); }
     }
-  };
+  }
 
-  window.addEventListener('scroll', () => {
-    const top = document.querySelector('.top');
-    if (top) top.classList.toggle('stuck', window.scrollY > 6);
-  }, { passive: true });
+  app.addEventListener('click', e => {
+    if (e.target.closest('[data-theme-toggle]')) { toggleTheme(); render(); return; }
+    if (e.target.closest('[data-share]')) { share(); return; }
+    if (e.target.closest('[data-list]')) { showList(); return; }
+    if (e.target.closest('[data-back]')) back();
+  });
 
   /* 화면 폭이 720px을 넘나들면 목록/상세 2분할을 켜고 끈다 */
   let splitRewind = false;
@@ -1564,9 +1440,8 @@
   render();
   loadPhotos();
 
-  /* 버전 표시 — 로고 아래에 항상 보이고, 새 버전으로 바뀐 첫 실행에는 알림을 띄운다 */
+  /* 버전 표시 — 새 버전으로 바뀐 첫 실행에는 알림을 띄운다 */
   (function showVersion() {
-    document.querySelectorAll('.top span').forEach(sp => { if (/CAR TOW GUIDE/.test(sp.textContent)) sp.textContent = 'CAR TOW GUIDE · ' + APP_VERSION; });
     if (window.WhatsNew && window.APP_CHANGELOG) WhatsNew.init({ list: window.APP_CHANGELOG, version: APP_VERSION, key: 'ctg.ver' });
   })();
 
